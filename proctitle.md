@@ -1,4 +1,4 @@
-#Process naming conventions:
+#Process naming conventions
 
 `tarantool: [<module name>:]<process role>[@<custom_status>] [<misc info>*]`
 
