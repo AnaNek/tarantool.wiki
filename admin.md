@@ -1,4 +1,4 @@
-#dministrative interface
+#Administrative interface
 
 The server supports an administrative telnet-based interface. The `admin_port` is set in the server configuration. It is possible to connect various monitoring systems to receive statistics of memory usage, issued queries, etc.
 
