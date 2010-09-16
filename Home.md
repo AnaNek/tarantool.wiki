@@ -1,4 +1,12 @@
 # Tarantool
+
+* [[Building|build]]
+* [[Configuration|configuration]]
+* [[Command line parameters|command_line]]
+* [[Running|running]]
+* [[Process naming convetions|proctitle]]
+* [[Supported protocols|protocol]]
+
 **Tarantool** is a single-point TCP server that supports cooperative multi-processing, developed with work accounting for high loads (e.g. tens of thousands of RPS). It is possible to divide the system functionality into two logical groups: core and module. Currently, modules are installed into the system at compilation time. The core level includes the base functionality, such as network communications, operations on binary logs, replication over the network, fast switchover to the reserve server, etc. The modules implement the business logic of a concrete application, using the core API. 
 
 It was developed for internal goals of the company Mail.Ru. Once deployed the system proved to be attractive for a number of different projects in the company, and was subsequently adopted by them. The high productivity and reliability of the system under heavy loads made it possible to increase the stability of the services that adopted Tarantool. The first version of the server, which implemented the basic goals for a storage family, went online in 2008. Since that time, Tarantool server has been reworked and perfected for providing specialized storage. The code is written in C and uses gcc extensions. 
@@ -6,9 +14,6 @@ It was developed for internal goals of the company Mail.Ru. Once deployed the sy
 ## Silverbox
 **Tarantool:silverbox**  is a key-based memory-based data store. Storage of data in memory allows the use of simpler algorithms, decrease of the number of processor instructions, and, most importantly, avoidance of the slowest component in any server system, the hard disk. Database performance of saved information in memory is noticeably higher than that of equivalent systems, which utilize the disk. 
  
-* [[Supported protocols|protocol]]
-
-
 ##Basics
 
 * Tarantool’s custom allocators avoid external fragmentation of base memory and degradation of performance when working with large numbers of small objects; 
