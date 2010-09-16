@@ -22,6 +22,8 @@ A binary protocol, extending the possibilities for utilizing the server
     * `<ret_code: uint32_t>`: Return code
     * `<data: uint8_t[]>`: If the command returns data, it will be included after the return code.
 
+Msg code `0xff00` is special: it' a ping command. Upon recieving it from network server replies with same message code.
+
 ### Return codes
 
 Information about errors is reported in two parts. The three higher bytes give the error number, while the lower byte gives the error type.
