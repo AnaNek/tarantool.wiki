@@ -1,5 +1,7 @@
 # Perl client
 
+perl client is located in `mod/silverbox/client/perl`
+
 1. new
 ```perl
      my $box = MR::SilverBox->new({
