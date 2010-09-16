@@ -4,8 +4,8 @@
 
 Given memcached=1 in the configuration file the behavior of '**tarantool_silverbox**' is similiar to that of the memcached. Command processing occurs on the primary_port, as indicated in the configuration file
 
-* [http://code.sixapart.com/svn/memcached/trunk/server/doc/protocol.txt Information about the protocol on the developer’s site]
-* [http://code.google.com/p/memcached/wiki/NewCommands Information about the protocol from code.google.com]
+* [[Information about the protocol on the developer’s site|http://code.sixapart.com/svn/memcached/trunk/server/doc/protocol.txt]]
+* [[Information about the protocol from code.google.com|http://code.google.com/p/memcached/wiki/NewCommands]]
 
 ## IPROTO
 
