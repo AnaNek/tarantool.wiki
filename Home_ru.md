@@ -1,11 +1,11 @@
 #Tarantool
 
-* [[Building|build_ru]]
-* [[Configuration|configuration_ru]]
-* [[Command line parameters|command_line_ru]]
-* [[Running|running_ru]]
-* [[Process naming convetions|proctitle_ru]]
-* [[Supported protocols|protocol_ru]]
+* [[Сборка|build_ru]]
+* [[Конфигурация|configuration_ru]]
+* [[Параметры командной строки|сommand_line_ru]]
+* [[Эксплуатация|running_ru]]
+* [[Именование процессов|proctitle_ru]]
+* [[Поддерживаемые протоколы|protocol_ru]]
 
 Tarantool ― однопоточный TCP сервер, реализующий кооперативную
 многозадачность. Разрабатывается с учетом работы под высокими нагрузками
