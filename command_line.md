@@ -1,10 +1,11 @@
 #Command line parameters
-* -c, --config=filename: Path of the configuration file;
-* -C, --cat=filename: printing of a binary log or snapshot as text;
-* -V, --version: server version (git revision when building from repository);
-* -p, --create_pid: creating a pid file;
-* -v, --verbose: increase in the amount of information recorded in the logs;
-* -D, --daemonize: deploying of the server as a daemon.
+
+* `-c, --config=filename`: Path of the configuration file;
+* `-C, --cat=filename`: printing of a binary log or snapshot as text;
+* `-V, --version`: server version (git revision when building from repository);
+* `-p, --create_pid`: creating a pid file;
+* `-v, --verbose`: increase in the amount of information recorded in the logs;
+* `-D, --daemonize`: deploying of the server as a daemon.
 
 ###Examples
 
