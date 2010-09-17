@@ -32,7 +32,7 @@ Error types:
 
 * 00: The query executed successfully. If the command returns data (e.g., Select), then it will follow after the return code, and 00 will be in the lower byte
  * 01: A temporary error, meaning that the query should be reissued. Usually this occurs when two clients attempt to change the same data simultaneously.
- * 02: The current query cannot be executed
+ * 02: The query cannot be executed
 
 
 Return codes:
@@ -113,11 +113,11 @@ Flags:
     * `op[0]`:
       * `<fieldno, uint32_t>`: number of the field to update
       * `<op, uint8_t>`: operation:
-        * 0 - `set`
-        * 1 - `add`
-        * 2 - `and`
-        * 3 - `xor`
-        * 4 - `or`
+        * 0x00 - `set`
+        * 0x01 - `add`
+        * 0x02 - `and`
+        * 0x03 - `xor`
+        * 0x04 - `or`
       * `<argument, field_t>`: argument for the operation, limitations:
         * `set`- `uint8_t[]`
         * `add` - `int32_t`
