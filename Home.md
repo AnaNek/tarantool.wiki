@@ -1,4 +1,4 @@
-# Tarantool
+# Tarantool [[Eng|Home]] [[Rus|Home_ru]]
 
 * [[Building|build]]
 * [[Configuration|configuration]]
