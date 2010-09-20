@@ -1,5 +1,7 @@
 #Tarantool
 
+**[[Eng|Home]] [[Rus|Home_ru]]**
+
 * [[Сборка|build_ru]]
 * [[Конфигурация|configuration_ru]]
 * [[Параметры командной строки|сommand_line_ru]]
