@@ -30,7 +30,7 @@ Information about errors is reported in two parts. The three higher bytes give t
 
 Error types:
 
-* 00: The query executed successfully. If the command returns data (e.g., Select), then it will follow after the return code, and 00 will be in the lower byte
+* 00: The query executed successfully. If the command returns data (e.g., Select), it is included after the return code, and 0x00 will be in the lower byte
  * 01: A temporary error, meaning that the query should be reissued. Usually this occurs when two clients attempt to change the same data simultaneously.
  * 02: The query cannot be executed
 
@@ -64,6 +64,7 @@ terminology:
 
 
 Flags:
+
  * `BOX_RETURN_TUPLE: 0x01`: Whether or not it is required to return a tuple in answer to Insert or Update.
 
 ### Commands
