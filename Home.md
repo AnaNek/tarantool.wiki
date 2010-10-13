@@ -8,6 +8,7 @@
 * [[Running|running]]
 * [[Process naming convetions|proctitle]]
 * [[Supported protocols|protocol]]
+* [[Usage example|example]]
 * Silverbox clients
   * [[perl|client_perl]]
 
