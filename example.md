@@ -29,7 +29,7 @@ that is: system is configured to use no more than 0.1GB of memory for data stora
 
 ##Interface
 
-We will use ruby client library located in mod/silverbox/client/ruby
+We will use ruby client library located in mod/silverbox/client/ruby (currently on unstable branch)
 
 Instead of reffering values by index we are define simple wrapper which will convert tuples to hashes.
 
