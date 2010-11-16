@@ -16,7 +16,7 @@ index_find_hash_num(struct index *self, void *key)
 ## How to add a new source file to the project
 
 ## External libraries and tools in use
-### Ragel
-### libev
+### Ragel State Machine Compiler
+### libev event loop
 ### 
 
