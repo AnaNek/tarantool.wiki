@@ -2,7 +2,7 @@
 
 ## Coding guidelines
 
-We're using Linux Kernel Style Guide with very few exceptions, all listed below:
+We adhere to [[Linux kernel coding style|http://www.kernel.org/doc/Documentation/CodingStyle]] with very few exceptions, all listed below:
 
 * please put function return type on its own line, for example:
 ```c
