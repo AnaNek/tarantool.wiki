@@ -1,6 +1,6 @@
 # Building
 
-Build is performed with assistance of the make utility. The current version of Tarantool automatically builds with the module silverbox.
+Build is performed with assistance of the GNU make utility. The current version of Tarantool automatically builds with the module silverbox.
 
 Two options for project build are provided:
 
