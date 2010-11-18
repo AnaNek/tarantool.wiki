@@ -11,7 +11,7 @@
 * [[Usage example|example]]
 * Silverbox clients
   * [[perl|client_perl]]
-* [[Contributor manual|contributing]]
+* [[Contributor manual|Contributing-to-tarantool]]
 
 **Tarantool** is a single-threaded server that supports cooperative multi-processing, developed with work accounting for high loads (e.g. tens of thousands of requests per second). It is possible to divide the system functionality into two logical groups: core and module. Currently, modules are installed into the system at compilation time. The core level includes the base functionality, such as network communications, operations on binary logs, replication over the network, fast switchover to the reserve server, etc. The modules implement the business logic of a concrete application, using the core API. 
 
