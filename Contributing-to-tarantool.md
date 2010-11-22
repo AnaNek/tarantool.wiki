@@ -32,6 +32,15 @@ and generate an email for a patch.
 
 ## How to add a new source file to the project
 
+## Existing branches
+* box-select-fields - should we remove it?
+* core-config-reread -  re-read the config fly on the fly, https://blueprints.launchpad.net/tarantool/+spec/runtime-reconf
+* mail.ru - mail.ru fixes, https://blueprints.launchpad.net/tarantool/+spec/remove-mailru-extentions
+* sarch-unstable - 
+* perl-iproto-async - asynchronous perl client
+* silverspoon-combotree - B-Tree for opengraph, 
+* silverspoon-import - 
+
 ## External libraries and tools in use
 ### Ragel State Machine Compiler
 ### libev event loop
