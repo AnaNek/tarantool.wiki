@@ -31,7 +31,7 @@ todo: add a sequence of git commands necessary to create a branch for a blueprin
 and generate an email for a patch.
 ### Guidelines for commit messages
 * Please include a reference to the blueprint or bug in your commit
-* Also mention the basic part of the tool that you're working on in square braces, e.g.:
+* Also mention the basic part of the tool that you're working on in square brackets, e.g.:
     * [core] -- for changes in tarantool execution framework
     * [box] -- for changes in silverbox storage
 
