@@ -17,9 +17,14 @@ index_find_hash_num(struct index *self, void *key)
 
 While we're using git for revision control, the project is hosted on Launchpad and uses its blueprints and bug system.
 To work on a task, please choose or create a blueprint or bug you plan to work on, and get the specification approved.
-Once coding is ready, please submit a patch to tarantool-developers mailing list on Launchpad. 
-Some additional rules apply to the submitted changeset and changeset comments:
-* they should reference the branch you're working on
+When code is complete, please submit a patch to tarantool-developers mailing list on Launchpad. 
+Some additional rules apply to the submitted changeset and changeset comments.
+### Guidelines for commit messages
+* Use well-formed English sentences that start with a Capital letter and end with a dot.
+* Also mention the basic part of the tool that you're working on in square brackets, e.g.:
+    * [core] -- for changes in tarantool execution framework
+    * [box] -- for changes in silverbox storage
+* reference the branch you're working on (e.g. master)
 * for a bug, a link to the bug report should be included, as well as bug sinopsys
 * for a blueprint, please include the blueprint name or link to the blueprint.
 These rules help cross-linking patches and tasks, and ease the code review process.
@@ -29,12 +34,6 @@ Shortly, your patch will be pulled into the master branch.
 
 todo: add a sequence of git commands necessary to create a branch for a blueprint,
 and generate an email for a patch.
-### Guidelines for commit messages
-* Please include a reference to the blueprint or bug in your commit
-* Use well-formed English sentences that start with a Capital letter and end with a dot.
-* Also mention the basic part of the tool that you're working on in square brackets, e.g.:
-    * [core] -- for changes in tarantool execution framework
-    * [box] -- for changes in silverbox storage
 
 ## How to add a new source file to the project
 
