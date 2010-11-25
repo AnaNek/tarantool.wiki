@@ -139,3 +139,4 @@ Flags:
     * `<key, key_t>`: for now key cardinality of 1 is only allowed
   * Answer:
     * `<ret_code, uint32_t>`
+    * <tuples_deleted, uint32_t>: The number of deleted tuples
