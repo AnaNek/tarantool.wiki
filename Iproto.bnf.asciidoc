@@ -1,3 +1,6 @@
+<html>
+<body>
+<verbatim>
 ; Mail.RU IPROTO protocol, Tarantool/Silverbox subset.
 
 ;
@@ -691,5 +694,6 @@
 ;
 
 ; vim: syntax=bnf
-
-
+</verbatim>
+</body>
+</html>
