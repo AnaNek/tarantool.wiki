@@ -14,4 +14,4 @@ Given memcached=1 in the configuration file the behavior of '**tarantool_silverb
 
 ## IPROTO
 
-* [IPROTO/SILVERBOX protocol description|IPROTO.BNF]
+* [[IPROTO/SILVERBOX protocol description|IPROTO.BNF]]
