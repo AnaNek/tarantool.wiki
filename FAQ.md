@@ -20,3 +20,7 @@ A. There is a small engineering team employed by Mail.ru -- check out our commit
 Q. How serious is Mail.Ru about Tarantool? 
 
 A. Tarantool is an open source project, distributed under BSD license, and as such does not depend on any one sponsor. However, it is currently and integral part of Mail.Ru backbone, and because of that, gets a lot of support from Mail.ru.
+
+Q. Why is Tarantool primary port number 33013?
+
+A. It's a prime number which is easy to remember, because 3313, 313, 13 and 3 are also prime numbers.
