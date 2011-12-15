@@ -23,4 +23,4 @@ A. Tarantool is an open source project, distributed under BSD license, and as su
 
 Q. Why is Tarantool primary port number 33013?
 
-A. It's a prime number which is easy to remember, because 3313, 313, 13 and 3 are also prime numbers.
+A. It's a prime number which is easy to remember, because 3313, 3301, 313, 13 and 3 are also prime numbers.
