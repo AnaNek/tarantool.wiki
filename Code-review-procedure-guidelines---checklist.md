@@ -1,6 +1,7 @@
 * Coding style (as per development manual);
 * Specification (if there is none - have one created);
 * Task-specific tests:
+   * patches for bugs should include a test case or explain in commit comments why it's not present
    * code coverage;
    * tests are NOT too slow or time-consuming;  
    * test results are meeting performance/behavior expectations (as per spec);
