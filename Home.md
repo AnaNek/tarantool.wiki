@@ -1,12 +1,12 @@
-# Welcome!
+# Welcome to Tarantool Wiki
 
-Tarantool Documentation has moved to http://tarantool.org/.
+**If you're trying out Tarantool for the first time, please use the master branch!**
+**This is currently is the best combination of features/stability.**
+**The latest builds can be found at http://tarantool.org/dist/**
 
-If you're trying out Tarantool for the first time, please use the master branch!
-This is currently is the best combination of features/stability.
-The latest builds can be found at http://tarantool.org/dist/
+Contents:
 
-Please also check out our [[FAQ]].
-
-
-
+* [[FAQ]]
+* Developer information
+  - [[What's in a good specification]]
+  - [[Code review procedure guidelines - checklist]] 
