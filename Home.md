@@ -4,7 +4,7 @@
 **This is currently is the best combination of features/stability.**
 **The latest builds can be found at http://tarantool.org/dist/**
 
-Contents:
+The bits:
 
 * [[FAQ]]
 * Developer information
