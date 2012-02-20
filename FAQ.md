@@ -1,4 +1,4 @@
-**Q. Why Tarantool? **
+**Q. Why Tarantool?**
 
 A. Tarantool is a result of long trial and error process within Mail.Ru. It's an nth generation of a family of custom in-memory data servers, developed for various web applications. Besides, when Tarantool development started (2008) there were no stable and sufficiently functional open source alternative.
 
