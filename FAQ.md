@@ -13,11 +13,11 @@ an order of magnitude more RPS on comparable hardware. The win over NoSQL altern
 
 A. Performance. Better support for transactions. Advanced replication and clustering features.
 
-**Q. Who is developing Tarantool? **
+**Q. Who is developing Tarantool?**
 
 A. There is a small engineering team employed by Mail.ru -- check out our commit logs on github. The development is fully open, and Python and PHP drivers are written by Konstantin Cherkasoff and Alexander Kalendarev from community.
 
-**Q. How serious is Mail.Ru about Tarantool? **
+**Q. How serious is Mail.Ru about Tarantool?**
 
 A. Tarantool is an open source project, distributed under BSD license, and as such does not depend on any one sponsor. However, it is currently and integral part of Mail.Ru backbone, and because of that, gets a lot of support from Mail.ru.
 
@@ -25,6 +25,6 @@ A. Tarantool is an open source project, distributed under BSD license, and as su
 
 A. It's a prime number which is easy to remember, because 3313, 3301, 313, 13 and 3 are also prime numbers.
 
-**Q. My arena_used/items_used in SHOW SLAB output is >> 1. What does it mean and what should I do? **
+**Q. My arena_used/items_used in SHOW SLAB output is >> 1. What does it mean and what should I do?**
 
 A. A ratio of arena_used to items_used >> 1 indicates that there shore/fragmentation accumulated by the slab allocator. Imagine there are a lot of small tuples stored in the system initially, and later on each tuple becomes bigger and doesn't fit into its old slab size. The old slabs are never relinquished by the allocator. Currently this can be solved only by a server restart.
