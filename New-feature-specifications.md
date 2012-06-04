@@ -1,2 +1,2 @@
-* List of 
-  [[New update command (ropes)]]
+* List of specifications
+  - [[New update command (ropes)]]
