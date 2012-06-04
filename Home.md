@@ -10,3 +10,4 @@ The bits:
 * Developer information
   - [[What's in a good specification]]
   - [[Code review procedure guidelines - checklist]] 
+  - [[New-feature-specifications]]
