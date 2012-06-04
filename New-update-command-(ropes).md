@@ -119,7 +119,9 @@ As we can see from compare table the algorithm can be optimized if we replace li
 				return r;
 	}
 
-As we can see. now the algorithm has O(n*log(n)) computable complexity. Whatever the algorithm can be optimized by memory allocation.
+As we can see. now the algorithm has O(n*log(n)) computable complexity.
+
+If we will do operations inplace, we should allocate additional buffers for keeping intermediate results, becouse we can't modify oroginal tuple. However, if we will allocate new tuple space before and then we will do operations rigth in new tuple, we can reduce additional memory allocation to few cases where it realy need. For example if we set fied to huge value than we reduce it to small value by splice, the intermediate result (after set) can't be placed to new tuple (no such space).
 
 ## Pinch of current algorithm
 
