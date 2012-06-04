@@ -1,6 +1,6 @@
 # What’s wrong with the old UPDATE?
 
-The current UPDATE command implementation has few logical defect. The old algorithm recalculates tuple indexes at last moment, that’s why we can’t operate with inserted fields in the same command and we can’t split command on few command. Also, some command, like push_back(insert(-1)) pop_back(delete(-1)) have unobvious behaviour.
+The current UPDATE command implementation has few logical defect. The old algorithm recalculates tuple indexes at last moment, that’s why we can’t operate with inserted fields in the same command and we can’t split command on few command. Also, some command, like ``push_back(insert(-1))`` ``pop_back(delete(-1))`` have unobvious behaviour.
 
 That is why we should develop new algorithm which doesn’t have described defect. The algorithm should satisfy following criterions:
   - Any operation sequence which is executed as one big command or two or more small commands (with save ordering) should be equal;
