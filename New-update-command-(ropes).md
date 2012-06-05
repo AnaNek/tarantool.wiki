@@ -79,7 +79,6 @@ The linear data structures like vector, list, queue, etc have linear computable 
 	insert		O(log(n))	O(1)	O(n)
 	delete		O(log(n))	O(1)	O(n)
 
-
 As we can see from the comparison table the algorithm can become faster if we replace list with rope.
 
 	struct rope {
