@@ -1,54 +1,53 @@
 # What’s wrong with the old UPDATE?
 
-The current UPDATE command implementation has few logical defect. The old algorithm recalculates tuple indexes at last moment, that’s why we can’t operate with inserted fields in the same command and we can’t split command on few command. Also, some command, like ``push_back(insert(-1))`` ``pop_back(delete(-1))`` have unobvious behaviour.
+The current UPDATE command implementation has a few logical defects. The old algorithm recalculates tuple indexes at the  last moment, and thus it can’t operate with inserted fields in the same command and when a command is split in two or more commands, the end result may be different. Some operation sequences, such as ``push_back(insert(-1))`` ``pop_back(delete(-1))`` have non-obvious behavior.
 
-That is why we should develop new algorithm which doesn’t have described defect. The algorithm should satisfy following criterions:
-  - Any operation sequence which is executed as one big command or two or more small commands (with save ordering) should be equal;
-  - The algorithm should has approximately computable complexity O(n*log(n)) on lower where n is number of operations in the command (we assume that the m >> n, where m is number of field the tuple);
-  - The algorithm should optimized by memory allocation.
+That is why we should develop a new algorithm which doesn’t have the described defect. The algorithm should satisfy the following criteria:
+  - Any sequence of operations, executed either as one big command or as two or more small commands (with the save ordering) should have the same effect;
+  - The algorithm should have computational complexity O(n*log(n)) or lower, where n is the number of operations in the command (we assume that n << m, where m is the number of fields in the tuple);
+  - The algorithm should be optimized to minimize memory allocation.
 
 # An alternative
 
 ## Back to the future
 
-As simplest solution which is satisfying the condition is following algorithm:
-Move all tuples field to vector;
-Apply all operation to the fields vector;
-Write vector to new tuple.
-It has computable complexity O(m*m), where m -- number of fields in the tuple. However m >> n, therefore O(m*m) > O(n*log(n)).
+A simple implementation which satisfies the criteria is:
+Move all tuple fields to a vector;
+Apply all operation to the fields of the vector;
+Write the  vector to the new tuple.
+It has computational complexity O(m*m), where m -- the number of fields in the tuple. However m >> n, therefore O(m*m) > O(n*log(n)).
 
 ## The list can help
 
 We can modify our algorithm in the following way:
-Create a list which have one element -- blob of all tuple’s fields;
-When we should operate with field i, we iterate in the list until we find node which have required field. If the node have more than one field, we should spit it on three node: head (all fields before required field), required field and tail (all fields after required).
+Create a list which initially has only one element -- a blob with all tuple fields;
+When there is an operation on field i, we iterate through the list until we find an element which "contains" the required field. If the element spans more than one field, we spit it in three: a head (all fields before the  required field), the required field and a tail (all fields after the required field).
 
-Pseudo code looks like this:
+Pseudo code:
 
 	struct list {
 		struct list *next;
-		field *first_field;
-		int fields_count;
+		struct field *first_field;
+		int field_count;
 	};
 
 	field *
 	get_field_from_list(list *head, int n)
 	{
 		for (list *l = head; l != NULL; ++l) {
-			if (l->fields_count < n)
-				if (l->fields_count == 1)
-					/* this node contains only one fields, and we can return it right now */
+			if (l->field_count < n)
+				if (l->field_count == 1)
+					/* this node contains only one field, and we can return it right away */
 					return l->first_field;
 				else
-					/* We should cut required field from fields blob */
+					/* We should cut out the requested field from a blob with more than one field */
 					return split_list(list *l, n);
-			n -= l->fields_count;
+			n -= l->field_count;
 		}
-
 		return NULL;
 	}
 
-	field *
+	struct field *
 	split_list(list *head, int n)
 	{
 		/* create list node with have only required field (fields_count == 1) */
@@ -67,11 +66,11 @@ Pseudo code looks like this:
 		return cut_node->first_field;
 	}
 
-Since the algorithm uses lazy node allocation, that easy to show what the list will be have nodes less or equal than n + 2, therefore computable complexity of the algorithm is O(n*n).
+Since the algorithm uses lazy node allocation, it is easy to show that the list will have fewer nodes than n + 2, therefore computable complexity of the algorithm is O(n*n).
 
 ## Cut the rope
 
-The linear data structures like vector, list, queue, etc have linear computable complexity of indexation or insertion. We can try to use tree-like data structures like rope.
+The linear data structures like vector, list, queue, etc have linear computable complexity of search or insertion. We can try to use a tree-like data structure instead, such as 'rope'.
 
 	Operations	Rope		List	Vector
 	index		O(log(n))	O(n)	O(1)
@@ -81,13 +80,13 @@ The linear data structures like vector, list, queue, etc have linear computable 
 	delete		O(log(n))	O(1)	O(n)
 
 
-As we can see from compare table the algorithm can be optimized if we replace list to rope.
+As we can see from the comparison table the algorithm can become faster if we replace list with rope.
 
 	struct rope {
 		rope *left;
 		rope *right;
 		int weight;
-		field *fields_list;
+		field *field_list;
 	};
 
 	field *
@@ -95,7 +94,7 @@ As we can see from compare table the algorithm can be optimized if we replace li
 	{
 		rope *r = find_rope_node(root, n);
 		if (r->weight == 1)
-			return r->fields_list;
+			return r->field_list;
 		/* The node constans mode than one field. Split it’s on tree parts and concat it. */
 		rope cut_node = split_rope(root, n - 1);
 		rope cut_tail = split_rope(cut_node, 1);
@@ -119,11 +118,11 @@ As we can see from compare table the algorithm can be optimized if we replace li
 				return r;
 	}
 
-As we can see. now the algorithm has O(n*log(n)) computable complexity.
+As we can see now, the algorithm has O(n*log(n)) computational complexity.
 
-If we will do operations inplace, we should allocate additional buffers for keeping intermediate results, becouse we can't modify oroginal tuple. However, if we will allocate new tuple space before and then we will do operations rigth in new tuple, we can reduce additional memory allocation to few cases where it realy need. For example if we set fied to huge value than we reduce it to small value by splice, the intermediate result (after set) can't be placed to new tuple (no such space).
+If we'd like to perform update operations in place, we should allocate additional buffers for intermediate results, since we can't modify the original tuple. However, if we allocate new tuple space in advance and then we do operations right in the new tuple, we can reduce additional memory allocation to few cases where it is really needed. For example, if we set field to a huge value and then, with the next operation, we reduce it to a small value, the intermediate result (after SET) can't overflow the new tuple buffer.
 
-## Pinch of current algorithm
+## The gist of the new algorithm
 
 For memory optimization we make some changes in the algorithms. We don’t do operations in place in the rope; instead of we save the operation to the rope node. Output of algorithm is sorting sequence of operations which equal base sequence.
 
