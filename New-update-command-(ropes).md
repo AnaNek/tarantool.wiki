@@ -124,7 +124,7 @@ If we'd like to perform update operations in place, we should allocate additiona
 
 ## The gist of the new algorithm
 
-For memory optimization we make some changes in the algorithms. We don’t do operations in place in the rope; instead of we save the operation to the rope node. Output of algorithm is sorting sequence of operations which equal base sequence.
+For memory optimization we make some changes in the algorithms. We don’t do operations in place in the rope; instead, we save the operation to the rope node. Output of the algorithm is a sorted sequence of operations which produces the same result as the input sequence.
 
 	/* insert operations to rope*/
 	rope_node *root = new_rope();
