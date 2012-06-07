@@ -72,12 +72,69 @@ Since the algorithm uses lazy node allocation, it is easy to show that the list 
 
 The linear data structures like vector, list, queue, etc have linear computable complexity of search or insertion. We can try to use a tree-like data structure instead, such as 'rope'.
 
+The rope is data structure which allow use sequencing data (like vector, list, tuple etc..) in tree representation. Indexing computable complexity of the rope is O(log(n)) (it's faster than _list_) and insert computable complexity of the rope new element in O(log(n)) time (it's faster than _vector_). The re-balancing procedure helps to keep the rope O(log(n)) depth.
+
 	Operations	Rope		List	Vector
 	index		O(log(n))	O(n)	O(1)
 	split		O(log(n))	O(1)	O(n)
 	concatenate	O(log(n))	O(1)	O(n)
 	insert		O(log(n))	O(1)	O(n)
 	delete		O(log(n))	O(1)	O(n)
+
+The rope has two main operations _split_ and _concatenate_. Another operations like extract, insert, delete are defined via _split_ and _concatenate_.
+
+For example, we have a rope of tuple fields:
+
+	    r = {4: 0, 1, 'a', 'b'}
+
+If we want to get extract field the second we should do following moves:
+1. split(r, 1):
+
+	    r1
+	    └── {1: 0}
+	    r2
+	    └── {3: 1, 'a', 'b'}
+
+2. split(r2, 1):
+
+	    r1
+	    └── {1: 0}
+	    r2
+	    └── {1: 1}
+	    r3
+	    └── {2: 'a', 'b'}
+
+3. concatenate(r1, r2, r3)
+
+	    r
+	    └── {4}
+	        ├── {1: 0}
+	        └── {3}
+	            ├── {1: 1}
+	            └── {2: 'a', 'b'}
+
+The insertion works same. Now insert 'z' in the rope before the second field. For that we should following actions:
+
+1. split(r, 1):
+
+	    r1
+	    └── {4}
+	        └── {1: 0}
+	    r2
+	    └── {3}
+	        ├── {1: 1}
+	        └── {2: 'a', 'b'}
+
+2. concatenate(r1, rope('z'), r2):
+
+	    r
+	    └── {4}
+	        ├── {2}
+	        │   ├── {1: 0}
+	        │   └── {1: 'z'}
+	        └── {3}
+	            ├── {1: 1}
+	            └── {2: 'a', 'b'}
 
 As we can see from the comparison table the algorithm can become faster if we replace list with rope.
 
@@ -118,6 +175,50 @@ As we can see from the comparison table the algorithm can become faster if we re
 	}
 
 As we can see now, the algorithm has O(n*log(n)) computational complexity.
+
+For example, we have tuple ``(0, 1, 'a', 'c')`` and UPDATE command ``{ ADD 1 2, INSERT 3 'b', DELETE 4 }``
+
+	rope
+	└── {4: 0, 1, 2, 3}
+	
+	1. Do ADD 1 2
+		a. extract field 1:
+		rope
+		└── {4}
+		    ├── {1: 0}
+		    └── {3}
+			├── {1: 1}
+			└── {2: 'a', 'c'}
+		b. apply operation to field:
+		rope
+		└── {4}
+		    ├── {1: 0}
+		    └── {3}
+		        ├── {1: 1}
+		        └── {2: 'a', 'c'}
+	2. Do INSERT 3 'b'
+		a. insert field:
+		rope
+		└── {5}
+		    ├── {1: 0}
+		    └── {4}
+		        ├── {2}
+		        │   ├── {1: 1}
+		        │   └── {1: 'a'}
+		        └── {2}
+		            ├── {1: 'b'}
+		            └── {1: 'c'}
+	3. Do DELETE 4
+		a. delete field:
+		rope
+		└── {5}
+		    ├── {1: 0}
+		    └── {4}
+		        ├── {2}
+		        │   ├── {1: 1}
+		        │   └── {1: 'a'}
+		        └── {2}
+		            └── {1: 'b'}
 
 If we'd like to perform update operations in place, we should allocate additional buffers for intermediate results, since we can't modify the original tuple. However, if we allocate new tuple space in advance and then we do operations right in the new tuple, we can reduce additional memory allocation to few cases where it is really needed. For example, if we set field to a huge value and then, with the next operation, we reduce it to a small value, the intermediate result (after SET) can't overflow the new tuple buffer.
 
