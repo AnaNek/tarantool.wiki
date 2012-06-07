@@ -249,4 +249,4 @@ For memory optimization we make some changes in the algorithms. We don’t do op
 	/* do tree traversal from left to rigth: create and fill new tuple */
 	new_tuple = create_tuple(length);
 	foreach (rope_node *r = root)
-		apply_ops_to_field(new_tuple, r->ops_list);
+		apply_ops_to_field(new_tuple, r->ops);
