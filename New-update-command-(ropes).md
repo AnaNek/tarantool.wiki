@@ -226,11 +226,19 @@ If we'd like to perform update operations in place, we should allocate additiona
 
 For memory optimization we make some changes in the algorithms. We don’t do operations in place in the rope; instead, we save the operation to the rope node. Output of the algorithm is a sorted sequence of operations which produces the same result as the input sequence.
 
+	struct rope {
+		rope *left;
+		rope *right;
+		int weight;
+		field *field_list;
+		op_list *ops;
+	};
+
 	/* insert operations to rope*/
-	rope_node *root = new_rope();
+	rope_node *root = new_rope(tuple->fields, tuple->fields_count);
 	foreach (op = op_list) {
-		rope_node *node = get_field_from_rope(root, op->fiend_no);
-		put_operation_to_node(op);
+		rope_node *r = get_field_from_rope(root, op->fiend_no);
+		put_to_list(op, r->ops);
 	}
 
 	/* do tree traversal from left to rigth: calc new tuple length*/
