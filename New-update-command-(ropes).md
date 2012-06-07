@@ -194,7 +194,7 @@ For example, we have tuple ``(0, 1, 'a', 'c')`` and UPDATE command ``{ ADD 1 2, 
 		└── {4}
 		    ├── {1: 0}
 		    └── {3}
-		        ├── {1: 1}
+		        ├── {1: 3}
 		        └── {2: 'a', 'c'}
 	2. Do INSERT 3 'b'
 		a. insert field:
@@ -203,7 +203,7 @@ For example, we have tuple ``(0, 1, 'a', 'c')`` and UPDATE command ``{ ADD 1 2, 
 		    ├── {1: 0}
 		    └── {4}
 		        ├── {2}
-		        │   ├── {1: 1}
+		        │   ├── {1: 3}
 		        │   └── {1: 'a'}
 		        └── {2}
 		            ├── {1: 'b'}
@@ -215,7 +215,7 @@ For example, we have tuple ``(0, 1, 'a', 'c')`` and UPDATE command ``{ ADD 1 2, 
 		    ├── {1: 0}
 		    └── {4}
 		        ├── {2}
-		        │   ├── {1: 1}
+		        │   ├── {1: 3}
 		        │   └── {1: 'a'}
 		        └── {2}
 		            └── {1: 'b'}
