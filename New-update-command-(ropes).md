@@ -83,19 +83,57 @@ The rope is data structure which allow use sequencing data (like vector, list, t
 
 The rope has two main operations _split_ and _concatenate_. Another operations like extract, insert, delete are defined via _split_ and _concatenate_.
 
-For example, we have a rope of tuple fields:
+A tuple can be present as string, where tuple fields are characters of string.
 
-	    r = {4: 0, 1, 'a', 'b'}
+	struct rope {
+		/* number of fields in the rope */
+		size_t size;
+		/* the depth of the rope */
+		size_t depth;
+		/* pointer to left child (NULL for leaf) */
+		struct rope *left;
+		/* pointer to right child (NULL for leaf) */
+		struct rope *right;
+		/* pointer on fields data (NULL for interior nodes) */
+		void *fields;
+	};
 
-If we want to get extract field the second we should do following moves:
-1. split(r, 1):
+In beginning rope has only one leaf node which have all tuple fields:
 
-	    r1
-	    └── {1: 0}
-	    r2
-	    └── {3: 1, 'a', 'b'}
+	    r
+	    └── {n: f0, f1, ... , fn-1}
 
-2. split(r2, 1):
+When we'd like to modify i-th field we should _extract_ it node which has only this field. The extract algorithm is pretty simple:
+
+1. Find leaf node which has i-th field. If the node has only i-th field (node->size == 1) then return the node;
+2. Split the rope in 3 part: the first which has fields from 0 to i-1, the second which has only i-th field and the third which has fields from i+1 to n-1;
+3. Concatenate all ropes to one;
+4. Return node which has i-th field.
+
+Pseudocode:
+
+	rope
+	extract_field_from_rope(rope root, int n)
+	{
+		rope *r = find_rope_node(root, n);
+		if (r->size == 1)
+			return r;
+	
+		/* The node constans mode than one field. Split it’s on tree parts and concat it. */
+		rope cut_node = split_rope(root, n - 1);
+		rope cut_tail = split_rope(cut_node, 1);
+		concat_rope(root, cut_node);
+		concat_rope(root, cut_tail);
+	
+		return cut_node;
+	}
+
+For example we have rope:
+
+	    r
+	    └── {4: 0, 1, 'a', 'b'}
+
+1. Split rope ``r`` on three ropes:
 
 	    r1
 	    └── {1: 0}
@@ -104,7 +142,7 @@ If we want to get extract field the second we should do following moves:
 	    r3
 	    └── {2: 'a', 'b'}
 
-3. concatenate(r1, r2, r3)
+2. concatenate the ropes:
 
 	    r
 	    └── {4}
@@ -112,113 +150,6 @@ If we want to get extract field the second we should do following moves:
 	        └── {3}
 	            ├── {1: 1}
 	            └── {2: 'a', 'b'}
-
-The insertion works same. Now insert 'z' in the rope before the second field. For that we should following actions:
-
-1. split(r, 1):
-
-	    r1
-	    └── {4}
-	        └── {1: 0}
-	    r2
-	    └── {3}
-	        ├── {1: 1}
-	        └── {2: 'a', 'b'}
-
-2. concatenate(r1, rope('z'), r2):
-
-	    r
-	    └── {4}
-	        ├── {2}
-	        │   ├── {1: 0}
-	        │   └── {1: 'z'}
-	        └── {3}
-	            ├── {1: 1}
-	            └── {2: 'a', 'b'}
-
-As we can see from the comparison table the algorithm can become faster if we replace list with rope.
-
-	struct rope {
-		rope *left;
-		rope *right;
-		int weight;
-		field *field_list;
-	};
-
-	field *
-	get_field_from_rope(rope *root, int n)
-	{
-		rope *r = find_rope_node(root, n);
-		if (r->weight == 1)
-			return r->field_list;
-		/* The node constans mode than one field. Split it’s on tree parts and concat it. */
-		rope cut_node = split_rope(root, n - 1);
-		rope cut_tail = split_rope(cut_node, 1);
-		concat_rope(root, cut_node);
-		concat_rope(root, cut_tail);
-
-		return cut_node->fields_list;
-	}
-
-	rope *
-	find_rope_node(rope *r, int n)
-	{
-		if (r->weight < n)
-			/* the seeking field is forward to */
-			return get_field_from_rope(r->right, n - r->weight);
-		else
-			if (r->left != NULL)
-				/* it isn’t leaf, go deeper */
-				return get_field_from_rope(r->right, n);
-			else
-				return r;
-	}
-
-As we can see now, the algorithm has O(n*log(n)) computational complexity.
-
-For example, we have tuple ``(0, 1, 'a', 'c')`` and UPDATE command ``{ ADD 1 2, INSERT 3 'b', DELETE 4 }``
-
-	rope
-	└── {4: 0, 1, 2, 3}
-	
-	1. Do ADD 1 2
-		a. extract field 1:
-		rope
-		└── {4}
-		    ├── {1: 0}
-		    └── {3}
-			├── {1: 1}
-			└── {2: 'a', 'c'}
-		b. apply operation to field:
-		rope
-		└── {4}
-		    ├── {1: 0}
-		    └── {3}
-		        ├── {1: 3}
-		        └── {2: 'a', 'c'}
-	2. Do INSERT 3 'b'
-		a. insert field:
-		rope
-		└── {5}
-		    ├── {1: 0}
-		    └── {4}
-		        ├── {2}
-		        │   ├── {1: 3}
-		        │   └── {1: 'a'}
-		        └── {2}
-		            ├── {1: 'b'}
-		            └── {1: 'c'}
-	3. Do DELETE 4
-		a. delete field:
-		rope
-		└── {5}
-		    ├── {1: 0}
-		    └── {4}
-		        ├── {2}
-		        │   ├── {1: 3}
-		        │   └── {1: 'a'}
-		        └── {2}
-		            └── {1: 'b'}
 
 If we'd like to perform update operations in place, we should allocate additional buffers for intermediate results, since we can't modify the original tuple. However, if we allocate new tuple space in advance and then we do operations right in the new tuple, we can reduce additional memory allocation to few cases where it is really needed. For example, if we set field to a huge value and then, with the next operation, we reduce it to a small value, the intermediate result (after SET) can't overflow the new tuple buffer.
 
