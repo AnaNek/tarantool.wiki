@@ -263,7 +263,7 @@ For example, we have rope ``r`` and we'd like to delete field 2:
 	            ├── {len = 1, data = &t[1]}
 	            └── {len = 2, data = &t[2]}
 
-1. Split ``r`` on ``r1`` and ``r2``:
+1. Split ``r`` on ``r1``, ``r2`` and ``r3``:
 
 	    r1
 	    └── {len = 2}
