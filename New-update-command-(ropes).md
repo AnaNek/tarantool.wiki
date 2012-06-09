@@ -107,7 +107,7 @@ In beginning rope has only one leaf node which have all tuple fields:
 	    t = {f0, f1, ... , fn-1}
 	         ^----------------+
 	    r                     |                
-	    └── {len = n, data = &t[0]}
+	    └── {size = n, data = &t[0]}
 
 ### Extract field
 
@@ -142,7 +142,7 @@ For example we have rope:
 	         ^
 	         +----------------+
 	    r                     |
-	    └── {len = 4, data = &t[0]}
+	    └── {size = 4, data = &t[0]}
 
 1. Split rope ``r`` on three ropes:
 
@@ -153,22 +153,22 @@ For example we have rope:
 	         +----------------+     | |
 	    r1                    |     | |
 	    |                     |     | |
-	    └── {len = 1, data = &t[0]} | |
+	    └── {size = 1, data = &t[0]} | |
 	    r2                    +-----+ |
 	    |                     |       |
-	    └── {len = 1, data = &t[1]}   |
+	    └── {size = 1, data = &t[1]}   |
 	    r3                    +-------+
 	    |                     |
-	    └── {len = 2, data = &t[2]}
+	    └── {size = 2, data = &t[2]}
 
 2. concatenate the ropes:
 
 	    r
-	    └── {len = 4}
-	        ├── {len = 1, data = &t[0]}
-	        └── {len = 3}
-	            ├── {len = 1, data = &t[1]}
-	            └── {len = 2, data = &t[2]}
+	    └── {size = 4}
+	        ├── {size = 1, data = &t[0]}
+	        └── {size = 3}
+	            ├── {size = 1, data = &t[1]}
+	            └── {size = 2, data = &t[2]}
 
 ### Insert new field
 
@@ -176,7 +176,7 @@ Not all operations work under existed fields. The INSERT operation creates new f
 
 	op = {opcode = INSERT, field_no = i, value = new_field}
 
-	ri = {len = 1, data = &op.value}
+	ri = {size = 1, data = &op.value}
 
 Then we should insert it to the rope by following algorithm:
 
@@ -198,40 +198,40 @@ Pseudocode:
 For example, we have rope ``r`` and inserting field ``f`` which we should insert before the first element:
 
 	    r
-	    └── {len = 4}
-	        ├── {len = 1, data = &t[0]}
-	        └── {len = 3}
-	            ├── {len = 1, data = &t[1]}
-	            └── {len = 2, data = &t[2]}
+	    └── {size = 4}
+	        ├── {size = 1, data = &t[0]}
+	        └── {size = 3}
+	            ├── {size = 1, data = &t[1]}
+	            └── {size = 2, data = &t[2]}
 	    ri
-	    └── {len = 1, data = &f}
+	    └── {size = 1, data = &f}
 
 1. Split ``r`` on ``r1`` and ``r2``:
 
 	    r1
-	    └── {len = 1, data = &t[0]}
+	    └── {size = 1, data = &t[0]}
 
 	    r2
-	    └── {len = 3}
-	        ├── {len = 1, data = &t[1]}
-	        └── {len = 2, data = &t[2]}
+	    └── {size = 3}
+	        ├── {size = 1, data = &t[1]}
+	        └── {size = 2, data = &t[2]}
 
 2. Concatenate ``r1`` and ``ri``
 
 	    r1
-	    ├── {len = 1, data = &t[0]}
-	    └── {len = 1, data = &f}
+	    ├── {size = 1, data = &t[0]}
+	    └── {size = 1, data = &f}
 
 3. Concatenate result with ``r2``:
 
 	    r
-	    └── {len = 5}
-	        ├── {len = 2}
-	        │   ├── {len = 1, data = &t[0]}
-	        │   └── {len = 1, data = f}
-	        └── {len = 3}
-	            ├── {len = 1, data = &t[1]}
-	            └── {len = 2, data = &t[2]}
+	    └── {size = 5}
+	        ├── {size = 2}
+	        │   ├── {size = 1, data = &t[0]}
+	        │   └── {size = 1, data = f}
+	        └── {size = 3}
+	            ├── {size = 1, data = &t[1]}
+	            └── {size = 2, data = &t[2]}
 
 ### Delete a field
 
@@ -255,36 +255,36 @@ Pseudocode:
 For example, we have rope ``r`` and we'd like to delete field 2:
 
 	    r
-	    └── {len = 5}
-	        ├── {len = 2}
-	        │   ├── {len = 1, data = &t[0]}
-	        │   └── {len = 1, data = f}
-	        └── {len = 3}
-	            ├── {len = 1, data = &t[1]}
-	            └── {len = 2, data = &t[2]}
+	    └── {size = 5}
+	        ├── {size = 2}
+	        │   ├── {size = 1, data = &t[0]}
+	        │   └── {size = 1, data = f}
+	        └── {size = 3}
+	            ├── {size = 1, data = &t[1]}
+	            └── {size = 2, data = &t[2]}
 
 1. Split ``r`` on ``r1``, ``r2`` and ``r3``:
 
 	    r1
-	    └── {len = 2}
-	        ├── {len = 1, data = &t[0]}
-	        └── {len = 1, data = f}
+	    └── {size = 2}
+	        ├── {size = 1, data = &t[0]}
+	        └── {size = 1, data = f}
 	    r2
-	    └── {len = 1, data = &t[1]}
+	    └── {size = 1, data = &t[1]}
 
 	    r3
-	    └── {len = 2}
-	        └── {len = 2, data = &t[2]}
+	    └── {size = 2}
+	        └── {size = 2, data = &t[2]}
 
 2. Concatenate ``r1`` and ``r3``:
 
 	    r
-	    └── {len = 4}
-	        ├── {len = 2}
-	        │   ├── {len = 1, data = &t[0]}
-	        │   └── {len = 1, data = f}
-	        └── {len = 2}
-	            └── {len = 2, data = &t[2]}
+	    └── {size = 4}
+	        ├── {size = 2}
+	        │   ├── {size = 1, data = &t[0]}
+	        │   └── {size = 1, data = f}
+	        └── {size = 2}
+	            └── {size = 2, data = &t[2]}
 
 3. Delete ``r2``.
 
@@ -297,26 +297,16 @@ If we'd like to perform update operations in place, we should allocate additiona
 For memory optimization we make some changes in the algorithms. We don’t do operations in place in the rope; instead, we save the operation to the rope node. Output of the algorithm is a sorted sequence of operations which produces the same result as the input sequence.
 
 	struct rope {
-		rope *left;
-		rope *right;
-		int weight;
-		field *field_list;
-		op_list *ops;
+		/* number of fields in the rope */
+		size_t size;
+		/* the depth of the rope */
+		size_t depth;
+		/* pointer to left child (NULL for leaf) */
+		struct rope *left;
+		/* pointer to right child (NULL for leaf) */
+		struct rope *right;
+		/* pointer on fields data (NULL for interior nodes) */
+		void *fields;
+		/* The list of operations which should be applied to this field */
+		op *op_list;
 	};
-
-	/* insert operations to rope*/
-	rope_node *root = new_rope(tuple->fields, tuple->fields_count);
-	foreach (op = op_list) {
-		rope_node *r = get_field_from_rope(root, op->fiend_no);
-		put_to_list(op, r->ops);
-	}
-
-	/* do tree traversal from left to rigth: calc new tuple length*/
-	length = 0;
-	foreach (rope_node *r = root)
-		length += get_node_length(r);
-
-	/* do tree traversal from left to rigth: create and fill new tuple */
-	new_tuple = create_tuple(length);
-	foreach (rope_node *r = root)
-		apply_ops_to_field(new_tuple, r->ops);
