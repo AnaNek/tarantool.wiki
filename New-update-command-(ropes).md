@@ -83,7 +83,7 @@ The rope is data structure which allow use sequencing data (like vector, list, t
 
 The rope has two main operations _split_ and _concatenate_. Another operations like extract, insert, delete are defined via _split_ and _concatenate_.
 
-A tuple can be present as string, where tuple fields are characters of string.
+A tuple can be present as string, where tuple fields are characters of string. In leaf nodes we will be keep pointer to tuple fields.
 
 	struct rope {
 		/* number of fields in the rope */
@@ -100,8 +100,10 @@ A tuple can be present as string, where tuple fields are characters of string.
 
 In beginning rope has only one leaf node which have all tuple fields:
 
-	    r
-	    └── {n: f0, f1, ... , fn-1}
+	    t = {f0, f1, ... , fn-1}
+	         ^----------------+
+	    r                     |                
+	    └── {len = n, data = &t[0]}
 
 When we'd like to modify i-th field we should _extract_ it node which has only this field. The extract algorithm is pretty simple:
 
@@ -130,26 +132,37 @@ Pseudocode:
 
 For example we have rope:
 
-	    r
-	    └── {4: 0, 1, 'a', 'b'}
+	    t = {0, 1, 'a', 'b'}
+	         ^
+	         +----------------+
+	    r                     |
+	    └── {len = 4, data = &t[0]}
 
 1. Split rope ``r`` on three ropes:
 
-	    r1
-	    └── {1: 0}
-	    r2
-	    └── {1: 1}
-	    r3
-	    └── {2: 'a', 'b'}
+	    t = {0, 1, 'a', 'b'}
+	         ^  ^   ^
+	         |  |   +-----------------+
+	         |  +-------------------+ |
+	         +----------------+     | |
+	    r1                    |     | |
+	    |                     |     | |
+	    └── {len = 1: data = &t[0]} | |
+	    r2                    +-----+ |
+	    |                     |       |
+	    └── {len = 1: data = &t[1]}   |
+	    r3                    +-------+
+	    |                     |
+	    └── {len = 2: data = &t[2]}
 
 2. concatenate the ropes:
 
 	    r
-	    └── {4}
-	        ├── {1: 0}
-	        └── {3}
-	            ├── {1: 1}
-	            └── {2: 'a', 'b'}
+	    └── {len = 4}
+	        ├── {len = 1: data = &t[0]}
+	        └── {len = 3}
+	            ├── {len = 1: data = &t[1]}
+	            └── {len = 2: data = &t[2]}
 
 If we'd like to perform update operations in place, we should allocate additional buffers for intermediate results, since we can't modify the original tuple. However, if we allocate new tuple space in advance and then we do operations right in the new tuple, we can reduce additional memory allocation to few cases where it is really needed. For example, if we set field to a huge value and then, with the next operation, we reduce it to a small value, the intermediate result (after SET) can't overflow the new tuple buffer.
 
