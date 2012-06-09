@@ -109,6 +109,8 @@ In beginning rope has only one leaf node which have all tuple fields:
 	    r                     |                
 	    └── {size = n, data = &t[0]}
 
+When we'd like to apply operation to the field, we should _extract_ it to separate node which contains only this field. The new field value should store in a temporary buffer. Than when all operations are applied, we should do rope traversal and calculate result tuple length. In next rope traversal store field values in result tuple.
+
 ### Extract field
 
 When we'd like to modify i-th field we should _extract_ it node which has only this field. The extract algorithm is pretty simple:
