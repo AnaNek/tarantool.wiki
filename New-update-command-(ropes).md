@@ -113,9 +113,9 @@ In beginning rope has only one leaf node which have all tuple fields:
 
 When we'd like to modify i-th field we should _extract_ it node which has only this field. The extract algorithm is pretty simple:
 
-1. Find leaf node which has i-th field. If the node has only i-th field (node->size == 1) then return the node;
-2. Split the rope in 3 part: the first which has fields from 0 to i-1, the second which has only i-th field and the third which has fields from i+1 to n-1;
-3. Concatenate all ropes to one;
+1. Find leaf node which has i-th field. If the node has only i-th field ``(node->size == 1)`` then return the node;
+2. Split the rope in 3 part: the first one ``r1`` which has fields from 0 to i-1, the second one ``r2`` which has only i-th field and the third one ``r3`` which has fields from i+1 to n-1;
+3. Concatenate ``r1`` with ``r2`` then the result concatenate ``r3``;
 4. Return node which has i-th field.
 
 Pseudocode:
@@ -153,22 +153,22 @@ For example we have rope:
 	         +----------------+     | |
 	    r1                    |     | |
 	    |                     |     | |
-	    └── {len = 1: data = &t[0]} | |
+	    └── {len = 1, data = &t[0]} | |
 	    r2                    +-----+ |
 	    |                     |       |
-	    └── {len = 1: data = &t[1]}   |
+	    └── {len = 1, data = &t[1]}   |
 	    r3                    +-------+
 	    |                     |
-	    └── {len = 2: data = &t[2]}
+	    └── {len = 2, data = &t[2]}
 
 2. concatenate the ropes:
 
 	    r
 	    └── {len = 4}
-	        ├── {len = 1: data = &t[0]}
+	        ├── {len = 1, data = &t[0]}
 	        └── {len = 3}
-	            ├── {len = 1: data = &t[1]}
-	            └── {len = 2: data = &t[2]}
+	            ├── {len = 1, data = &t[1]}
+	            └── {len = 2, data = &t[2]}
 
 ### Insert new field
 
@@ -181,7 +181,7 @@ Not all operations work under existed fields. The INSERT operation creates new f
 Then we should insert it to the rope by following algorithm:
 
 1. Split the rope on two part. The first one ``r1`` contains all fields from 0 to j - 1 and another one ``r2`` all fields from j to n - 1;
-2. Concatenate ``r1`` with ``r2`` then concatenate result with ``r2``.
+2. Concatenate ``r1`` with ``ri`` then concatenate result with ``r2``.
 
 Pseudocode:
 
@@ -194,6 +194,101 @@ Pseudocode:
 		rope_concat(r1, ri);
 		rope_concat(r1, r2);
 	}
+
+For example, we have rope ``r`` and inserting field ``f`` which we should insert before the first element:
+
+	    r
+	    └── {len = 4}
+	        ├── {len = 1, data = &t[0]}
+	        └── {len = 3}
+	            ├── {len = 1, data = &t[1]}
+	            └── {len = 2, data = &t[2]}
+	    ri
+	    └── {len = 1, data = &f}
+
+1. Split ``r`` on ``r1`` and ``r2``:
+
+	    r1
+	    └── {len = 1, data = &t[0]}
+
+	    r2
+	    └── {len = 3}
+	        ├── {len = 1, data = &t[1]}
+	        └── {len = 2, data = &t[2]}
+
+2. Concatenate ``r1`` and ``ri``
+
+	    r1
+	    ├── {len = 1, data = &t[0]}
+	    └── {len = 1, data = &f}
+
+3. Concatenate result with ``r2``:
+
+	    r
+	    └── {len = 5}
+	        ├── {len = 2}
+	        │   ├── {len = 1, data = &t[0]}
+	        │   └── {len = 1, data = f}
+	        └── {len = 3}
+	            ├── {len = 1, data = &t[1]}
+	            └── {len = 2, data = &t[2]}
+
+### Delete a field
+
+Also the UPDATE command can delete existed fields, that's why we should support delete operations from ropes. The algorithm is pretty much like _extract_ algorithm:
+
+1. Split the rope in 3 part: the first one ``r1`` which has fields from 0 to i-1, the second one ``r2`` which has only i-th field and the third one ``r3`` which has fields from i+1 to n-1;
+2. Concatenate ``r1`` with ``r3``;
+3. Delete ``r2``.
+
+Pseudocode:
+
+	void
+	delete_field_from_rope(rope root, int i)
+	{
+		rope cut_node = rope_split(root, i - 1);
+		rope cut_tail = rope_split(cut_node, 1);
+		rope_concat(root, cut_tail);
+		rope_delete(cut_node);
+	}
+
+For example, we have rope ``r`` and we'd like to delete field 2:
+
+	    r
+	    └── {len = 5}
+	        ├── {len = 2}
+	        │   ├── {len = 1, data = &t[0]}
+	        │   └── {len = 1, data = f}
+	        └── {len = 3}
+	            ├── {len = 1, data = &t[1]}
+	            └── {len = 2, data = &t[2]}
+
+1. Split ``r`` on ``r1`` and ``r2``:
+
+	    r1
+	    └── {len = 2}
+	        ├── {len = 1, data = &t[0]}
+	        └── {len = 1, data = f}
+	    r2
+	    └── {len = 1, data = &t[1]}
+
+	    r3
+	    └── {len = 2}
+	        └── {len = 2, data = &t[2]}
+
+2. Concatenate ``r1`` and ``r3``:
+
+	    r
+	    └── {len = 4}
+	        ├── {len = 2}
+	        │   ├── {len = 1, data = &t[0]}
+	        │   └── {len = 1, data = f}
+	        └── {len = 2}
+	            └── {len = 2, data = &t[2]}
+
+3. Delete ``r2``.
+
+### Optimization issues
 
 If we'd like to perform update operations in place, we should allocate additional buffers for intermediate results, since we can't modify the original tuple. However, if we allocate new tuple space in advance and then we do operations right in the new tuple, we can reduce additional memory allocation to few cases where it is really needed. For example, if we set field to a huge value and then, with the next operation, we reduce it to a small value, the intermediate result (after SET) can't overflow the new tuple buffer.
 
