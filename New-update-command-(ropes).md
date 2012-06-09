@@ -326,7 +326,7 @@ Pseudocode:
 	do_update(tuple, op_list)
 	{
 		/* put all operations to the rope */
-		rope root = rope_new(&tuple.value[0], &tuple.cardinality);
+		rope root = rope_new(&tuple.value[0], tuple.cardinality, tuple.length);
 		foreach (op = op_list)
 			switch (op.opcode) {
 			case INSERT:
