@@ -70,6 +70,8 @@ Since the algorithm uses lazy node allocation, it is easy to show that the list 
 
 ## Cut the rope
 
+### The rope
+
 The linear data structures like vector, list, queue, etc have linear computable complexity of search or insertion. We can try to use a tree-like data structure instead, such as 'rope'.
 
 The rope is data structure which allow use sequencing data (like vector, list, tuple etc..) in tree representation. Indexing computable complexity of the rope is O(log(n)) (it's faster than _list_) and insert computable complexity of the rope new element in O(log(n)) time (it's faster than _vector_). The re-balancing procedure helps to keep the rope O(log(n)) depth.
@@ -82,6 +84,8 @@ The rope is data structure which allow use sequencing data (like vector, list, t
 	delete		O(log(n))	O(1)	O(n)
 
 The rope has two main operations _split_ and _concatenate_. Another operations like extract, insert, delete are defined via _split_ and _concatenate_.
+
+### Tuple presentation in the rope
 
 A tuple can be present as string, where tuple fields are characters of string. In leaf nodes we will be keep pointer to tuple fields.
 
@@ -105,6 +109,8 @@ In beginning rope has only one leaf node which have all tuple fields:
 	    r                     |                
 	    └── {len = n, data = &t[0]}
 
+### Extract field
+
 When we'd like to modify i-th field we should _extract_ it node which has only this field. The extract algorithm is pretty simple:
 
 1. Find leaf node which has i-th field. If the node has only i-th field (node->size == 1) then return the node;
@@ -115,17 +121,17 @@ When we'd like to modify i-th field we should _extract_ it node which has only t
 Pseudocode:
 
 	rope
-	extract_field_from_rope(rope root, int n)
+	extract_field_from_rope(rope root, int i)
 	{
-		rope *r = find_rope_node(root, n);
+		rope *r = find_rope_node(root, i);
 		if (r->size == 1)
 			return r;
 	
 		/* The node constans mode than one field. Split it’s on tree parts and concat it. */
-		rope cut_node = split_rope(root, n - 1);
-		rope cut_tail = split_rope(cut_node, 1);
-		concat_rope(root, cut_node);
-		concat_rope(root, cut_tail);
+		rope cut_node = rope_split(root, i - 1);
+		rope cut_tail = rope_split(cut_node, 1);
+		rope_concat(root, cut_node);
+		rope_concat(root, cut_tail);
 	
 		return cut_node;
 	}
@@ -163,6 +169,31 @@ For example we have rope:
 	        └── {len = 3}
 	            ├── {len = 1: data = &t[1]}
 	            └── {len = 2: data = &t[2]}
+
+### Insert new field
+
+Not all operations work under existed fields. The INSERT operation creates new field. We should create new leaf node which contain one inserted field:
+
+	op = {opcode = INSERT, field_no = i, value = new_field}
+
+	ri = {len = 1, data = &op.value}
+
+Then we should insert it to the rope by following algorithm:
+
+1. Split the rope on two part. The first one ``r1`` contains all fields from 0 to j - 1 and another one ``r2`` all fields from j to n - 1;
+2. Concatenate ``r1`` with ``r2`` then concatenate result with ``r2``.
+
+Pseudocode:
+
+	void
+	insert_field_to_rope(rope root, int i, void *field)
+	{
+		ri = rope_new(1, field);
+		r1 = root;
+		r2 = rope_split(root, i);
+		rope_concat(r1, ri);
+		rope_concat(r1, r2);
+	}
 
 If we'd like to perform update operations in place, we should allocate additional buffers for intermediate results, since we can't modify the original tuple. However, if we allocate new tuple space in advance and then we do operations right in the new tuple, we can reduce additional memory allocation to few cases where it is really needed. For example, if we set field to a huge value and then, with the next operation, we reduce it to a small value, the intermediate result (after SET) can't overflow the new tuple buffer.
 
