@@ -91,9 +91,9 @@ A tuple can be present as string, where tuple fields are characters of string. I
 
 	struct rope {
 		/* number of fields in the rope */
-		size_t size;
+		int size;
 		/* the depth of the rope */
-		size_t depth;
+		int depth;
 		/* pointer to left child (NULL for leaf) */
 		struct rope *left;
 		/* pointer to right child (NULL for leaf) */
@@ -150,16 +150,16 @@ For example we have rope:
 
 	    t = {0, 1, 'a', 'b'}
 	         ^  ^   ^
-	         |  |   +-----------------+
-	         |  +-------------------+ |
-	         +----------------+     | |
-	    r1                    |     | |
-	    |                     |     | |
+	         |  |   +------------------+
+	         |  +--------------------+ |
+	         +----------------+      | |
+	    r1                    |      | |
+	    |                     |      | |
 	    └── {size = 1, data = &t[0]} | |
-	    r2                    +-----+ |
-	    |                     |       |
+	    r2                    +------+ |
+	    |                     |        |
 	    └── {size = 1, data = &t[1]}   |
-	    r3                    +-------+
+	    r3                    +--------+
 	    |                     |
 	    └── {size = 2, data = &t[2]}
 
@@ -187,7 +187,7 @@ Then we should insert it to the rope by following algorithm:
 
 Pseudocode:
 
-	void
+	rope
 	insert_field_to_rope(rope root, int i, void *field)
 	{
 		ri = rope_new(1, field);
@@ -195,6 +195,7 @@ Pseudocode:
 		r2 = rope_split(root, i);
 		rope_concat(r1, ri);
 		rope_concat(r1, r2);
+		return ri;
 	}
 
 For example, we have rope ``r`` and inserting field ``f`` which we should insert before the first element:
@@ -300,15 +301,49 @@ For memory optimization we make some changes in the algorithms. We don’t do op
 
 	struct rope {
 		/* number of fields in the rope */
-		size_t size;
+		int size;
 		/* the depth of the rope */
-		size_t depth;
+		int depth;
+		/* pointer to parent (NULL for root) */
+		struct rope *parent;
 		/* pointer to left child (NULL for leaf) */
 		struct rope *left;
 		/* pointer to right child (NULL for leaf) */
 		struct rope *right;
 		/* pointer on fields data (NULL for interior nodes) */
 		void *fields;
+		/* fields length */
+		int fields_length;
 		/* The list of operations which should be applied to this field */
-		op *op_list;
+		list *ops;
 	};
+
+On the first stage we apply only INSERT and DELETE operations, another operations we just push back to node operations list and update fields_length (from leaf to parent). On the next stage, when all operations were grouped by field number and we result tuple length was calculated, we can apply operations to fields.
+
+Pseudocode:
+
+	void
+	do_update(tuple, op_list)
+	{
+		/* put all operations to the rope */
+		rope root = rope_new(&tuple.value[0], &tuple.cardinality);
+		foreach (op = op_list)
+			switch (op.opcode) {
+			case INSERT:
+				rope ri = insert_field_to_rope(root, op.field_no, op.value);
+				break;
+			case DELETE:
+				delete_field_from_rope(root, op.field_no);
+				break;
+			default:
+				rope r = extract_field_from_rope(root, op.field_no);
+				update_fields_length(r, op);
+				list_push_back(r.ops, op);
+				break;
+			}
+
+		tuple = tuple_new(root.field_length);
+		/* Apply ops to each field and write result to new tuple */
+		foreach_leaf (l = root)
+			apply_ops_to_field(tuple, l->field, l->ops);
+	}
