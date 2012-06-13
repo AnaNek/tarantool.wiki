@@ -1,10 +1,10 @@
 # What’s wrong with the old UPDATE?
 
-The current UPDATE command implementation has a few logical defects. The old algorithm recalculates tuple indexes at the  last moment, and thus it can’t operate with inserted fields in the same command which inserts them, and when a command is split in two or more commands, the end result may be different. Some operation sequences, such as ``push_back(field)`` (it equals to ``insert(field, -1)``) ``pop_back(field)`` (it equals to ``delete(-1)``) have non-obvious behavior.
+The current UPDATE request implementation has a few logical defects. The old algorithm recalculates tuple indexes at the  last moment, and thus it can’t operate with inserted fields in the same request which inserts them, and when a request containing several operations, e.g. inserts, is split in two or more requests, the end result may be different from the case when all these operations are put together. Some operation sequences, such as ``push_back(field)`` (it equals to ``insert(field, -1)``) ``pop_back(field)`` (it equals to ``delete(-1)``) have non-obvious behavior.
 
 That is why we should develop a new algorithm which doesn’t have the described defect. The algorithm should satisfy the following criteria:
-  - Any sequence of operations, executed either as one big command or as two or more small commands (with the save ordering) should have the same effect;
-  - The algorithm should have computational complexity O(n*log(n)) or lower, where n is the number of operations in the command (we assume that n << m, where m is the number of fields in the tuple);
+  - Any sequence of operations, executed either in a single request or as two or more smaller requests (with the same ordering) should have the same effect;
+  - The algorithm should have computational complexity O(n*log(n)) or lower, where n is the number of operations in the request packet (we assume that n << m, where m is the number of fields in the tuple);
   - The algorithm should be optimized to minimize memory allocation.
 
 # An alternative
@@ -12,16 +12,17 @@ That is why we should develop a new algorithm which doesn’t have the described
 ## Back to the future
 
 A simple implementation which satisfies the criteria is:
-Move all tuple fields to a vector;
-Apply all operation to the fields of the vector;
-Write the  vector to the new tuple.
+* move all tuple fields to a vector,
+* apply all operations to the fields of the vector,
+* write the  vector to the new tuple.
+
 It has computational complexity O(m*m), where m -- the number of fields in the tuple. However m >> n, therefore O(m*m) > O(n*log(n)).
 
-## The list can help
+## A list can help
 
-We can modify our algorithm in the following way:
-Create a list which initially has only one element -- a blob with all tuple fields;
-When there is an operation on field i, we iterate through the list until we find an element which "contains" the required field. If the element spans more than one field, we spit it in three: a head (all fields before the  required field), the required field and a tail (all fields after the required field).
+The algorithm from the previous section can be modified in the following way:
+* create a list which initially contains only one element -- a blob with all tuple fields?
+* when there is an operation on field i, iterate through the list until an element which "contains" the required field is found. If the element spans more than one field, spit it in 3 parts: a head (all fields before the  required field), the required field, and a tail (all fields after the required field).
 
 Pseudo code:
 
@@ -50,12 +51,12 @@ Pseudo code:
 	struct field *
 	split_list(list *head, int n)
 	{
-		/* create list node with have only required field (fields_count == 1) */
+		/* create a list node with the required field only (field_count == 1) */
 		list *cut_node = create_list(get_field(l->first_field, n), 1);
 		/* create list node with tail after required field */
-		list *cut_ tail = create_list(get_field(l->first_field, n + 1), l->fields_count - n - 1);
+		list *cut_ tail = create_list(get_field(l->first_field, n + 1), l->field_count - n - 1);
 		/* decrease fields count in head, now it have only fields before required field */
-		head->fields_count = n;
+		head->field_count = n;
 		/* save pointer to tail */
 		list *tail = head->next;
 		/* linking cut_node and cut_tail to list */
@@ -66,15 +67,15 @@ Pseudo code:
 		return cut_node->first_field;
 	}
 
-Since the algorithm uses lazy node allocation, it is easy to show that the list will have fewer nodes than n + 2, therefore computable complexity of the algorithm is O(n*n).
+Since the algorithm uses lazy node allocation, it is easy to show that the list will have fewer nodes than n + 2, therefore computational complexity of the algorithm is O(n*n).
 
-## Cut the rope
+## Lowering algorithm complexity
 
-### The rope
+### Rope: introduction
 
-The linear data structures like vector, list, queue, etc have linear computable complexity of search or insertion. We can try to use a tree-like data structure instead, such as 'rope'.
+Linear data structures like vector, list or queue have linear computational complexity of search or insertion. We can try to use a tree-like data structure instead, such as 'rope'.
 
-The rope is data structure which allow use sequencing data (like vector, list, tuple etc..) in tree representation. Indexing computable complexity of the rope is O(log(n)) (it's faster than _list_) and insert computable complexity of the rope new element in O(log(n)) time (it's faster than _vector_). The re-balancing procedure helps to keep the rope O(log(n)) depth.
+Rope is a data structure which allows to access sequential data (like elements of a tree or a list) using a tree representation. Computational complexity of a search in a rope is O(log(n)) (it's faster than _list_) and computational complexity of an insert into a rope is O(log(n)) (it's faster than _vector_). A re-balancing procedure helps to keep rope depth under O(log(n)).
 
 	Operations	Rope		List	Vector
 	index		O(log(n))	O(n)	O(1)
@@ -83,11 +84,11 @@ The rope is data structure which allow use sequencing data (like vector, list, t
 	insert		O(log(n))	O(1)	O(n)
 	delete		O(log(n))	O(1)	O(n)
 
-The rope has two main operations _split_ and _concatenate_. Another operations like extract, insert, delete are defined via _split_ and _concatenate_.
+Rope has two main operations: _split_ and _concatenate_. Other operations like search, insertion, deletion are implemented by means of _split_ and _concatenate_.
 
-### Tuple presentation in the rope
+### Tuple representation in the rope
 
-A tuple can be present as string, where tuple fields are characters of string. In leaf nodes we will be keep pointer to tuple fields.
+A tuple can be represented as a string, where tuple fields are characters of the string. Leaf nodes of the rope will therefore contain pointers either to fields of the old tuple, or to the new fields.
 
 	struct rope {
 		/* number of fields in the rope */
@@ -98,27 +99,27 @@ A tuple can be present as string, where tuple fields are characters of string. I
 		struct rope *left;
 		/* pointer to right child (NULL for leaf) */
 		struct rope *right;
-		/* pointer on fields data (NULL for interior nodes) */
+		/* pointer on fields data (NULL for internal nodes) */
 		void *fields;
 	};
 
-In beginning rope has only one leaf node which have all tuple fields:
+In the beginning, the rope has only one leaf node which contains all tuple fields:
 
 	    t = {f0, f1, ... , fn-1}
 	         ^----------------+
 	    r                     |                
 	    └── {size = n, data = &t[0]}
 
-When we'd like to apply operation to the field, we should _extract_ it to separate node which contains only this field. The new field value should store in a temporary buffer. Than when all operations are applied, we should do rope traversal and calculate result tuple length. In next rope traversal store field values in result tuple.
+When we'd like to apply an operation to a field, we should first _extract_ it to a separate node which contains only this field. The new field value should be stored in a temporary buffer. When all operations are applied, we should do rope traversal and calculate the resulting tuple length. In the next rope traversal values of new fields are stored in a new tuple.
 
-### Extract field
+### Extracting a field
 
-When we'd like to modify i-th field we should _extract_ it node which has only this field. The extract algorithm is pretty simple:
+When we'd like to modify i-th field of a tuple, we should first _extract_ it to a rope node which contains only this field. The extract algorithm is:
 
 1. Find leaf node which has i-th field. If the node has only i-th field ``(node->size == 1)`` then return the node;
-2. Split the rope in 3 part: the first one ``r1`` which has fields from 0 to i-1, the second one ``r2`` which has only i-th field and the third one ``r3`` which has fields from i+1 to n-1;
-3. Concatenate ``r1`` with ``r2`` then the result concatenate ``r3``;
-4. Return node which has i-th field.
+2. Split the rope in 3 parts: the first one ``r1`` which has fields from 0 to i-1, the second one ``r2`` which has only i-th field and the third one ``r3`` which has fields from i+1 to n-1;
+3. Concatenate ``r1`` with ``r2``, and then  concatenate the result with ``r3``;
+4. Return the node which has i-th field.
 
 Pseudocode:
 
@@ -138,7 +139,7 @@ Pseudocode:
 		return cut_node;
 	}
 
-For example we have rope:
+For example we have a rope:
 
 	    t = {0, 1, 'a', 'b'}
 	         ^
@@ -146,7 +147,7 @@ For example we have rope:
 	    r                     |
 	    └── {size = 4, data = &t[0]}
 
-1. Split rope ``r`` on three ropes:
+1. Split rope ``r`` in three:
 
 	    t = {0, 1, 'a', 'b'}
 	         ^  ^   ^
@@ -163,7 +164,7 @@ For example we have rope:
 	    |                     |
 	    └── {size = 2, data = &t[2]}
 
-2. concatenate the ropes:
+2. Concatenate the ropes:
 
 	    r
 	    └── {size = 4}
@@ -172,7 +173,7 @@ For example we have rope:
 	            ├── {size = 1, data = &t[1]}
 	            └── {size = 2, data = &t[2]}
 
-### Insert new field
+### Inserting a new field
 
 Not all operations work under existed fields. The INSERT operation creates new field. We should create new leaf node which contain one inserted field:
 
