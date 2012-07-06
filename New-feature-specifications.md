@@ -1,2 +1,2 @@
 * List of specifications
-  - [[New update command (ropes)]]
+  - [[UPDATE request implementation (ropes)]]
