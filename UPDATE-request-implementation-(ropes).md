@@ -26,6 +26,7 @@ The algorithm from the previous section can be modified in the following way:
 
 Pseudo code:
 
+```c
 	struct list {
 		struct list *next;
 		struct field *first_field;
@@ -67,6 +68,8 @@ Pseudo code:
 		return cut_node->first_field;
 	}
 
+```
+
 Since the algorithm uses lazy node allocation, it is easy to show that the list will have fewer nodes than n + 2, therefore computational complexity of the algorithm is O(n*n).
 
 ## Lowering algorithm complexity
@@ -90,6 +93,7 @@ Rope has two main operations: _split_ and _concatenate_. Other operations like s
 
 A tuple can be represented as a string, where tuple fields are characters of the string. Leaf nodes of the rope will therefore contain pointers either to fields of the old tuple, or to the new fields.
 
+```c
 	struct rope {
 		/* number of fields in the rope */
 		int size;
@@ -102,6 +106,7 @@ A tuple can be represented as a string, where tuple fields are characters of the
 		/* pointer on fields data (NULL for internal nodes) */
 		void *fields;
 	};
+```
 
 In the beginning, the rope has only one leaf node which contains all tuple fields:
 
@@ -123,6 +128,7 @@ When we'd like to modify i-th field of a tuple, we should first _extract_ it to 
 
 Pseudocode:
 
+```c
 	rope
 	extract_field_from_rope(rope root, int i)
 	{
@@ -138,6 +144,7 @@ Pseudocode:
 	
 		return cut_node;
 	}
+```
 
 For example we have a rope:
 
@@ -188,6 +195,8 @@ Then we should insert it to the rope by following algorithm:
 
 Pseudocode:
 
+```c
+
 	rope
 	insert_field_to_rope(rope root, int i, void *field)
 	{
@@ -198,6 +207,8 @@ Pseudocode:
 		rope_concat(r1, r2);
 		return ri;
 	}
+
+```
 
 For example, we have rope ``r`` and inserting field ``f`` which we should insert before the first element:
 
@@ -247,6 +258,8 @@ Also the UPDATE command can delete existed fields, that's why we should support 
 
 Pseudocode:
 
+```c
+
 	void
 	delete_field_from_rope(rope root, int i)
 	{
@@ -255,6 +268,8 @@ Pseudocode:
 		rope_concat(root, cut_tail);
 		rope_delete(cut_node);
 	}
+
+```
 
 For example, we have rope ``r`` and we'd like to delete field 2:
 
@@ -300,6 +315,8 @@ If we'd like to perform update operations in place, we should allocate additiona
 
 For memory optimization we make some changes in the algorithms. We don’t do operations in place in the rope; instead, we save the operation to the rope node. Output of the algorithm is a sorted sequence of operations which produces the same result as the input sequence.
 
+```c
+
 	struct rope {
 		/* number of fields in the rope */
 		int size;
@@ -319,10 +336,13 @@ For memory optimization we make some changes in the algorithms. We don’t do op
 		list *ops;
 	};
 
+```
+
 On the first stage we apply only INSERT and DELETE operations, another operations we just push back to node operations list and update fields_length (from leaf to parent). On the next stage, when all operations were grouped by field number and we result tuple length was calculated, we can apply operations to fields.
 
 Pseudocode:
 
+```c
 	void
 	do_update(tuple, op_list)
 	{
@@ -348,3 +368,5 @@ Pseudocode:
 		foreach_leaf (l = root)
 			apply_ops_to_field(tuple, l->field, l->ops);
 	}
+
+```
