@@ -1,4 +1,3 @@
-
 Moving metadata to the system data dictionary,
 an overall plan and a step by step instruction
 for the first step.
@@ -6,7 +5,7 @@ for the first step.
 
 1. System space configuration.
 
-
+```
 struct space
 {
     int id;
@@ -14,10 +13,11 @@ struct space
     string name;
     type default_type;
 };
-
+```
 
 - do not add non-existing flags in the first spec, therefore:
 
+```
 struct space
 {
     int id;
@@ -29,7 +29,9 @@ struct space
     array{trigger} before_replace; -< stored in a separate space
     array{trigger} after_replace; -< stored in a separate space
 };
+```
 
+```
 struct index
 {
     int id;
@@ -37,10 +39,12 @@ struct index
     srting name;
     array[field_no] fields;
 };
+```
 
 - CREATE SPACE
 
 box.insert(box.super, "name");
+
 
 -> 
   1. invoke before trigger "check" -> check that the data is consistent
