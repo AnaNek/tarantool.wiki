@@ -9,10 +9,8 @@ Space #-1: `space`
 
 **Fields:**
 
-+ `space_id`: NUM - autoincrement, an internal identifier which is needed to
-   maintain consistency in system spaces
-+ `name`: STR - space name - must be unique
 + `no`: NUM - space number for binary protocol, user-is_defined, `(0, SPACE_NO_MAX)`
++ `name`: STR - space name - must be unique
 + `arity`: NUM - if not zero then space tuples must have exactly `arity` fields
     (deprecated and will be removed in the future versions)
 + `flags`: NUM = {`IS_TEMPORARY`} bit flags
@@ -20,8 +18,7 @@ Space #-1: `space`
 
 **Indexes:**
 
-+ `pk`: TREE, unique=1, {`space_id`}
-+ `no`: TREE, unique=1, {`no`} - `no` uniqueness
++ `pk`: TREE, unique=1, {`no`} - primary key + `no` uniqueness
 + `name`: TREE, unique=1, {`name`} - `name` uniqueness
 
 **Before Trigger:**
@@ -33,7 +30,7 @@ before(old_tuple, new_tuple) {
             raise();
         if (!name_is_valid(new_tuple.name)
             raise();
-        if (new_tuple.no >= SPACE_NO_MAX)
+        if (new_tuple.no >= BOX_SPACE_MAX)
             raise();
         if (new_tuple.flags & IS_TEMPORARY == 0)
             raise(); /* remove in future */
@@ -41,10 +38,10 @@ before(old_tuple, new_tuple) {
         /* Check field descriptions */
 
         if (old_tuple != NULL) {
-            if (old_tuple.space_id != new_tuple.space_id)
+            if (old_tuple.no != new_tuple.no)
                 raise();
 
-            if (!space_is_empty(old_tuple.space_id)) {
+            if (!space_is_empty(old_tuple.no)) {
                 if (old_tuple.arity != new_tuple.arity)
                     raise();
             }
@@ -53,8 +50,8 @@ before(old_tuple, new_tuple) {
         if (!space_is_empty(old_tuple.space_id))
             raise();
 
-        delete from index where space_id = old_tuple.space_id;
-        delete from trigger where space_id = old_tuple.space_id;
+        delete from index where space_no = old_tuple.space_no;
+        delete from trigger where space_no = old_tuple.space_no;
     }
 
     return new_tuple;
@@ -66,7 +63,7 @@ before(old_tuple, new_tuple) {
 ```C
 after(old_tuple, new_tuple) {
     if (old_tuple != NULL)
-        invalidate_space_cache(old_tuple.space_id);
+        invalidate_space_cache(old_tuple.space_no);
 }
 ```
 
@@ -75,11 +72,9 @@ Space #-2: `index`
 
 **Fields:**
 
-+ `index_id`: NUM - autoincrement, an internal identifier which is needed to
-   maintain consistency in system spaces
++ `index_no`: NUM - index number for binary protocol, user-is_defined, `(0, INDEX_NO_MAX)`
 + `name`: STR index name
-+ `no`: NUM - index number for binary protocol, user-is_defined, `(0, INDEX_NO_MAX)`
-+ `space_id`: NUM - space identifier
++ `space_no`: NUM - space identifier
 + `type`: NUM index type (TREE, HASH, BITSET)
 + `is_unique`: NUM
 + `no`: NUM,  ... field numbers (stored inline)
@@ -133,53 +128,6 @@ after(old_tuple, new_tuple) {
         invalidate_space_cache(old_tuple.space_id);
 }
 ```
-
-Space #-3: `trigger`
--------------------------
-
-**Fields:**
-
-+ `trigger_id`: NUM - trigger identifier
-+ `space_id`: NUM - space identifier
-+ `type`: NUM = {`BEFORE`, `AFTER`}
-+ `lang`: NUM = {`builtin`, `lua`, `js`, etc.}
-+ `fun`: STR field type
-+ `args`: ... (stored inline)
-
-**Indexes:**
-
-+ `pk`: TREE, {`trigger_id`}, unique=1
-+ `type`: TREE, {`space_id`, `type`}
-
-
-```C
-before(old_tuple, new_tuple) {
-    if (new_tuple != NULL) {
-        if (new_tuple.field_count < 5)
-            raise();
-        if (!lang_is_valid(new_tuple.lang)
-            raise();
-        if (!name_is_valid(new_tuple.fun)
-            raise();
-
-        if (!space_is_defined(new_tuple.space_id))
-            raise();
-    }
-
-    return new_tuple;
-}
-```
-
-**After Trigger:**
-
-```C
-after(old_tuple, new_tuple) {
-    if (old_tuple != NULL)
-        invalidate_space_cache(old_tuple.space_id);
-}
-```
-
-TBD: how to add `on_connect`/`on_disconnect` triggers to this space?
 
 Notes
 -----
