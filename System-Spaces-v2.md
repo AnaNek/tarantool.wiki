@@ -1,4 +1,3 @@
-
 System Spaces
 =============
 
@@ -21,9 +20,9 @@ Space #-1: `space`
 
 **Indexes:**
 
-+ `pk`: HASH, unique=1, {`space_id`}
-+ `no`: HASH, unique=1, {`no`} - `no` uniqueness
-+ `name`: HASH, unique=1, {`name`} - `name` uniqueness
++ `pk`: TREE, unique=1, {`space_id`}
++ `no`: TREE, unique=1, {`no`} - `no` uniqueness
++ `name`: TREE, unique=1, {`name`} - `name` uniqueness
 
 **Before Trigger:**
 
