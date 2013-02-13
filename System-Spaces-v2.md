@@ -17,19 +17,20 @@ Space #-1: `space`
 + `arity`: NUM - if not zero then space tuples must have exactly `arity` fields
     (deprecated and will be removed in the future versions)
 + `flags`: NUM = {`IS_TEMPORARY`} bit flags
++ `no`: NUM, `type`: NUM, ... field types (stored inline)
 
 **Indexes:**
 
 + `pk`: HASH, unique=1, {`space_id`}
-+ `name`: HASH, unique=1, {`name`} - `name` uniqueness
 + `no`: HASH, unique=1, {`no`} - `no` uniqueness
++ `name`: HASH, unique=1, {`name`} - `name` uniqueness
 
 **Before Trigger:**
 
 ```C
 before(old_tuple, new_tuple) {
     if (new_tuple != NULL) {
-        if (new_tuple.field_count != 4)
+        if (new_tuple.field_count < 4)
             raise();
         if (!name_is_valid(new_tuple.name)
             raise();
@@ -37,6 +38,8 @@ before(old_tuple, new_tuple) {
             raise();
         if (new_tuple.flags & IS_TEMPORARY == 0)
             raise(); /* remove in future */
+            
+        /* Check field descriptions */
 
         if (old_tuple != NULL) {
             if (old_tuple.space_id != new_tuple.space_id)
@@ -51,9 +54,7 @@ before(old_tuple, new_tuple) {
         if (!space_is_empty(old_tuple.space_id))
             raise();
 
-        delete from space_field where space_id = old_tuple.space_id;
         delete from index where space_id = old_tuple.space_id;
-        delete from index_field where space_id = old_tuple.space_id;
         delete from trigger where space_id = old_tuple.space_id;
     }
 
@@ -70,74 +71,7 @@ after(old_tuple, new_tuple) {
 }
 ```
 
-Space #-2: `space_field`
--------------------------
-
-**Fields:**
-
-+ `space_id`: NUM - space identifier (it is not `space.no`!)
-+ `no`: NUM - field number for iproto binary protocol. user-is_defined, `(0, FIELD_NO_MAX)`
-+ `name`: STR field name
-+ `type`: NUM field type
-
-**Indexes:**
-
-+ name: TREE, {`space_id`, `name`}, unique=1 - `name` uniqueness
-+ no: TREE, {`space_id`, `no`}, unique=1 - `no` uniqueness
-
-**Before Trigger:**
-
-```C
-before(old_tuple, new_tuple) {
-    if (new_tuple != NULL) {
-        if (new_tuple.field_count != 4) raise();
-        if (new_tuple.no >= FIELD_NO_MAX) raise();
-        if (!name_is_valid(new_tuple.name)) raise();
-
-        if (old_tuple != NULL) {
-            if (old_tuple.space_id != new_tuple.space_id)
-                raise();
-
-            if (!space_is_empty(new_tuple.space_id) ||
-                field_is_used_by_index(new_tuple.space_id, new_tuple.no)) {
-
-                if (old_tuple.no != new_tuple.no)
-                    raise();
-
-                if (old_tuple.type != new_tuple.type)
-                    raise();
-            }
-        } else {
-            if (!space_is_defined(new_tuple.space_id))
-                raise();
-            
-            if (!space_is_empty(new_tuple.space_id)) {
-                raise();
-            }
-        }
-    } else /* old_tuple != NULL */ {
-        if (!space_is_empty(new_tuple.space_id) ||
-            field_is_used_by_index(new_tuple.space_id, new_tuple.no)) {
-            raise();
-        }
-
-        delete from trigger where space_id = old_tuple.space_id
-    }
-
-    return new_tuple;
-}
-```
-
-**After Trigger:**
-
-```C
-after(old_tuple, new_tuple) {
-    if (old_tuple != NULL)
-        invalidate_space_cache(old_tuple.space_id);
-}
-```
-
-Space #-3: `index`
+Space #-2: `index`
 --------------------------
 
 **Fields:**
@@ -149,6 +83,7 @@ Space #-3: `index`
 + `space_id`: NUM - space identifier
 + `type`: NUM index type (TREE, HASH, BITSET)
 + `is_unique`: NUM
++ `no`: NUM,  ... field numbers (stored inline)
 
 **Indexes:**
 
@@ -173,79 +108,13 @@ before(old_tuple, new_tuple) {
         if (!space_is_empty(new_tuple.space_id))
             raise();
 
-        if (old_tuple != NULL) {
-            if (old_tuple.index_id != new_tuple.index_id)
-                raise();
-
-            if (old_space.space_id != new_space.space_id)
-                raise();
-        }
-    } else /* old_tuple != NULL */ {
-        if (!space_is_empty(new_tuple.space_id))
-            raise();
-
-        delete from index_field where index_id = old_tuple.index_id
-    }
-
-    return new_tuple;
-}
-```
-
-**After Trigger:**
-
-```C
-after(old_tuple, new_tuple) {
-    if (old_tuple != NULL)
-        invalidate_space_cache(old_tuple.space_id);
-}
-```
-
-Space #-4: `index_field`
--------------------------
-
-**Fields:**
-
-+ `space_id`: NUM - space identifier
-+ `index_id`: NUM - index identifier
-+ `no`: NUM - field number for binary protocol, user-is_defined,
-   `(0, FIELD_NO_MAX)`
-+ /* `type`: NUM index field type (case sensitive, case insensitive, etc.) */ 
-  add later
-
-**Indexes:**
-
-+ `pk`: TREE, unique=1, {`space_id`, `index_id`, `no`} (use partial keys)
-
-**Before Trigger:**
-
-```C
-before(old_tuple, new_tuple) {
-    if (new_tuple != NULL) {
-        if (new_tuple.field_count != 3)
-            raise();
-        if (new_tuple.no >= FIELD_NO_MAX)
-            raise();
-        if (!name_is_valid(new_tuple.name)
-            raise();
-
-        if (!space_is_defined(new_tuple.space_id))
-            raise();
-        if (!index_is_defined(new_tuple.index_id))
-            raise();
-        if (!space_is_empty(new_tuple.space_id))
-            raise();
-
-        if (!space_field_is_defined(new_tuple.space_id, new_tuple.no))
-            raise();
+        /* Check field numbers */
 
         if (old_tuple != NULL) {
             if (old_tuple.index_id != new_tuple.index_id)
                 raise();
 
             if (old_space.space_id != new_space.space_id)
-                raise();
-
-            if (old_tuple.no != new_tuple.no)
                 raise();
         }
     } else /* old_tuple != NULL */ {
@@ -266,7 +135,7 @@ after(old_tuple, new_tuple) {
 }
 ```
 
-Space #-5: `trigger`
+Space #-3: `trigger`
 -------------------------
 
 **Fields:**
