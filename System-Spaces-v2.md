@@ -9,7 +9,7 @@ Space #-1: `space`
 
 **Fields:**
 
-+ `no`: NUM - space number for binary protocol, user-is_defined, `(0, SPACE_NO_MAX)`
++ `space_no`: NUM - space number for binary protocol, user-is_defined, `(0, SPACE_NO_MAX)`
 + `name`: STR - space name - must be unique
 + `arity`: NUM - if not zero then space tuples must have exactly `arity` fields
     (deprecated and will be removed in the future versions)
@@ -47,7 +47,7 @@ before(old_tuple, new_tuple) {
             }
         }
     } else /* old_tuple != NULL */ {
-        if (!space_is_empty(old_tuple.space_id))
+        if (!space_is_empty(old_tuple.space_no))
             raise();
 
         delete from index where space_no = old_tuple.space_no;
@@ -72,17 +72,17 @@ Space #-2: `index`
 
 **Fields:**
 
-+ `index_no`: NUM - index number for binary protocol, user-is_defined, `(0, INDEX_NO_MAX)`
++ `index_no`: NUM - index number for binary protocol, user-is_defined, `[0, INDEX_NO_MAX)`
 + `name`: STR index name
 + `space_no`: NUM - space identifier
 + `type`: NUM index type (TREE, HASH, BITSET)
 + `is_unique`: NUM
-+ `no`: NUM,  ... field numbers (stored inline)
++ `field_no`: NUM,  ... field numbers (stored inline)
 
 **Indexes:**
 
-+ `name`: TREE, unique=1, {`space_id`, `name`} - `name` uniqueness
-+ `no`: TREE, unique=1, {`space_id`, `no`} - `no` uniqueness
++ `pk`: TREE, unique=1, {`space_no`, `index_no`} - `no` uniqueness
++ `name`: TREE, unique=1, {`space_no`, `name`} - `name` uniqueness
 
 **Before Trigger:**
 
@@ -96,23 +96,23 @@ before(old_tuple, new_tuple) {
         if (!name_is_valid(new_tuple.name)
             raise();
 
-        if (!space_is_defined(new_tuple.space_id))
+        if (!space_is_defined(new_tuple.space_no))
             raise();
 
-        if (!space_is_empty(new_tuple.space_id))
+        if (!space_is_empty(new_tuple.space_no))
             raise();
 
         /* Check field numbers */
 
         if (old_tuple != NULL) {
-            if (old_tuple.index_id != new_tuple.index_id)
+            if (old_tuple.index_no != new_tuple.index_no)
                 raise();
 
-            if (old_space.space_id != new_space.space_id)
+            if (old_space.space_no != new_space.space_no)
                 raise();
         }
     } else /* old_tuple != NULL */ {
-        if (!space_is_empty(new_tuple.space_id))
+        if (!space_is_empty(new_tuple.space_no))
             raise();
     }
 
@@ -125,7 +125,7 @@ before(old_tuple, new_tuple) {
 ```C
 after(old_tuple, new_tuple) {
     if (old_tuple != NULL)
-        invalidate_space_cache(old_tuple.space_id);
+        invalidate_space_cache(old_tuple.space_no);
 }
 ```
 
