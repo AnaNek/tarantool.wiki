@@ -14,7 +14,7 @@ Space #-1: `space`
 + `arity`: NUM - if not zero then space tuples must have exactly `arity` fields
     (deprecated and will be removed in the future versions)
 + `flags`: NUM = {`IS_TEMPORARY`} bit flags
-+ `no`: NUM, `type`: NUM, ... field types (stored inline)
++ `field_no`: NUM, `field_type`: NUM, ... field types (stored inline)
 
 **Indexes:**
 
