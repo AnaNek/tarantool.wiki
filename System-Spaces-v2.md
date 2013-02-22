@@ -72,9 +72,9 @@ Space #-2: `index`
 
 **Fields:**
 
++ `space_no`: NUM - space identifier
 + `index_no`: NUM - index number for binary protocol, user-is_defined, `[0, INDEX_NO_MAX)`
 + `name`: STR index name
-+ `space_no`: NUM - space identifier
 + `type`: NUM index type (TREE, HASH, BITSET)
 + `is_unique`: NUM
 + `field_no`: NUM,  ... field numbers (stored inline)
