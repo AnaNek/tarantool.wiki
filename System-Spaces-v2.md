@@ -136,3 +136,11 @@ Notes
 + Service triggers must be implemented in same way as a regular triggers.
 + At a first step all new spaces must have 'IS_TEMPORARY' flag
 + Since all triggers are just checks - Lua can be used for implementation
+
+Current problems
+----------------
+
++ Change index definitions by server restart 
++ Upgrade/Downgrade (reserve some fields for future use)
++ Field names && flags definitions 
+
