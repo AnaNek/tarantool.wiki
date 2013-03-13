@@ -79,16 +79,17 @@ for more details.
   3. Commit WAL. On fail destroy `new_tuple` using direct call to
      `tuple_delete`.
 
-  4. Call `tuple_ref(new_tuple, +1)` to increase ref counter for `new_tuple`
-     and `tuple_ref(old_tuple, -1)` to decrease ref counter for `old_tuple`.
+  4. Call `tuple_ref(old_tuple, -1)` to decrease ref counter for `old_tuple`
 
-  5. Call `tuple_set_flag(new_tuple, TEMPORARY, false)` to hint a format
-     implementation that `new_tuple` is persistent.
-
-  6. Call `tuple_set_flag(old_tuple, TEMPORARY, true)` to hint a format
+  5. Call `tuple_set_flag(old_tuple, TEMPORARY, true)` to hint a format
      implementation that `old_tuple` is now marked as temporary.  
 
-  7. Increase ref counter if tuple is also pushed into Lua and decrease it
+  6. Call `tuple_ref(new_tuple, +1)` to increase ref counter for `new_tuple`.
+
+  7. Call `tuple_set_flag(new_tuple, TEMPORARY, false)` to hint a format
+     implementation that `new_tuple` is persistent.
+
+  8. Increase ref counter if tuple is also pushed into Lua and decrease it
      on lua_gc.
 
 Tuple Offload
@@ -96,5 +97,33 @@ Tuple Offload
 
 A format implementation may offload tails at any time.
 If tuple is marked as TEMPORARY then tails can only be offloaded into temporary
-storage. All data in the storage will be ignored after restart.
+storage. All data in the storage must be ignored after restart.
 
+LSM API
+-------
+
+```C
+struct lsm_ref {
+	/* some information that is needed to locate tuple on the disk */
+}
+
+struct lsm_slice {
+	const void *data;
+	size_t size;
+};
+
+const struct lsm_ref *
+lsm_put(const struct lsm_slice *key, const struct lsm_slice *val);
+
+const struct lsm_slice * /* val */
+lsm_get(const struct lsm_ref *ref);
+
+const struct lsm_slice * /* val */
+lsm_del(const struct lsm_ref *ref);
+
+struct tuple_disk_meta {
+	const struct lsf_ref *ref;
+}
+```
+
+Q: how to update lsm_ref after merge?
