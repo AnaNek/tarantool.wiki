@@ -1,13 +1,12 @@
 Disk Store Architecture v1
 ==========================
 
-Why we need a disk store?
+Why do we need a disk store?
 -------------------------
 
-We want to reach the following goals:
-  1. Add a support for datasets that does not fit into the memory.
+  1. To add a support for datasets that do not fit into main memory.
 
-  2. Eliminate the resource-heavy prefork-based snapshot mechanism and 
+  2. Eliminate the resource-heavy fork-based snapshot mechanism and 
      implement incremental updates on the disk.
 
   3. Redesign the internal architecture to support new storage engines without
@@ -16,45 +15,44 @@ We want to reach the following goals:
 Restrictions and suggestions
 ----------------------------
 
-  + All indexes shall stay in the memory. We do not want to move all indexes
-    to the disk (at least for now). An implementation should actually work as
+  + All indexes shall stay in main memory. We do not want to move all indexes
+    to disk (at least not now). The implementation should actually work as
     a combined in-memory + disk store.
 
   + The performance of the current in-memory features must not degrade.
-    An implementation may support different kinds of spaces for in-memory only 
+    The implementation may support different kinds of spaces for in-memory only 
     and in-memory + disk modes. 
 
   + An IPROTO and Lua APIs must not be changed. End users should not see a
     difference when working with in-memory spaces and in-memory+disk spaces.
 
-  + An implementation of the disk backend should be mostly optimized for
-    solid state disks. 
+  + The disk backend should be mostly optimized for solid state disks. 
 
 Tuple Format API
 ----------------
 
-Currently all tuples have same format. After implementing Tuple Format API
-feature Tarantool will support for tuples with different internal representation
+Currently all tuples have the  same format. After implementing Tuple Format API
+Tarantool will support tuples with different internal representation
 (format). An access to the tuple fields will be encapsulated
-using Tuple Format API.
+behind Tuple Format API.
 
-Tarantool Tuple will be splitted into two parts: one part is always kept
-in the memory **header** and another part **tail** can be stored somewhere
+Tarantool Tuple will be split into two parts: one part is always kept
+in RAM, **header** and another part **tail** can be stored somewhere
 else, e.g. on the disk. 
 
 **The header part** is common for all formats and it contains:
 
   + Reference counter (16-bit) - without changes 
-  + Arity/field number (32-bit) - without changes
+  + Arity/field count (32-bit) - without changes
   + Format identifier (16-bit)
-  + Format-specified data that need to be in memory. Since all indexes
+  + Format-specified data that needs to be in memory. Since all indexes
     must be in memory, a format implementation actually should keep at least
     indexed fields here.
 
 **The tail part** contains all other tuple fields and other information that is
 needed to read and decode these fields. A format implementation may use any
 suitable mechanisms to store tuple fields here. For example, a tail part
-can be compressed using LZO and/or offloaded into the slower (low-cost) media.
+can be compressed using LZO and/or offloaded into slower media.
 
 Most important methods that defined in Tuple Format API:
   + `tuple_read` - create and read tuple from fields that stored in iproto format
