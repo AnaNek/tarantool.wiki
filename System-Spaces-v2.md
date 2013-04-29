@@ -137,10 +137,26 @@ Notes
 + At a first step all new spaces must have 'IS_TEMPORARY' flag
 + Since all triggers are just checks - Lua can be used for implementation
 
-Current problems
-----------------
+Current state
+--------------
 
-+ Change index definitions by server restart 
+https://github.com/mailru/tarantool/tree/system-spaces-v2
+
+**TODO:**
+
+0. Review the patch again and refactor it
+1. Preserve triggers when altering (need something like rlist_change_head)
+2. Add more tests for altering non-empty spaces
+3. Write documentation
+4. Lua interfaces for triggers
+5. space_config_convert - use struct space_meta and struct index_meta
+6. Add formatter for metaspaces into tarantool --cat
+7. Table names in tarantool client
+8. CREATE TABLE in command line client
+9. Update SHOW CONF to display actual schema space
+
+**Wish list:**
+
 + Upgrade/Downgrade (reserve some fields for future use)
 + Field names && flags definitions 
 
