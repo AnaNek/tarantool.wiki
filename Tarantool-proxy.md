@@ -100,11 +100,15 @@ resharding has finished.
    in Tarantool can happen without server restart, it's best
    to perform it with a deployment management tool, e.g. 
    capistrano or similar:
+
    a) modify a central VCS repository with new shard data
+
    b) issue a cap deploy, so that all hosts pull changes
    from VCS and upload them to local Tarantool/Box instances.
+
    c) Start background resharding (safe to do since the new
    shards are still down).
+
    The background resharding is a Lua background process which
    moves the keys between shards. What it does depends
    significantly  on the application. In the simplest case, there
