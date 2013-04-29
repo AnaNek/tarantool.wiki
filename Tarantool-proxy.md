@@ -217,4 +217,8 @@ QQ. Should instead-of trigger be space-wide, not system-wide?
 QQ. It could be useful to specify a shard id in the request explicitly.
 
 QQ. Moving data key-by-key is not always optimal. With master-master
-relication, moving entire ranges of keys may be a better idea.
+relication, moving entire ranges of keys may be a better idea. Alternatively, each vshard
+could map to its own space. In that case it becomes easy to bring a single space down, 
+copy it to the new shard, and then take back online. What's important not *how* resharding
+is done specifically, but that it may be useful to allow shutting down a range of keys in the proxy,
+so that it can be moved without a hassle.
