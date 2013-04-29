@@ -2,4 +2,5 @@
   - [[UPDATE request implementation (ropes)]]
   - [[System Spaces v2]]
   - [[Disk Store Architecture v1]]
-  - [[R-Tree Index]]
+  - [[R-Tree Index]
+  - [[Tarantool/Proxy]]
