@@ -34,7 +34,7 @@ in the request.
 The proxy also needs to account for a possible resharding which
 may be in progress, as well as facilitate ongoing resharding.
 
-For these purposees, the proxy maintains a connection pool to all
+For these purposes, the proxy maintains a connection pool to all
 existing shards, and has a formula to evaluate a shard id from
 request data.
 
@@ -167,13 +167,14 @@ replaced with a value, rather than initiates a concurrent move.
 Waiting is done using box.ipc.channel API.
 
 *Proxying queries on the secondary key*
+
 *Proxying CALL statements*
 
 Secondary keys and stored procedure CALLs are notoriously
 difficult to shard. The first version of the proxy does not
 need to support sharded execution of these calls.
 
-The followiing possibilities can be chosen from in the future:
+The following options are on the table for the future:
 
 - let the user define sharding principles for these, using Lua
 - for example, for CALL, shard id can be evaluated baed on the
@@ -198,7 +199,7 @@ In domain-based replication, a replica subscribes to a domain,
 not to the entire data set contained on the master. For sharding,
 spaces which must belong to the global doamin, include:
 - information about existing shards
-- metaspaces, i.e. spaces containing information about user-data
+- superspaces, i.e. spaces containing information about user-data
 spaces.
 
 When all spaces which belong to a domain
