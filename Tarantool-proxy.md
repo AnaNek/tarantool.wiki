@@ -213,3 +213,8 @@ QQ. How to best wait for a status check is completed?
 Monitor server logs? Send an email once done? 
 
 QQ. Should instead-of trigger be space-wide, not system-wide?
+
+QQ. It could be useful to specify a shard id in the request explicitly.
+
+QQ. Moving data key-by-key is not always optimal. With master-master
+relication, moving entire ranges of keys may be a better idea.
