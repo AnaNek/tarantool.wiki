@@ -87,8 +87,8 @@ resharding has finished.
 1. Add a new shard or shards, set up new instances of the server,
    ensuring all instances contain the same configuration.
    Do not start the instances yet.
-2. Update the list of existing shards on each proxy.
-3. Update the sharding formula on each proxy and each old shard.
+2. Update the list of existing shards and the sharding formula on 
+   each instance (be it a proxy or a shard).
 
    The sharding formula and the list of shards are best
    stored in a Lua function and Lua table respectively.
@@ -115,22 +115,28 @@ resharding has finished.
    is no background resharding at all - instead, the process
    expires old keys after a period of time, thus guaranteeing that
    eventually all keys not accessed for sufficiently long time are
-   deleted.  From implementation perspective, the background
-   resharding logic is not much different from the proxy logic,
-   i.e. it needs to "touch" every existing key on the shard, check
-   the new formula for it and move it if necessary.
+   deleted. Another option, is to never stop background resharding,
+   and run it similarly to an expiration daemon, iterating over all
+   existing keys in an infinite loop and checking whether or not they
+   need to be moved or deleted. From implementation perspective, 
+   the background resharding logic is not much different from the proxy
+   logic, i.e. it needs to "touch" every existing key on the shard, 
+   check the new formula for it and move it if necessary.
 
-4. Start the new shards. It's important to only start new shards
+3. Start the new shards. It's important to only start new shards
    after all servers are brougth up to date with the new
    configuration, to avoid cases when some keys have already been
    moved to the new shards, but not all proxies are aware of their
    existence yet.
 
-5. Wait for resharding to complete. Resharding is complete when
+4. Wait for resharding to complete. Resharding is complete when
    the background fiber running the resharding procedure has
-   exited successfully -- thus a simple status check is sufficient. 
+   exited successfully -- thus a simple status check is sufficient.
+   This step is optional - if resharding is lazy and is part
+   of key expiration, it can just run in the background at all
+   times. 
 
-6. Drop the old sharding formula from each proxy. This step 
+5. Drop the old sharding formula from each proxy. This step 
    is optional, as it only affects performance. It is best
    done with help of a deployment management tool as well.
 
