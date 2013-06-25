@@ -37,6 +37,7 @@
    local tuple_format = 'iall' -- первые три поля - строка, num64, num64, остальные - num32
    local tuple_format = { 'iall' } -- то же самое
    local tuple_format = { 'iall', 'uuid', 'counter', 'balance', 'sum', 'size' }
+   local tuple_format = { { 'NUM', 'STR', 'NUMERIC(9.6)' ... }, 'uuid', ... }
 ```
 Схемы тапла потребуются, насколько я понимаю в следующих случаях:
  * при ручном конструировании нового тапла
