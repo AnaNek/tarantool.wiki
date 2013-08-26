@@ -1,32 +1,4 @@
-Два подхода для решения данной проблемы:
-
-1. прописывать команды, которые будет python исполнять с помощью eval.
-```
--- eval (cmd)
-```
-Вариант тяжел в отладке, написании кода. скорее всего придется создать набор функций(или класс), с которыми можно будет работать изнутри теста не зная ничего о том, что происходит вокруг теста.
-Придется создать буфферный объект, который будет содержать в себе список серверов.
-серверная часть:
-```
-class Buffer:
-    create_server(name)
-    select_server(name)
-    delete_server(name)
-    ...
-```
-из тестов вызывать так:
-```
--- eval 'buf.rename_server('master', 'source')'
--- eval 'buf.stop_server('source')'
--- eval 'buf.setopt_server('source', 'var', 'source')'
--- eval 'buf.start_server('source')'
--- eval 'buf.create_server('replica')'
--- eval 'buf.setopt_server('replica', 'cfg', 'tarantool-replica.cfg')'
--- eval 'buf.setopt_server('replica, 'var', 'replica')'
--- eval 'buf.start_server('replica')'
-...
-```
-2. прописывать команды в комментариях, которые будут парситься и выполняться.
+. прописывать команды в комментариях, которые будут парситься и выполняться.
 ```
 -- server (set|alias|rename|create|delete|start|stop|setopt) ..
 -- connection (set|create|delete|setopt) .. 
@@ -60,3 +32,25 @@ box.select(0, 0, 2)
 -- connection stop con1
 -- connection stop con2
 ```
+префикс `--#` означает, что данная строчка-комментарий является директивой препроцессора.
+директивы препроцессора имеют несколько основных категорий:
+* общие директивы:
+` --# setopt delimiter ';' ` - директива установления разделителя строки.
+
+* серверные директивы:
+` --# server create <name> ` - создать сервера с настройками по умолчанию записанными в suite.ini
+` --# server start  <name> ` - запустить сервер
+` --# server stop   <name> ` - остановить сервер
+` --# server mkcon  <name> ` - создать admin соединение к данному серверу (еще не активное)
+Деплой сервера: один из нескольких вариантов:
+1.` --# server deploy <name> '<path/name to/of tarantool.cfg>' '<path/name to/of init.lua>' '<path to tarantool vardir>'`
+2.` --# server deploy <name> cfg='<path/name to/of tarantool.cfg>', init='<path/name to/of init.lua>', var='<path to tarantool vardir>'`
+3.` --# server deploy <name> cfg='<name of tarantool.cfg>', init='<name of init.lua>', var='<path to tarantool vardir>', src='<src of cfg and init>'`
+4.` --# server deploy <name>`
+` --# server setopt (key, 'value')` or ` --# server setopt key=value` or ` --# server setopt key value`
+
+* директивы соединений:
+` --# connection start   <name> ` - подсоединиться к серверу
+` --# connection stop    <name> ` - отсоединиться от сервера
+` --# connection current <name> ` - гнать все команды начиная с этой через соединение `name`
+`<name>` для соединений может быть `<server_name>.<connection_name>` или `<connection_name>`
