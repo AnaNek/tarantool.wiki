@@ -1,9 +1,3 @@
-. прописывать команды в комментариях, которые будут парситься и выполняться.
-```
--- server (set|alias|rename|create|delete|start|stop|setopt) ..
--- connection (set|create|delete|setopt) .. 
-```
-создается и останавливается обязательно для данного сервера.
 например:
 для проверки репликации:
 ```
@@ -63,4 +57,5 @@ box.select(0, 0, 2)
 ` --# connection stop    <name> ` - отсоединиться от сервера
 
 ` --# connection current <name> ` - гнать все команды начиная с этой через соединение `name`
+
 `<name>` для соединений может быть `<server_name>.<connection_name>` или `<connection_name>`
