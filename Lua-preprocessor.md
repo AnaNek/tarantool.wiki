@@ -6,11 +6,11 @@
 
 **серверные директивы:**
 * ` --# create server <name> in <path> with configuration='<tarantool.cfg>', init='<init.lua>'` - создать сервера с настройками по умолчанию записанными в suite.ini
-* ` --# start server  <name> ` - запустить сервер
-* ` --# stop server   <name> ` - остановить сервер
+* ` --# start server <name> ` - запустить сервер
+* ` --# stop server <name> ` - остановить сервер
 * ` --# deploy server <name> ` - деплой сервера
 
 **Директивы соединений:**
-* ` --# create connection  <name-con> for <name-serv>` - создать соединение
-* ` --# drop connection    <name> ` - отсоединиться от сервера и удалить соединение
-* ` --# current connection <name> ` - гнать все команды начиная с этой через соединение `name`
+* ` --# create connection <name-con> with <name-serv>` - создать соединение
+* ` --# drop connection <name> ` - отсоединиться от сервера и удалить соединение
+* ` --# set current connection <name> ` - гнать все команды начиная с этой через соединение `name`
