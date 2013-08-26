@@ -24,6 +24,8 @@ Test-файл исполняется и записывается в файл с 
 * `iproto` - класс `BoxConnection`, изначально объект называется `box` у сервера. BoxConnection занимается конвертацией подмножества SQL кода в комманды бинарного протокола IProto и деконвертацией ответа от сервера.
 * `memcached` - класс `MemcachedConnection`, изначально объект называется `memcached`.
 * `admin` - класс `AdminConnection`, изначально объект называется `admin`.
+
+**Пример:**
 ```python
 import time
 
