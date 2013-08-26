@@ -1,6 +1,6 @@
 например:
 для проверки репликации:
-```
+```lua
 -- по умолчанию конфиг находится в tarantool.cfg а создается сервер master
 -- server set master
 -- server stop
@@ -15,7 +15,7 @@
 ...
 ```
 для тестирования двух соединений:
-```
+```lua
 -- server set master
 -- connection create con1
 -- connection set con1
