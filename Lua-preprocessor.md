@@ -1,31 +1,3 @@
-например:
-для проверки репликации:
-```lua
--- по умолчанию конфиг находится в tarantool.cfg а создается сервер master
--- server set master
--- server stop
--- server alias ('master', 'source')
--- server setopt ('var', 'source')
--- server start
--- server create replica
--- server set replica
--- server setopt ('cfg', 'tarantool-replica.cfg')
--- server setopt ('var', 'replica')
--- server start
-...
-```
-для тестирования двух соединений:
-```lua
--- server set master
--- connection create con1
--- connection set con1
-box.select(0, 0, 1)
--- connection create con2
--- connection set con2
-box.select(0, 0, 2)
--- connection stop con1
--- connection stop con2
-```
 префикс `--#` означает, что данная строчка-комментарий является директивой препроцессора.
 директивы препроцессора имеют несколько основных категорий:
 
@@ -72,4 +44,4 @@ box.select(0, 0, 2)
 
 ` --# connection current <name> ` - гнать все команды начиная с этой через соединение `name`
 
-` --# current connectiion <name>`
+` --# current connection <name>`
