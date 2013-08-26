@@ -5,13 +5,13 @@
 * ` --# setopt delimiter <delimiter> ` - директива установления разделителя строки.
 
 **серверные директивы:**
-* ` --# create server <name> in <path> with configuration=<tarantool.cfg>, init=<init.lua>` - создать сервер с конфигом в `<tarantool.cfg>` и с `init.lua` в `<init.lua>`. При этом, если `<path>`, `<tarantool.cfg>` или `<init.lua>` - `None`, тогда берутся значения по умолчанию из `suite.ini`
+* ` --# create server <name> with configuration=<tarantool.cfg>, init=<init.lua>` - создать сервер с конфигом в `<tarantool.cfg>` и с `init.lua` в `<init.lua>`. При этом, если `<path>`, `<tarantool.cfg>` или `<init.lua>` - `None`, тогда берутся значения по умолчанию из `suite.ini`
 * ` --# start server <name> ` - запустить сервер
 * ` --# stop server <name> ` - остановить сервер
 * ` --# deploy server <name> ` - деплой сервера
 
 **Директивы соединений:**
-* ` --# create connection <name-con> with <name-serv>` - создать соединение
+* ` --# create connection <name-con> to <name-serv>` - создать соединение
 * ` --# drop connection <name> ` - отсоединиться от сервера и удалить соединение
 * ` --# set current connection <name> ` - переключиться(и посылать команды) на соединение `name`
 
