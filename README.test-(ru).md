@@ -24,6 +24,23 @@ Test-файл исполняется и записывается в файл с 
 * `iproto` - класс `BoxConnection`, изначально объект называется `box` у сервера. BoxConnection занимается конвертацией подмножества SQL кода в комманды бинарного протокола IProto и деконвертацией ответа от сервера.
 * `memcached` - класс `MemcachedConnection`, изначально объект называется `memcached`.
 * `admin` - класс `AdminConnection`, изначально объект называется `admin`.
+```python
+import time
+
+from lib.box_connection import BoxConnection
+from lib.admin_connection import AdminConnection
+from lib.memcached_connection import MemcachedConnection
+from lib.tarantool_server import TarantoolServer
+master = server
+admin("box.info.lsn") # эквивалентно master.admin("box.info.lsn") и server.admin(...)
+memcached("set 1 0 0 5\r\ngood1\r\n", silent=True)
+box("select * from t0 where k0='great shit'")
+replica = TarantoolServer()
+replica.deploy('replica.cfg')
+master.admin('box.insert(0, 1, 'hello')')
+time.sleep(1)
+replica.admin('box.select(0, 0, 1)')
+```
 
 ### Lua
 Тесты вида `*.test.lua`. Эти тесты могут взаимодействовать только с admin console, но поддерживают некоторые опции препроцессора, например `delimiter`. На сервер отправляются строки, разделенные разделителем в конце строки. Изначально разделитель является пустой строкой, поэтому данные отправляются на сервер построчно, например:
@@ -94,14 +111,5 @@ __Директивы соединений:__
 * ` --# drop connection <name> ` - отсоединиться от сервера и удалить соединение
 * ` --# set current connection <name> ` - переключиться(и посылать команды) на соединение `name`
 
-`<name>` подходит под паттерн `[a-zA-Z0-9_]`; 
-`<tarantool.cfg>`, `<init.lua>` и `<delimiter>` - путь к файлу начинающийся и заканчивающийся с одинарных кавычек
-
-# Appendix A. Python API.
-### BoxConnection - Базовый класс для всех видов соединений.
-* `__init__(self, host, port)` - конструктор класса, где
-    * host - строка с тем, где находится сервер, обычно 'localhost'
-    * port - число, с первичным портом сервера '33013'
-* `connect()` - метод для соединения с сервером
-* `disconnect()` - метод для отсоединения от сервера
-* `execute()` или `__execute__`
+`<name>` подходит под паттерн `[a-zA-Z0-9_]`;
+ `<tarantool.cfg>`, `<init.lua>` и `<delimiter>` - путь к файлу начинающийся и заканчивающийся с одинарных кавычек
