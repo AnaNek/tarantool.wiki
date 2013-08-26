@@ -42,10 +42,15 @@ box.select(0, 0, 2)
 **серверные директивы:**
 
 ` --# server create <name> ` - создать сервера с настройками по умолчанию записанными в suite.ini
+
 ` --# server start  <name> ` - запустить сервер
+
 ` --# server stop   <name> ` - остановить сервер
+
 ` --# server mkcon  <name> ` - создать admin соединение к данному серверу (еще не активное)
-Деплой сервера: один из нескольких вариантов:
+
+Деплой сервера; один из нескольких вариантов:
+
 1.` --# server deploy <name> '<path/name to/of tarantool.cfg>' '<path/name to/of init.lua>' '<path to tarantool vardir>'`
 2.` --# server deploy <name> cfg='<path/name to/of tarantool.cfg>', init='<path/name to/of init.lua>', var='<path to tarantool vardir>'`
 3.` --# server deploy <name> cfg='<name of tarantool.cfg>', init='<name of init.lua>', var='<path to tarantool vardir>', src='<src of cfg and init>'`
@@ -54,6 +59,8 @@ box.select(0, 0, 2)
 **Директивы соединений:**
 
 ` --# connection start   <name> ` - подсоединиться к серверу
+
 ` --# connection stop    <name> ` - отсоединиться от сервера
+
 ` --# connection current <name> ` - гнать все команды начиная с этой через соединение `name`
 `<name>` для соединений может быть `<server_name>.<connection_name>` или `<connection_name>`
