@@ -13,4 +13,4 @@
 **Директивы соединений:**
 * ` --# create connection <name-con> with <name-serv>` - создать соединение
 * ` --# drop connection <name> ` - отсоединиться от сервера и удалить соединение
-* ` --# set current connection <name> ` - гнать все команды начиная с этой через соединение `name`
+* ` --# set current connection <name> ` - переключиться(и посылать команды) на соединение `name`
