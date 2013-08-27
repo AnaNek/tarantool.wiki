@@ -27,21 +27,47 @@ Test-файл исполняется и записывается в файл с 
 
 **Пример:**
 ```python
+import os
 import time
 
-from lib.box_connection import BoxConnection
 from lib.admin_connection import AdminConnection
-from lib.memcached_connection import MemcachedConnection
 from lib.tarantool_server import TarantoolServer
 master = server
-admin("box.info.lsn") # эквивалентно master.admin("box.info.lsn") и server.admin(...)
+admin("box.info.lsn") # equivalent to master.admin("box.info.lsn") and server.admin(...)
 memcached("set 1 0 0 5\r\ngood1\r\n", silent=True)
-box("select * from t0 where k0='great shit'")
+sql("select * from t0 where k0=1")
 replica = TarantoolServer()
-replica.deploy('replica.cfg')
-master.admin('box.insert(0, 1, 'hello')')
+replica.deploy('temp/replica.cfg',
+                   server.find_exe(self.args.builddir),
+                   os.path.join(self.args.vardir, "replica"))
+master.admin("box.insert(0, 1, 'hello')")
 time.sleep(1)
-replica.admin('box.select(0, 0, 1)')
+replica.admin("box.select(0, 0, 1)")
+con2 = AdminConnection('localhost', server.admin_port)
+con2("box.info.lsn")
+replica.stop()
+replica.cleanup(True)
+con2.disconnect()
+```
+с таким результатом:
+```yaml
+box.info.lsn
+---
+ - 1
+...
+select * from t0 where k0=1
+No match
+box.insert(0, 1, 'hello')
+---
+ - 1: {'hello'}
+...
+box.select(0, 0, 1)
+---
+...
+box.info.lsn
+---
+ - 3
+...
 ```
 
 ### Lua
