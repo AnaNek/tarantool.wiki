@@ -133,6 +133,7 @@ __Серверные директивы:__
 * ` --# start server <name> ` - запустить сервер
 * ` --# stop server <name> ` - остановить сервер
 * ` --# deploy server <name> ` - деплой сервера
+* ` --# cleanup server <name> ` - подчищаем за сервером
 
 __Директивы соединений:__
 * ` --# create connection <name-con> to <name-serv>` - создать соединение
