@@ -137,7 +137,7 @@ __Серверные директивы:__
 * ` --# cleanup server <name> ` - подчищаем за сервером
 
 В случае, если `reconfigure` зовется с `init=...`, тогда сервер перезапускается, иначе вызывается `box.cfg_reload()`.
-
+В случае отсутствия `configuration` и `init` в `create server` и `reconfigure server` будет испольняться с `configuration=<base suite cfg file>`
 
 __Директивы соединений:__
 * ` --# create connection <name-con> to <name-serv>` - создать соединение
