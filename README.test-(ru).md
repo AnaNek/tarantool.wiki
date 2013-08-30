@@ -129,11 +129,11 @@ __Общие директивы:__
 * ` --# setopt delimiter <delimiter> ` - директива установления разделителя строки.
 
 __Серверные директивы:__
-* ` --# create server <name> [with configuration=<tarantool.cfg>[, init=<init.lua>]]` - создать сервер с конфигом в `<tarantool.cfg>` и с `init.lua` в `<init.lua>`. При этом, если `<path>`, `<tarantool.cfg>` или `<init.lua>` - `None`, тогда берутся значения по умолчанию из `suite.ini`
+* ` --# create server <name> with [configuration=<tarantool.cfg>[, init=<init.lua>]]` - создать сервер с конфигом в `<tarantool.cfg>` и с `init.lua` в `<init.lua>`. При этом, если `<path>`, `<tarantool.cfg>` или `<init.lua>` - `None`, тогда берутся значения по умолчанию из `suite.ini`
 * ` --# start server <name> ` - запустить сервер
 * ` --# stop server <name> ` - остановить сервер
 * ` --# deploy server <name> ` - деплой сервера
-* ` --# reconfigure server <name> [with configuration=<tarantool.cfg>[, init=<init.lua>]]`
+* ` --# reconfigure server <name> with [configuration=<tarantool.cfg>[, init=<init.lua>]]`
 * ` --# cleanup server <name> ` - подчищаем за сервером
 
 В случае, если `reconfigure` зовется с `init=...`, тогда сервер перезапускается, иначе вызывается `box.cfg_reload()`.
