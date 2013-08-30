@@ -4,3 +4,4 @@
   - [[Disk Store Architecture v1]]
   - [[R-Tree Index]]
   - [[Tarantool/Proxy]]
+  - [[JavaScript]] 
