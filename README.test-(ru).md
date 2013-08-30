@@ -129,10 +129,10 @@ __Общие директивы:__
 * ` --# setopt delimiter <delimiter> ` - директива установления разделителя строки.
 
 __Серверные директивы:__
-* ` --# create server <name> with [configuration=<tarantool.cfg>[, init=<init.lua>]]` - создать сервер с конфигом в `<tarantool.cfg>` и с `init.lua` в `<init.lua>`. При этом, если `<path>`, `<tarantool.cfg>` или `<init.lua>` - `None`, тогда берутся значения по умолчанию из `suite.ini`
+* ` --# create server <name> with [configuration=<tarantool.cfg>[, init=<init.lua>]]` - создать сервер с конфигом в `<tarantool.cfg>` и с `init.lua` в `<init.lua>`. При этом, если `<path>`, `<tarantool.cfg>` или `<init.lua>` - `None`, тогда берутся значения по умолчанию из `suite.ini` (использовать вместо deploy)
 * ` --# start server <name> ` - запустить сервер
 * ` --# stop server <name> ` - остановить сервер
-* ` --# deploy server <name> ` - деплой сервера
+* ` --# deploy server <name> ` - деплой сервера (не юзабельна, пока)
 * ` --# reconfigure server <name> with [configuration=<tarantool.cfg>[, init=<init.lua>]]`
 * ` --# cleanup server <name> ` - подчищаем за сервером
 
@@ -144,6 +144,11 @@ __Директивы соединений:__
 * ` --# drop connection <name> ` - отсоединиться от сервера и удалить соединение
 * ` --# set current connection <name> ` - переключиться(и посылать команды) на соединение `name`
 
+__Директивы фильтров:__
+* ` --# push filter <regexp> to <regexp> ` - добавить фильтр строк
+* ` --# pop filter ` - убрать последний добавленный фильтр
+* ` --# clear filters ` - очистить буффер фильтров строк
+
 `<name>` подходит под паттерн `[a-zA-Z0-9_]`;
 `<tarantool.cfg>`, `<init.lua>` - путь к файлу начинающийся и заканчивающийся кавычками, относительно test-run.py или абсолютный путь(начинается с `\`, но не стоит использовать);
-`<delimiter>` - строка начинающая и заканчивающаяся кавычками
+`<delimiter>`, <regexp> - строка начинающая и заканчивающаяся кавычками
