@@ -129,11 +129,15 @@ __Общие директивы:__
 * ` --# setopt delimiter <delimiter> ` - директива установления разделителя строки.
 
 __Серверные директивы:__
-* ` --# create server <name> with configuration=<tarantool.cfg>, init=<init.lua>` - создать сервер с конфигом в `<tarantool.cfg>` и с `init.lua` в `<init.lua>`. При этом, если `<path>`, `<tarantool.cfg>` или `<init.lua>` - `None`, тогда берутся значения по умолчанию из `suite.ini`
+* ` --# create server <name> [with configuration=<tarantool.cfg>[, init=<init.lua>]]` - создать сервер с конфигом в `<tarantool.cfg>` и с `init.lua` в `<init.lua>`. При этом, если `<path>`, `<tarantool.cfg>` или `<init.lua>` - `None`, тогда берутся значения по умолчанию из `suite.ini`
 * ` --# start server <name> ` - запустить сервер
 * ` --# stop server <name> ` - остановить сервер
 * ` --# deploy server <name> ` - деплой сервера
+* ` --# reconfigure server <name> [with configuration=<tarantool.cfg>[, init=<init.lua>]]`
 * ` --# cleanup server <name> ` - подчищаем за сервером
+
+В случае, если `reconfigure` зовется с `init=...`, тогда сервер перезапускается, иначе вызывается `box.cfg_reload()`.
+
 
 __Директивы соединений:__
 * ` --# create connection <name-con> to <name-serv>` - создать соединение
@@ -141,4 +145,5 @@ __Директивы соединений:__
 * ` --# set current connection <name> ` - переключиться(и посылать команды) на соединение `name`
 
 `<name>` подходит под паттерн `[a-zA-Z0-9_]`;
- `<tarantool.cfg>`, `<init.lua>` и `<delimiter>` - путь к файлу начинающийся и заканчивающийся с одинарных кавычек
+`<tarantool.cfg>`, `<init.lua>` - путь к файлу начинающийся и заканчивающийся кавычками, относительно test-run.py или абсолютный путь(начинается с `\`, но не стоит использовать);
+`<delimiter>` - строка начинающая и заканчивающаяся кавычками
