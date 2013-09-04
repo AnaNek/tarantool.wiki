@@ -7,6 +7,7 @@
     1. Добавить оставшиеся операции в Update
     2. Переписать Request, Response
     3. FreeBSD, recv and 0
+    4. read_response and broken connection
 * Фиксить тестовую систему
     1. GDB - tarantool
     2. session test - tnt1
