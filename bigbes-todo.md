@@ -8,6 +8,7 @@
     2. Переписать Request, Response
     3. FreeBSD, recv and 0
     4. read_response and broken connection
+    5. https://jira.mail.ru/browse/OPENTAR-46
 * Фиксить тестовую систему
     1. GDB - tarantool
     2. session test - tnt1
