@@ -14,4 +14,4 @@
     3. научить подчищать за собой
     4. make test-force + сводка.
 https://blueprints.launchpad.net/tarantool/+spec/test-sumary-in-test-force
-* Переоформить бенчмарк.
+* Переоформить YCSB бенчмарк.
