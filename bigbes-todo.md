@@ -10,9 +10,9 @@
     4. read_response and broken connection
     5. https://jira.mail.ru/browse/OPENTAR-46
 * Фиксить тестовую систему
-    1. GDB - tarantool
-    2. session test - tnt1
-    3. научить подчищать за собой
-    4. make test-force + сводка.
+    1. _GDB - tarantool_
+    2. _session test - tnt1_
+    3. _научить подчищать за собой_
+    4. _make test-force + сводка._
 https://blueprints.launchpad.net/tarantool/+spec/test-sumary-in-test-force
 * Переоформить YCSB бенчмарк.
