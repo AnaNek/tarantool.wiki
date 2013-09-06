@@ -11,6 +11,5 @@
     5. https://jira.mail.ru/browse/OPENTAR-46
 * Фиксить тестовую систему
     1. _научить подчищать за собой_
-https://blueprints.launchpad.net/tarantool/+spec/test-sumary-in-test-force
 * Переоформить YCSB бенчмарк.
 * tarantool command line client - optional binary port
