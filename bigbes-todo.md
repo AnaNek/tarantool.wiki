@@ -16,3 +16,4 @@
     4. _make test-force + сводка._
 https://blueprints.launchpad.net/tarantool/+spec/test-sumary-in-test-force
 * Переоформить YCSB бенчмарк.
+* tarantool command line client - optional binary port
