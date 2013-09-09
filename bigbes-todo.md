@@ -11,5 +11,6 @@
     5. https://jira.mail.ru/browse/OPENTAR-46
 * Фиксить тестовую систему
     1. _научить подчищать за собой_
+    2. перевести бэкенд BoxConnection на питоновский коннектор
 * Переоформить YCSB бенчмарк.
 * tarantool command line client - optional binary port
