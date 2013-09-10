@@ -14,3 +14,5 @@
     2. перевести бэкенд BoxConnection на питоновский коннектор
 * Переоформить YCSB бенчмарк.
 * tarantool command line client - optional binary port
+
+* почитать прикладную криптографию и всяких книжек/мануалов на тему secure code programming, относящиеся к C (Шнайер...)
