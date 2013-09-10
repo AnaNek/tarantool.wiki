@@ -7,8 +7,8 @@
     1. Добавить оставшиеся операции в Update
     2. Переписать Request, Response
     3. FreeBSD, recv and 0
-    4. read_response and broken connection
-    5. https://jira.mail.ru/browse/OPENTAR-46
+    6. LEB to BER
+    7. https://travis-ci.org/tarantool/tarantool/jobs/11193682
 * Фиксить тестовую систему
     1. _научить подчищать за собой_
     2. перевести бэкенд BoxConnection на питоновский коннектор
