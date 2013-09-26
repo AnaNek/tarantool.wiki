@@ -36,13 +36,14 @@ box.space.name.index.iname:select({key}, { option = value })
 
 ```lua
 
+-- Методы space
 box.space.name:delete(key)
 box.space.name:delete({subkey1, subkey2})
 box.space.name:delete({keys}, { option = value })
 
-
-box.space.name.index.name:delete(key)
-box.space.name.index.name:delete({keys}, {option = value})
+-- Методы индексов
+box.space.name.index.iname:delete(key)
+box.space.name.index.iname:delete({keys}, {option = value})
 
 ```
 
@@ -76,7 +77,12 @@ box.space.name:insert(tuple, { option = value })
 
 ```lua
 
+-- Методы space
 box.space.name:update(key, oplist, options)
+
+
+-- Методы индекса
+box.space.name.index.iname:update(key, oplist, options)
 
 ```
 
