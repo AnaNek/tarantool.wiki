@@ -24,6 +24,7 @@ box.space.name:select(key)
 box.space.name:select(key, { option = value })
 
 -- Селект как свойство индекса
+box.space.name.index.iname:select(key)
 box.space.name.index.iname:select(key, { option = value })
 
 ```
@@ -42,6 +43,8 @@ box.space.name.index.iname:select(key, { option = value })
 * `map` - функция (или имя функции) для трансформации выборки. Если указана опция `grep`, то обрабатывается после нее. На входе принимает таппл, на выходе возвращает модифицированный таппл (или lua таблицу).
 
 roman: `grep` и `map` выкинуть
+
+roman: в какой таблице будет enum c EQ, GE, и т.п. Или лучше сделать строкой?
 
 ## `delete`
 
