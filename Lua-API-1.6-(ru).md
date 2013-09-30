@@ -20,18 +20,17 @@ roman: Var args (...) больше не используется.  После в
 ```lua
 
 -- Селект как свойство space:
+box.space.name:select(key)
 box.space.name:select(key, { option = value })
-box.space.name:select({subkey1, subkey2}, { option = value })
 
 -- Селект как свойство индекса
-box.space.name.index.iname:select({key}, { option = value })
+box.space.name.index.iname:select(key, { option = value })
 
 ```
 
 Основные замечания:
 
 1. `select` как метод спейса всегда адресует к Primary key
-1. в случае если передается ключ (или часть ключа) состоящий из одного элемента, то можно передавать одним скаляром (`key` вместо `{key}`)
 1. **важно**: если не указан `limit` в опциях к `select`, то считается что запрашивается строго один `tuple` и в случае если в БД есть более одного `tuple`, то такой `select` генерирует исключение
 
 ### Опции `select`
@@ -42,18 +41,19 @@ box.space.name.index.iname:select({key}, { option = value })
 * `grep` - функция для фильтрации выборки. Сюда может передаваться как ссылка на функцию (Lua-запрос), так и ее имя (iproto-запрос). Функция принимает на вход выбранный таппл, возвращает `true` для того чтобы таппл фигурировал в выборке, `false` для того чтобы тапл был исключен из выборки, и `nil` для того чтобы закончить выборку
 * `map` - функция (или имя функции) для трансформации выборки. Если указана опция `grep`, то обрабатывается после нее. На входе принимает таппл, на выходе возвращает модифицированный таппл (или lua таблицу).
 
+roman: `grep` и `map` выкинуть
+
 ## `delete`
 
 ```lua
 
 -- Методы space
 box.space.name:delete(key)
-box.space.name:delete({subkey1, subkey2})
-box.space.name:delete({keys}, { option = value })
+box.space.name:delete(key, { option = value })
 
 -- Методы индексов
 box.space.name.index.iname:delete(key)
-box.space.name.index.iname:delete({keys}, {option = value})
+box.space.name.index.iname:delete(key, {option = value})
 
 ```
 
@@ -71,7 +71,6 @@ box.space.name.index.iname:delete({keys}, {option = value})
 ```lua
 
 box.space.name:insert(tuple)
-box.space.name:insert({field1, field2, ...})
 box.space.name:insert(tuple, { option = value })
 
 ```
@@ -89,6 +88,8 @@ roman: Предлагаю разрешить путаницу с флажкам�
 
 Несовместимые изменения: в 1.5 `replace` работал как `store`.
 Предлагаю распространить именования на все коннекторы.
+
+roman: `old` или все же `return_tuple`?
 
 ## `update`
 
@@ -122,6 +123,8 @@ box.space.name.index.iname:update(key, oplist, options)
 1. имя операции
 1. адрес элемента: если это число - значит это номер корневого элемента тапла, если это строка - это значит это JSONpath адресующий произвольный элемент в тапле
 1. опциональные параметры операции
+
+roman: предлагаю все же enum вместо строчек, дабы не парсить это всё в луашке, а сразу паковать oplist в MsgPack и отдавать в `tuple_update`.
 
 #### Предварительный список операций
 
