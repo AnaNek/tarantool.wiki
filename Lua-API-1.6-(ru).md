@@ -101,10 +101,12 @@ roman: `old` или все же `return_tuple`?
 ```lua
 
 -- Методы space
+box.space.name:update(key, oplist)
 box.space.name:update(key, oplist, options)
 
 
 -- Методы индекса
+box.space.name.index.iname:update(key, oplist)
 box.space.name.index.iname:update(key, oplist, options)
 
 ```
