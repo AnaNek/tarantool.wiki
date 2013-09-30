@@ -1,3 +1,16 @@
+## Передача параметров
+
+roman: Var args (...) больше не используется.  После введения MessagePack tuple и key будут эквивалентны lua table как array (`tuple === key === {field1, field2, field3, ...}`). Соответственно, все функции, которые могут принимать tuple, должны принимать и lua table (array) и наоборот.
+
+При передаче одного скаляра вместо таблицы в качесте параметра, упаковщик автоматически будет паковать его как массив из одного элемента. То есть `box.tuple.new(5) = box.tuple.new({5})`, `box.select(5) == box.select({5})`. 
+
+Здесь и далее:
+
+- `key = tuple = scalar | struct of elems`
+- `scalar = nil | number | boolean | string | boolean | cdata (u)int(8|16|32|64)_t`
+- `struct` = table as array | table as map | tuple (=== table as array)`
+- `elem =  scalar | struct`
+
 ## select
 
 1. удаляем все select'ы: `select_limit`, `select_*_range` как методы `space`
@@ -7,9 +20,6 @@
 ```lua
 
 -- Селект как свойство space:
-box.space.name:select(key)
-box.space.name:select({key})
-box.space.name:select({subkey1, subkey2})
 box.space.name:select(key, { option = value })
 box.space.name:select({subkey1, subkey2}, { option = value })
 
@@ -125,3 +135,6 @@ box.space.name.index.iname:update(key, oplist, options)
 ### Опции update
 
 * `old = true|false` - вернуть новый или старый тапл. по умолчанию - `false`
+
+
+
