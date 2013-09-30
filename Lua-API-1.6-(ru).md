@@ -54,7 +54,7 @@ box.space.name.index.iname:delete({keys}, {option = value})
 
 пока нет. возможно когда впилим удаление по частичному ключу они появятся
 
-## `insert`, `replace`
+## `insert`, `replace`, `store`
 
 Оба метода имеют одну и ту же семантику.
 
@@ -66,10 +66,19 @@ box.space.name:insert(tuple, { option = value })
 
 ```
 
-### Опции `insert`, `replace`
+### Опции `insert`, `replace`, `store`
 
 * `old = true|false` - вернуть старый (замененный) тапл. По умолчанию имеет значение `false`
 
+roman: Предлагаю разрешить путаницу с флажками `BOX_ADD` и BOX_REPLACE`
+Семантика `insert`, `replace`, `store` должна быть следующей:
+
+- `insert` - вставляет запись только если такой нет в space, иначе TUPLE_EXISTS exception (= флаг `BOX_ADD`)
+- `replace` - заменяет существующий tuple в space, если не существует - TUPLE_NOT_EXISTS exception (= флаг `BOX_REPLACE`)
+- `store` - вставляет или заменяет запись
+
+Несовместимые изменения: в 1.5 `replace` работал как `store`.
+Предлагаю распространить именования на все коннекторы.
 
 ## `update`
 
