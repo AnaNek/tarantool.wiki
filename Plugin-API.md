@@ -1,17 +1,15 @@
-# Пишем плагины для тарантула
+# Tarantool Plugin API
 
-С недавних пор в тарантуле кроме возможности писать собственные lua-модули
-появилась так же возможность писать плагины на языке C. С помощью этих
-плагинов можно реализовать дополнительный функционал, которого изначально
-нет в тарантуле. Например к тарантулу теперь легко "прикрутить" дополнительный
-протокол, добавить возможность интеграции с другими системами итп.
+In Tarantool, in addition to Lua stored procedurs, it's possible to write C plugins.
+These plugins have full access to server core and add the features not present in the s
+tock version. For example, they make it possible to implement a custom client/server protocol
+or turn Tarantool into HTTP server, or connect to a database.
 
-Первые два написанных плагина для тарантула - коннекторы к популярным
-базам данных - Postgresql и MySQL.
+The first two existing plugins are connectors to PostgreSQL and MySQL.
 
-теперь из хранимой процедуры можно работать с этими
-базами данных. Например так может выглядеть процедура, перекладывающая
-какие-то данные из БД MySQL в спейс тарантула:
+They make it possible to run queries against these databases from within
+stored procedures. For example, this is how a procedure pulling data from
+MySQL to a Tarantool space may look like:
 
 ```lua
 
@@ -25,23 +23,19 @@ end
 
 ```
 
-Но вернемся к плагинам в тарантуле.
+Let's consider the steps necessary to write your own plugin using an example.
+Imagine Tarantool is used as a  statistics store, and it's necessary to publish
+various counters in a monitoring application once in a while.
+We must also assume that the protocol to work with this system is an external
+library (since otherwise it would be simpler to just open a box.socket instance
+and push a packet into it). Perhaps it's a proprietary system and the protocol 
+is closed.
 
-Что нужно чтобы написать свой плагин? Разберем на простом примере. Допустим
-у нас есть в lua-проекте на тарантуле некий счетчик и мы хотим значение
-этого счетчика периодически передавать нашей системе мониторинга.
-Предположим что протокол передачи/соединения с сервером мониторинга реализован
-во внешней библиотеке, написанной на C и перереализовывать это на lua мы не
-хотим, а хотим дать возможность пользоваться этой библиотекой из тарантула.
+To sum up, imagine we have 
+* an external library, `libmonitor`
+* a library header file, `monitor.h`
 
-итак определимся с исходными данными:
-
-итак:
-
-* имеем внешнюю библиотеку: `libmonitor`
-* имеем хидеры к ней: `monitor.h`
-
-использование примерно такое:
+To use the library in a C++ program, one typically writes a code like this:
 
 ```c++
 #include <monitor.h>
@@ -53,22 +47,22 @@ mon_push(mon, value);
 mon_close(mon);
 ```
 
-Оба метода, `mon_connect` и `mon_push` - "блокирующие", то есть дожидаются
-завершения установления соединения. Вопросы обработки ошибок библиотеки
-оставляем за рамками статьи.
+Both methods, `mon_connect` and `mon_push` are "blocking", i.e. block the
+current thread while they execute, so can't be used directly in Lua, e.g.
+via FFI. Let's see how the library can be wrapped into a plugin, and
+its methods used in a non-blocking manner. For simplicity, exceptions and error handling
+is omitted.
 
-Итак начинаем делать плагин:
-
-## 1. Забираем дерево тарантула к себе
+## 1. Clone the source tree
 ```cmd
-git clone git@github.com:mailru/tarantool.git
+git clone --recursive git@github.com:mailru/tarantool.git
 ```
-## 2. Добавляем каталог `src/plugins/monitor`
-## 3. Добавляем директивы в src/plugins/CMakeLists.txt:
+## 2. Add plugin directory `src/plugin/monitor`
+## 3. Add the plugin directory to the build list в src/plugin/CMakeLists.txt:
 ```cmake
 	add_subdirectory(monitor)
 ```
-## 4. Создаем cmake-директивы, которые будут собирать наш плагин
+## 4. Add  cmake-директивы, которые будут собирать наш плагин
 (файл `src/plugins/monitor/CMakeLists.txt`):
 ```cmake
 add_library(monitor SHARED monitor.cc)
