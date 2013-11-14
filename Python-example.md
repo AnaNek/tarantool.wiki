@@ -10,9 +10,9 @@ To run, say python example.py. The program will connect to the server, send the 
 
 ```python
 #!/usr/bin/python
-from tarantool import Connection
+from tarantool import connect as tarantool_connect
 
-c = Connection("127.0.0.1", 33013)
+c = tarantool_connect("127.0.0.1", 33013)
 result = c.insert(0, 'A','BB')
 print result
 ```
