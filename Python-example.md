@@ -10,11 +10,13 @@ To run, say python example.py. The program will connect to the server, send the 
 
 ```python
 #!/usr/bin/python
-from tarantool import connect as tarantool_connect
+from tarantool import Connection
 
-c = tarantool_connect("127.0.0.1", 33013)
+c = Connection("127.0.0.1", 33013)
 result = c.insert(0, 'A','BB')
 print result
 ```
 
 The example program only shows one command and does not show all that's necessary for good practice.
+
+For future information, please, read [Documentation](http://tarantool-python.readthedocs.org/ru/latest/)
