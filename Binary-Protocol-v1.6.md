@@ -39,16 +39,16 @@ Default values provided after = sign.
 1. **offset**: MsgPack uint - specifies how many tuples to skip before returning result
 1. **limit**: MsgPack uint - specifies how many tuples to return
 1. **iterator**: MsgPack uint - an [iterator type](http://www.tarantool.org/tarantool_user_guide.html#sp-box-index) for select
-    - 0x0 ALL
-    - 0x1 EQ
-    - 0x2 GT
-    - 0x3 REQ
-    - 0x4 GE
-    - 0x5 LT
-    - 0x6 LE
-    - 0x7 BITS_ALL_SET
-    - 0x8 BITS_ANY_SET
-    - 0x9 BITS_ALL_NOT_SET
+    - 0x0 **ALL**
+    - 0x1 **EQ**
+    - 0x2 **GT**
+    - 0x3 **REQ**
+    - 0x4 **GE**
+    - 0x5 **LT**
+    - 0x6 **LE**
+    - 0x7 **BITS_ALL_SET**
+    - 0x8 **BITS_ANY_SET**
+    - 0x9 **BITS_ALL_NOT_SET**
 1. **keys** `[ [ key_part: any ] ]` - keys for select, update, delete
 1. **tuples** `[ [ key_part: any ] ]` - tuples for insert, replace
 1. **procname**: MsgPack string - a procedure name for CALL
@@ -119,7 +119,7 @@ Available operations:
   - docpath: MsgPack uint (field_id) | MsgPack string (JSON-path)
   - value: MsgPack uint | MsgPack int | MsgPack float | MsgPack double
 
-JSON-path is not supported by 1.6.0 (rolling feature)
+JSON-path is not supported by 1.6.0
 
 ## CALL
 
