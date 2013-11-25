@@ -63,7 +63,7 @@ Default values provided after = sign.
 * **iterator** = EQ
 * **keys**
 
-## STORE
+## STORE, INSERT, REPLACE
 
 * **space**
 * **tuples** - only one tuple is supported by 1.6 (need transactions for more)
