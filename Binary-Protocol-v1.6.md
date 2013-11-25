@@ -34,11 +34,11 @@ Each request is defined as a list of available pairs.
 The types codes are numbered continuously.
 Default values provided after = sign.
 
-1. space: MsgPack uint - space identifier
-1. index: MsgPack uint - index identifier
-1. offset: MsgPack uint - specifies how many tuples to skip before returning result
-1. limit: MsgPack uint - specifies how many tuples to return
-1. iterator: MsgPack uint - an [iterator type](http://www.tarantool.org/tarantool_user_guide.html#sp-box-index) for select
+1. **space**: MsgPack uint - space identifier
+1. **index**: MsgPack uint - index identifier
+1. **offset**: MsgPack uint - specifies how many tuples to skip before returning result
+1. **limit**: MsgPack uint - specifies how many tuples to return
+1. **iterator**: MsgPack uint - an [iterator type](http://www.tarantool.org/tarantool_user_guide.html#sp-box-index) for select
     - 0x0 ALL
     - 0x1 EQ
     - 0x2 GT
@@ -49,10 +49,11 @@ Default values provided after = sign.
     - 0x7 BITS_ALL_SET
     - 0x8 BITS_ANY_SET
     - 0x9 BITS_ALL_NOT_SET
-1. procname: MsgPack string
-1. keys `[ [ key_part: any ] ]` - keys for select, update, delete
-1. tuples `[ [ key_part: any ] ]` - tuples for insert, replace
-1. exprlist `[ [ op: uint, args: any...] ]` - an update expression to execute on tuples
+1. **keys** `[ [ key_part: any ] ]` - keys for select, update, delete
+1. **tuples** `[ [ key_part: any ] ]` - tuples for insert, replace
+1. **procname**: MsgPack string - a procedure name for CALL
+1. **exprlist** `[ [ op: uint, args: any...] ]` - an update expression for CALL
+1. **expr**: MsgPack string - an string to execute for EXEC
 
 ## SELECT
 
