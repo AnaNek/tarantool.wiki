@@ -4,56 +4,55 @@ Request:
   * type
   * len
   * request_id
-* MsgPack Map хранит map с ключами 0..127 и произвольными значениями. Набор пар определяется в зависимости от запроса.
+* body: MsgPack Map - contains {key, value} where key is [0..127] and values is arbitrary MsgPack element
 
-Номера ключей:
+Available keys:
 
 1. space
 1. index
 1. limit
 1. offset
 1. procname
-1. keys `[ [ key_part ] ]` - ключи для select, update, delete
-1. tuples - для insert, replace
-1. oplist `[ [ op, args...] ]` - для update
+1. keys `[ [ key_part ] ]` - keys for  select, update, delete
+1. tuples - for insert, replace
+1. oplist `[ [ op, args...] ]` - for update
 1. (extension) `client_id`
 1. return_tuple: boolean - для insert, update, delete
 1. add: boolean - для insert 
 1. replace: boolean - для insert 
 1. args - для call
 
-# Запросы
+# Requests
 
 ## Select
 
-Содержит пары space, index (opt), limit (opt), offset (opt), keys
+Contains pairs: space, index (opt), limit (opt), offset (opt), keys
 
 ## Insert
 
-Содержит пары space, tuples, return_tuple, add, replace  
+Contains pairs:  space, tuples, return_tuple, add, replace  
 
 ## Delete
 
-Содержит пары space, index (opt), limit (opt), offset (opt), keys, return_tuple
+Contains pairs:  space, index (opt), limit (opt), offset (opt), keys, return_tuple
 
 ## Update 
 
-Содержит пары space, index (opt), limit (opt), offset (opt), keys, oplist, return_tuple
+Contains pairs: space, index (opt), limit (opt), offset (opt), keys, oplist, return_tuple
 
 ## Call
 
-Содержит пары procname, args, return_tuple, 
+Contains pairs:  procname, args, return_tuple, 
 
 Pros:
 
-* **Абсолютно расширяемый протокол**
-* Сохранение обратной совместимости со старыми клиентами при расширении
-* Удобство написания клиентов
+* Good forward and backward compatibility
+* Easy to decode
+* Easy to encode
 
 Cons:
 
-* Возможно чуть более медленный парсинг
-* Необходимость хранения распарсенной версии запроса (сейчас всё равно также)
+* Decode can be a little bit slow than current implementation (not more than 2-3%)
 
 Protocol 1.6 v2
 ===============
