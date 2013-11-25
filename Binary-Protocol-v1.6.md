@@ -50,7 +50,7 @@ Default values provided after = sign.
     - 0x8 **BITS_ANY_SET**
     - 0x9 **BITS_ALL_NOT_SET**
 1. **keys** `[ [ key_part: any ] ]` - keys for select, update, delete
-1. **tuples** `[ [ key_part: any ] ]` - tuples for insert, replace
+1. **tuples** `[ [ field: any ] ]` - tuples for insert, replace
 1. **procname**: MsgPack string - a procedure name for CALL
 1. **exprlist** `[ [ op: uint, args: any...] ]` - an update expression for CALL
 1. **expr**: MsgPack string - an string to execute for EXEC
@@ -83,7 +83,7 @@ Default values provided after = sign.
 
 * **space**
 * **index** = 0
-* **keys**
+* **keys** - only one key is supported by 1.6.0 (need transactions for more)
 * **limit** = UINT_MAX
 * **offset** = 0 
 * **oplist**
