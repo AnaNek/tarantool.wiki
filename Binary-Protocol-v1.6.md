@@ -150,7 +150,7 @@ Cons:
   * **request_type**: uint32le - see request
   * **len**: uint32le  - see request
   * **request_id**: uint32le - see request
-* **body**: MsgPack Array `[ MsgPack Array ]` - the list of tuples (tuple = MsgPack Array)
+* **body**: MsgPack Array `[ [ MsgPack any ] ]` - the list of tuples (tuple = MsgPack Array)
 
 # Proposed Changes
 
