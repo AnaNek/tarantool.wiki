@@ -30,70 +30,14 @@ MsgPack fixint only supports [0..127] values. All available key codes are define
 
 # Requests
 
-Each request is defined as a list of available pairs. The types codes are numbered continuously (see below).
+Each request is defined as a list of available pairs.
+The types codes are numbered continuously.
+Default values provided after = sign.
 
-## SELECT
-
-Contains pairs:
-
-* space
-* index = 0
-* limit = 1
-* offset = 0
-* iterator = EQ
-* keys
-
-## STORE
-
-Contains pairs: 
-
-* space
-* tuples
-* return_tuple
-* add
-* replace  
-
-## DELETE
-
-Contains pairs:
-
-* space
-* index (opt)
-* limit (opt)
-* offset (opt)
-* keys
-* return_tuple
-
-## UPDATE 
-
-Contains pairs:
-
-* space
-* index (opt)
-* limit (opt)
-* offset (opt)
-* keys
-* oplist
-* return_tuple
-
-## CALL
-
-Contains pairs:
-
-* procname
-* args
-* return_tuple, 
-
-## EXEC
-
-* procname - used as an expression
-
-# Available Key Codes
-
-1. space: MsgPack uint
-1. index: MsgPack uint
-1. limit: MsgPack uint
-1. offset: MsgPack uint
+1. space: MsgPack uint - space identifier
+1. index: MsgPack uint - index identifier
+1. offset: MsgPack uint - specifies how many tuples to skip before returning result
+1. limit: MsgPack uint - specifies how many tuples to return
 1. iterator: MsgPack uint - an [iterator type](http://www.tarantool.org/tarantool_user_guide.html#sp-box-index) for select
     - 0x0 ALL
     - 0x1 EQ
@@ -106,13 +50,53 @@ Contains pairs:
     - 0x8 BITS_ANY_SET
     - 0x9 BITS_ALL_NOT_SET
 1. procname: MsgPack string
-1. keys `[ [ key_part: any ] ]` - keys for  select, update, delete
-1. tuples `[ [ key_part: any ] ]` - for insert, replace
-1. oplist `[ [ op: uint, args: any...] ]` - for update
-1. return_tuple: MsgPack boolean - для insert, update, delete
-1. add: MsgPack boolean - for insert 
-1. replace: MsgPack boolean - for insert 
-1. args: MsgPack any - for call
+1. keys `[ [ key_part: any ] ]` - keys for select, update, delete
+1. tuples `[ [ key_part: any ] ]` - tuples for insert, replace
+1. exprlist `[ [ op: uint, args: any...] ]` - an update expression to execute on tuples
+
+## SELECT
+
+* **space**
+* **index** = 0
+* **limit** = UINT_MAX
+* **offset** = 0
+* **iterator** = EQ
+* **keys**
+
+## STORE
+
+* **space**
+* **tuples** - only one tuple is supported by 1.6 (need transactions for more)
+* **offset** = 0
+* **limit** = UINT_MAX
+
+## DELETE
+
+* **space**
+* **index** = 0
+* **keys**  - only one key is supported by 1.6 (need transactions for more)
+* **offset** = 0
+* **limit** = UINT_MAX
+
+## UPDATE 
+
+* **space**
+* **index** = 0
+* **keys**
+* **limit** = UINT_MAX
+* **offset** = 0 
+* **oplist**
+
+## CALL
+
+* **procname**
+* **args**
+* **offset** = 0
+* **limit** = UINT32_MAX
+
+## EXEC
+
+* **expr** - used as an expression
 
 ## Pros and Cons
 
