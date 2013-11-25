@@ -20,7 +20,7 @@ Protocol is fully asynchronous - responses can arrive out of order.
     - `0x25` **DELETE** - delete tuple
     - `0x26` **CALL** - call a Lua procedure by its name
     - `0x27` **EXEC** - execute raw Lua command
-  * **len**: uint32le - full request length without header
+  * **len**: uint32le - full request length without the header
   * **request_id**: uint32le - a sequence number chosen by client to match responses with requests (needed to make the protocol asynchronous)
 * **body**: MsgPack Map `{key: MsgPack positive fixint, value: MsgPack}` - a key/value map that depends on **request_type**
 
@@ -143,3 +143,25 @@ Pros:
 Cons:
 
 * Decode can be a little bit slow than current implementation (not more than 2-3%)
+
+# Proposed Changes
+
+## Optimization #1
+
+Split data to meta and data
+
+* meta_size: uint32
+* meta: MsgPack Map as defined above
+* data_size: uint32
+* data: MsgPack Array - to store ``keys``, ``tuples``
+
+Reason: keys and tuples can be very huge
+
+## Optimization #2
+
+Same as #1, but use MsgPack map for `data`.
+
+# TODO/Questions
+
+* Change header
+* Properly define UPDATE operations
