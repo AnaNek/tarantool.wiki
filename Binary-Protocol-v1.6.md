@@ -88,6 +88,43 @@ Default values provided after = sign.
 * **offset** = 0 
 * **oplist**
 
+Available operations:
+
+ * `0x0` **UPDATE_OP_SET**
+  - value: MsgPack any 
+ * `0x1` **UPDATE_OP_ADD**
+  - docpath
+  - value: MsgPack uint | MsgPack int | MsgPack float | MsgPack double}
+ * `0x2` **UPDATE_OP_AND**
+  - docpath
+  - value: MsgPack uint | MsgPack int
+ * `0x3` **UPDATE_OP_XOR**
+  - docpath
+  - value: MsgPack uint | MsgPack int 
+ * `0x4` **UPDATE_OP_OR**
+  - docpath
+  - value: MsgPack uint | MsgPack int
+ * `0x5` **UPDATE_OP_SUBSTRING** (was **UPDATE_OP_SPLICE**)
+  - docpath
+  - offset
+  - cut_length
+  - paste
+ * `0x6` **UPDATE_OP_DELETE**
+  - docpath
+  - count: MsgPack uint
+ * `0x7` **UPDATE_OP_INSERT**
+  - docpath
+  - value: MsgPack any
+ * `0x8` **UPDATE_OP_SUBTRACT**
+  - docpath
+  - value: MsgPack uint | MsgPack int | MsgPack float | MsgPack double}
+
+docpath: field_id or expr
+
+field_id: MsgPack uint - a field number `[0..arity)`
+expr: MsgPack string - an JSON-path like expression to define element position in the document
+
+
 ## CALL
 
 * **procname**
