@@ -67,7 +67,7 @@ Default values provided after = sign.
 ## STORE, INSERT, REPLACE
 
 * **space**
-* **tuples** - only one tuple is supported by 1.6 (need transactions for more)
+* **tuples** - only one tuple is supported by 1.6.0 (need transactions for more)
 * **offset** = 0
 * **limit** = UINT_MAX
 
@@ -75,7 +75,7 @@ Default values provided after = sign.
 
 * **space**
 * **index** = 0
-* **keys**  - only one key is supported by 1.6 (need transactions for more)
+* **keys** - only one key is supported by 1.6.0 (need transactions for more)
 * **offset** = 0
 * **limit** = UINT_MAX
 
@@ -118,6 +118,8 @@ Available operations:
  * `0x8` **UPDATE_OP_SUBTRACT**
   - docpath: MsgPack uint (field_id) | MsgPack string (JSON-path)
   - value: MsgPack uint | MsgPack int | MsgPack float | MsgPack double
+
+JSON-path is not supported by 1.6.0 (rolling feature)
 
 ## CALL
 
