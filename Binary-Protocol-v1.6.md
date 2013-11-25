@@ -130,7 +130,7 @@ JSON-path is not supported by 1.6.0
 
 ## EXEC
 
-* **expr** - used as an expression
+* **expr**
 
 ## Pros and Cons
 
@@ -148,18 +148,20 @@ Cons:
 
 ## Optimization #1
 
-Split data to meta and data
+Split **data** to **meta** and **data**
 
-* meta_size: uint32
-* meta: MsgPack Map as defined above
-* data_size: uint32
-* data: MsgPack Array - to store ``keys``, ``tuples``
+* **meta_size**: uint32
+* **meta**: MsgPack Map as defined above
+* **data_size**: uint32
+* **data**: MsgPack Array - to store ``keys``, ``tuples``
 
 Reason: keys and tuples can be very huge
 
 ## Optimization #2
 
 Same as #1, but use MsgPack map for `data`.
+
+Reason: more flexible
 
 # TODO/Questions
 
