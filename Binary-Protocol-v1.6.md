@@ -3,7 +3,7 @@
 * **server** - Tarantool
 * **client** -  a client program that connects to the server (can be another Tarantool)
 * **uint32le** - 32-bit unsigned integer little-endian 
-* **MsgPack** - a [https://github.com/msgpack/msgpack/blob/master/spec.md](binary serialization format)
+* **MsgPack** - a [binary serialization format](/msgpack/msgpack/blob/master/spec.md)
 * **MsgPack Type** - a MsgPack data type as defined in MsgPack spec
 
 # Request Structure
