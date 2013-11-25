@@ -10,7 +10,7 @@
 
 Protocol is fully asynchronous - responses can arrive out of order.
 
-* **header** (cannot be changed due to MRU requirements)
+* **header** ([cannot be changed due to MRU requirements](#todo))
   * **request_type**: uint32le
     - `0x20` **SELECT** - select tuples
     - `0x21` **INSERT** - insert tuples only if tuples with same keys do not exist
@@ -163,5 +163,6 @@ Same as #1, but use MsgPack map for `data`.
 
 # TODO/Questions
 
+<a name="todo"></a>
 * Change header
 * Properly define UPDATE operations
