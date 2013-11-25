@@ -62,4 +62,5 @@ Protocol 1.6 v2
 Protocol 1.6 v3
 ===============
 
-Тоже самое что v2, только вместо data: MsgPack Array читать как data: MsgPack Map
+Тоже самое что v2, только вместо data: MsgPack Array читать как data: MsgPack Map и определить отдельный список ключей для data.
+
