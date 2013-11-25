@@ -58,3 +58,8 @@ Protocol 1.6 v2
 * meta: MsgPack Map хранит map с ключами 0..127 и произвольными значениями. Набор пар определяется в зависимости от запроса (см. выше)
 * data_size: uint32
 * data: MsgPack Array - для хранения  ``keys``, ``tuple``.
+
+Protocol 1.6 v3
+===============
+
+Тоже самое что v2, только вместо data: MsgPack Array читать как data: MsgPack Map
