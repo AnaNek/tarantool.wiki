@@ -28,7 +28,7 @@ Order of `{key, value}` pairs is not important. If implementation does no suppor
 
 MsgPack fixint only supports [0..127] values. All available key codes are defined by the specification (see below). 
 
-# Requests
+## Requests
 
 Each request is defined as a list of available pairs.
 The types codes are numbered continuously.
@@ -55,7 +55,7 @@ Default values provided after = sign.
 1. **exprlist** `[ [ op: uint, args: any...] ]` - an update expression for CALL
 1. **expr**: MsgPack string - an string to execute for EXEC
 
-## SELECT
+### SELECT
 
 * **space**
 * **index** = 0
@@ -64,14 +64,14 @@ Default values provided after = sign.
 * **iterator** = EQ
 * **keys**
 
-## STORE, INSERT, REPLACE
+### STORE, INSERT, REPLACE
 
 * **space**
 * **tuples** - only one tuple is supported by 1.6.0 (need transactions for more)
 * **offset** = 0
 * **limit** = UINT_MAX
 
-## DELETE
+### DELETE
 
 * **space**
 * **index** = 0
@@ -79,7 +79,7 @@ Default values provided after = sign.
 * **offset** = 0
 * **limit** = UINT_MAX
 
-## UPDATE 
+### UPDATE 
 
 * **space**
 * **index** = 0
@@ -121,18 +121,18 @@ Available operations:
 
 JSON-path is not supported by 1.6.0
 
-## CALL
+### CALL
 
 * **procname**
 * **args**
 * **offset** = 0
 * **limit** = UINT32_MAX
 
-## EXEC
+### EXEC
 
 * **expr**
 
-## Pros and Cons
+### Pros and Cons
 
 Pros:
 
@@ -143,6 +143,14 @@ Pros:
 Cons:
 
 * Decode can be a little bit slow than current implementation (not more than 2-3%)
+
+# Responses
+
+* **header** ([cannot be changed due to MRU requirements](#todo))
+  * **request_type**: uint32le - see request
+  * **len**: uint32le  - see request
+  * **request_id**: uint32le - see request
+* **body**: MsgPack Array `[ MsgPack Array ]` - the list of tuples (tuple = MsgPack Array)
 
 # Proposed Changes
 
