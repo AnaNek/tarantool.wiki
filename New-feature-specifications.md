@@ -8,7 +8,7 @@
 
 ## Prototyped
 
-  - [[Tarantool/Proxy]]
+  - [[Tarantool/Proxy]] (mostly)
   - [[JavaScript]] 
 
 ## Implemented
