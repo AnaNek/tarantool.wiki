@@ -11,4 +11,3 @@ The bits:
   - [[What's in a good specification]]
   - [[Code review procedure guidelines - checklist]] 
   - [[New feature specifications]]
-  - [[Binary Protocol v1.6]]
