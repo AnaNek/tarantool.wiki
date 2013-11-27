@@ -1,17 +1,17 @@
 # Tarantool Plugin API
 
-In Tarantool, in addition to Lua stored procedurs, it's possible
+In Tarantool, in addition to Lua stored procedures, it's possible
 to write C plugins.  These plugins have full access to server core
-and add the features not present in the s tock version. For
+and add features not present in the stock version. For
 example, they make it possible to implement a custom client/server
-protocol or turn Tarantool into HTTP server, or connect to a
-database.
+protocol or turn Tarantool into an HTTP server, or connect to
+another database.
 
 The first two existing plugins are connectors to PostgreSQL and
 MySQL.
 
 They make it possible to run queries against these databases from
-within stored procedures. For example, this is how a procedure
+within stored procedures. For example, this is what a procedure
 pulling data from MySQL to a Tarantool space may look like:
 
 ```lua
@@ -53,9 +53,9 @@ mon_close(mon);
 ```
 
 Both methods, `mon_connect` and `mon_push` are "blocking", i.e.
-block the current thread while they execute, so can't be used
-directly in Tarantool Lua (if they could, it would be more
-apropriate to bind them via LuaJIT FFI). Let's see how the library
+they block the current thread while they execute, so they can't be used
+directly in Tarantool Lua (if they could be, it would be more
+appropriate to bind them via LuaJIT FFI). Let's see how the library
 can be wrapped into a plugin, and its methods used in a
 non-blocking manner. For simplicity, exceptions and error handling
 are omitted.
@@ -75,10 +75,10 @@ git clone --recursive git@github.com:mailru/tarantool.git
 add_library(monitor SHARED monitor.cc)
 install(TARGETS monitor LIBRARY DESTINATION ${PLUGIN_DIR})
 ```
-The first rule instruct cmake to pack the new plugin into a shared
+The first rule instructs cmake to pack the new plugin into a shared
 library called `libmonitor.so`, and to build it using
 `monitor.cc` (its source code is given below).
-The second directive instruct cmake to install the new library
+The second directive instructs cmake to install the new library
 into Tarantool plugin directory, from which it will be
 automatically loaded at server start.
 
@@ -217,7 +217,7 @@ will be later used in stored procedures.
 ```
 
 In this example, whenever `mon_connect` is called in Lua, 
-plugin function `lua_mon_connect` is invoked. This function calls 
+the plugin function `lua_mon_connect` is invoked. This function calls 
 `coeio_custom, which, in turns, calls `mon_connect` in a separate
 thread and yields until connect is finished. The results of
 `mon_connect()` are converted to Lua object: connection and
@@ -239,8 +239,8 @@ Library `libmonitor.so` will appear in `src/plugins/monitor`.
 
 ## 7. Notes and comments
 
- * at starts, Tarantoiol looks up for plugins in the server
+ * at start, Tarantool looks for plugins in the server
    library path (usually  `/usr{/local}/lib/tarantool`), 
    as well as in the directory defined in `TARANTOOL_PLUGIN_DIR`
    environment library.
- * `show plugin` lists all loaded plugins
+ * `show plugin` lists all loaded plugins.
