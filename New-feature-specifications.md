@@ -3,8 +3,8 @@
 
   - [[Binary Protocol v1.6]]
   - [[Lua Modularization 1.6]]
-  - [Lua API 1.6 (currently in Russian)](Lua-API 1.6 ru)
-  - [Console Client (currently in Russian)](Консолька)
+  - [[Lua-API 1.6 ru]] - currently in Russian
+  - [Console Client](Консолька) - currently in Russian
 
 ## Prototyped
 
@@ -13,7 +13,7 @@
 
 ## Proposals and Ideas
 
-  - [New Test System (currently in Russian)](New Test System (ru))
+  - [[New Test System (ru)]] - currently in Russian
   - [[Disk Store Architecture v1]]
   - [[R-Tree Index]]
   - [[Brokers-ru]]
