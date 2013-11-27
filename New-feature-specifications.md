@@ -3,7 +3,7 @@
 
   - [[Binary Protocol v1.6]]
   - [[Lua Modularization 1.6]]
-  - [[Lua-API 1.6 ru]] - currently in Russian
+  - [[Lua-API-1.6-(ru)]] - currently in Russian
   - [Console Client](Консолька) - currently in Russian
 
 ## Prototyped
