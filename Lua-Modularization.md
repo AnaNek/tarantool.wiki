@@ -1,15 +1,15 @@
 Proposed changes for 1.6 release:
 
-* box.fiber -> ``require('fiber')``
-* box.uuid() -> ``require('uuid').bin()`` and ``require 'uuid'()``
+* box.fiber -> `require('fiber')`
+* box.uuid() -> `require('uuid').bin()` and `require 'uuid'()`
 * box.uuid_hex() -> `require('uuid').hex()`
 * box.time64() => **remove**
 * box.time() => `time()`
 * box.cjson => `require('json')`
 * box.ipc => `require('ipc')`
-* box.net.sql('pg') => `require('remote.pg')`
-* box.net.sql('mysql') => `require('remote.mysql')`
-* box.net.box.new(xxx) => `require('remote.box')(xxx)`
+* box.net.sql('pg').* => `require('remote.pg').*`
+* box.net.sql('mysql').* => `require('remote.mysql').*`
+* box.net.box.new(xxx).connect => `require('remote.box').connect`
 * box.net.self.* => `require('remote.box').self.*`
 * box.dostring() => `eval()`
 * box.socket => `require('socket')`
@@ -20,11 +20,11 @@ Proposed changes for 1.6 release:
 * tonumber64 => **remove**
 * coroutine => **create a wrapper using our fibers**
 * print => **remove** - use Lua built-in
-* box.info.version => require('server').version
-* box.info.build => require('server').build
-* box.info.pid => require('server').pid
-* box.info.uptime => require('server').uptime
-* box.info.logger_pid => require('server').logger_pid
+* box.info.version => `require('server').version`
+* box.info.build => `require('server').build`
+* box.info.pid => `require('server').pid`
+* box.info.uptime => `require('server').uptime`
+* box.info.logger_pid => `require('server').logger_pid`
 * box.info.uptime => `require('server').uptime`
 * box.info.logger_pid => `require('server').logger_pid`
 * box.cfg.* (all params that are not related to box) => `require('server').cfg`
