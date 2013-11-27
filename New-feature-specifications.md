@@ -16,7 +16,7 @@
   - [System Spaces](System Spaces v2)
   - [[UPDATE request implementation (ropes)]]
 
-## Other
+## Proposals and Ideas
 
   - [[Disk Store Architecture v1]]
   - [[R-Tree Index]]
