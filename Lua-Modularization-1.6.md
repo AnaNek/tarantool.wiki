@@ -65,7 +65,7 @@ Modularization:
 * `box.info.recovery_lag` => `require('box').recovery.lag`
 * `box` => `require('box')` but please also keep a global variable for compatibility (discussion?)
 
-Movement to global namespace:
+Move to global namespace:
 
 * `box.dostring()` => `eval()`
 * `box.time()` => `time()`
