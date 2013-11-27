@@ -11,12 +11,17 @@
   - [[Tarantool/Proxy]] (mostly)
   - [[JavaScript]] 
 
-## Implemented
-
-  - [System Spaces](System Spaces v2)
-  - [[UPDATE request implementation (ropes)]]
-
 ## Proposals and Ideas
 
+  - [New Test System (currently in Russian)](New Test System (ru))
   - [[Disk Store Architecture v1]]
   - [[R-Tree Index]]
+
+
+## Implemented
+
+  - [[System Spaces v2]]
+  - [[UPDATE request implementation (ropes)]]
+  - [[Plugin API]]
+  - [[box.net.sql-(ru)]]
+
