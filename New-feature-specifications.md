@@ -25,4 +25,5 @@
   - [[UPDATE request implementation (ropes)]]
   - [[Plugin API]]
   - [[box.net.sql-(ru)]]
+  - [[Tarantar]]
 
