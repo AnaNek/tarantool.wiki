@@ -171,6 +171,13 @@ Same as #1, but use MsgPack map for `data`.
 
 Reason: more flexible
 
+## Tuple Transform for Select
+
+A feature request from D. Isaikin / MRU.
+Dima wants to select individual parts of tuples instead in SELECT request.
+It is equivalent to applying tuple_transform / tuple_update operation to the output result.
+**exprlist** pair is needed for SELECT to implement that.
+
 # TODO/Questions
 
 <a name="todo"></a>
