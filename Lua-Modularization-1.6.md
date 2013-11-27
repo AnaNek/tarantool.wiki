@@ -35,6 +35,8 @@ If you are making a new Lua module please control that it do not use global vari
 
 ## List of Changes
 
+Modularization:
+
 * `box.fiber` -> `require('fiber')`
 * `box.cjson` => `require('json')`
 * `box.ipc` => `require('ipc')`
@@ -62,6 +64,11 @@ If you are making a new Lua module please control that it do not use global vari
 * `box.info.recovery_last_update` => `require('box').recovery.last_update`
 * `box.info.recovery_lag` => `require('box').recovery.lag`
 * `box` => `require('box')` but please also keep a global variable for compatibility (discussion?)
+
+Movement to global namespace:
+
+* `box.dostring()` => `eval()`
+* `box.time()` => `time()`
 
 [require]: http://www.lua.org/manual/5.2/manual.html#pdf-require
 [modules]: http://lua-users.org/wiki/ModulesTutorial
