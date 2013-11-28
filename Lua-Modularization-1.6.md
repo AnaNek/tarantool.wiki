@@ -1,8 +1,8 @@
 ## Overview
 
-Lua has great possibilities for extending via modules [modules]. Since we want to stimulate our users to write new modules (a **lot of** new modules!) we first have to start writing it in the right way. Let's make a small step forward! All our builtin parts and subsystems should look like **modules**.
+Lua has great possibilities for extending via [modules]. Since we want our users to write new modules (a **lot of** new modules!) we first have to start writing it in the right way. Let's make a small step forward! All our builtin parts and subsystems become **modules**.
 
-I propose to move all built-in parts from global variables and `box` namespace to Lua Modules paradigm. After implementing this proposal both built-in and users' modules will look consistently and uniformly. Any module can be loaded by invoking standard `require` function which is documented in any Lua book.
+I propose to move all built-in parts from global variables and `box` namespace to Lua Modules paradigm. After implementing this proposal both built-in and user modules will look consistently and uniformly. Any module can be loaded by invoking standard `require` function which is documented in any Lua book.
 
 ## Details
 
