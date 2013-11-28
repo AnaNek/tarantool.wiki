@@ -72,3 +72,10 @@ Move to global namespace:
 
 [require]: http://www.lua.org/manual/5.2/manual.html#pdf-require
 [modules]: http://lua-users.org/wiki/ModulesTutorial
+
+
+@kostja: 
+
+Lua doesn't have a concept on namespaces in modules, i.e. ther is no java.util.package or Python tarantool.connection. Yet for effective module management one needs to put them into a hierarchy,
+rather than use a flat namespace. We need to address this too in this proposal, adopt the current
+best practice in the Lua community.
