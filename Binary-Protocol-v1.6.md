@@ -92,31 +92,41 @@ Default values provided after = sign.
 Available operations:
 
  * `0x0` **UPDATE_OP_SET**
+  - op = `0x0`: MsgPack uint 
+  - docpath: MsgPack uint (field_id) | MsgPack string (JSON-path)
   - value: MsgPack any 
  * `0x1` **UPDATE_OP_ADD**
+  - op = `0x1`: MsgPack uint 
   - docpath: MsgPack uint (field_id) | MsgPack string (JSON-path)
   - value: MsgPack uint | MsgPack int | MsgPack float | MsgPack double
  * `0x2` **UPDATE_OP_AND**
+  - op = `0x2`: MsgPack uint 
   - docpath: MsgPack uint (field_id) | MsgPack string (JSON-path)
   - value: MsgPack uint | MsgPack int
  * `0x3` **UPDATE_OP_XOR**
+  - op = `0x3`: MsgPack uint 
   - docpath: MsgPack uint (field_id) | MsgPack string (JSON-path)
   - value: MsgPack uint | MsgPack int 
  * `0x4` **UPDATE_OP_OR**
+  - op = `0x4`: MsgPack uint 
   - docpath: MsgPack uint (field_id) | MsgPack string (JSON-path)
   - value: MsgPack uint | MsgPack int
  * `0x5` **UPDATE_OP_SUBSTRING** (was **UPDATE_OP_SPLICE**)
+  - op = `0x5`: MsgPack uint 
   - docpath: MsgPack uint (field_id) | MsgPack string (JSON-path)
   - offset
   - cut_length
   - paste
  * `0x6` **UPDATE_OP_DELETE**
+  - op = `0x6`: MsgPack uint 
   - docpath: MsgPack uint (field_id) | MsgPack string (JSON-path)
   - count: MsgPack uint
  * `0x7` **UPDATE_OP_INSERT**
+  - op = `0x7`: MsgPack uint 
   - docpath: MsgPack uint (field_id) | MsgPack string (JSON-path)
   - value: MsgPack any
  * `0x8` **UPDATE_OP_SUBTRACT**
+  - op = `0x8`: MsgPack uint 
   - docpath: MsgPack uint (field_id) | MsgPack string (JSON-path)
   - value: MsgPack uint | MsgPack int | MsgPack float | MsgPack double
 
