@@ -19,7 +19,6 @@ Protocol is fully asynchronous - responses can arrive out of order.
     - `0x24` **UPDATE** - update tuples
     - `0x25` **DELETE** - delete tuple
     - `0x26` **CALL** - call a Lua procedure by its name
-    - `0x27` **EXEC** - execute raw Lua command
   * **len**: uint32le - full request length without the header
   * **request_id**: uint32le - a sequence number chosen by client to match responses with requests (needed to make the protocol asynchronous)
 * **body**: MsgPack Map `{key: MsgPack positive fixint, value: MsgPack}` - a key/value map that depends on **request_type**
@@ -36,8 +35,9 @@ Default values provided after = sign.
 
 1. **space**: MsgPack uint - space identifier
 1. **index**: MsgPack uint - index identifier
-1. **offset**: MsgPack uint - specifies how many tuples to skip before returning result
-1. **limit**: MsgPack uint - specifies how many tuples to return
+1. **return_offset**: MsgPack uint - specifies how many tuples to skip before returning result
+1. **return_limit**: MsgPack uint - specifies how many tuples to return
+1. **limit** - specifies the number of tuples to update/delete
 1. **iterator**: MsgPack uint - an [iterator type](http://www.tarantool.org/tarantool_user_guide.html#sp-box-index) for select
     - 0x0 **ALL**
     - 0x1 **EQ**
@@ -53,14 +53,13 @@ Default values provided after = sign.
 1. **tuples** `[ [ field: any ] ]` - tuples for insert, replace
 1. **procname**: MsgPack string - a procedure name for CALL
 1. **exprlist** `[ [ op: uint, args: any...] ]` - an update expression for CALL
-1. **expr**: MsgPack string - an string to execute for EXEC
 
 ### SELECT
 
 * **space**
 * **index** = 0
-* **limit** = UINT_MAX
-* **offset** = 0
+* **return_limit** = UINT_MAX
+* **return_offset** = 0
 * **iterator** = EQ
 * **keys**
 
@@ -68,15 +67,16 @@ Default values provided after = sign.
 
 * **space**
 * **tuples** - only one tuple is supported by 1.6.0 (need transactions for more)
-* **offset** = 0
-* **limit** = UINT_MAX
+* **return_offset** = 0
+* **return_limit** = UINT_MAX
 
 ### DELETE
 
 * **space**
 * **index** = 0
 * **keys** - only one key is supported by 1.6.0 (need transactions for more)
-* **offset** = 0
+* **return_offset** = 0
+* **return_limit** = UINT_MAX
 * **limit** = UINT_MAX
 
 ### UPDATE 
@@ -84,8 +84,9 @@ Default values provided after = sign.
 * **space**
 * **index** = 0
 * **keys** - only one key is supported by 1.6.0 (need transactions for more)
+* **return_limit** = UINT_MAX
+* **return_offset** = 0 
 * **limit** = UINT_MAX
-* **offset** = 0 
 * **oplist**
 
 Available operations:
@@ -125,12 +126,8 @@ JSON-path is not supported by 1.6.0
 
 * **procname**
 * **args**
-* **offset** = 0
-* **limit** = UINT32_MAX
-
-### EXEC
-
-* **expr**
+* **return_offset** = 0
+* **return_limit** = UINT32_MAX
 
 ### Pros and Cons
 
