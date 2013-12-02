@@ -89,6 +89,8 @@ Default values provided after = sign.
 * **limit** = UINT_MAX
 * **oplist**
 
+where oplist ``[ [ op: uint, args: any...] ]``
+
 Available operations:
 
  * `0x0` **UPDATE_OP_SET**
