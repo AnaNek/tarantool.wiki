@@ -12,4 +12,5 @@
 -----------------------------------
 * Мануал 1стр -> много страниц, слева TOC, снизу DISQUS
 * gh-146
+* double run of (big (tree-pk.test)) and (wal (lua.test))
 * client-master-(tc_cli.c)
