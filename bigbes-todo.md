@@ -10,3 +10,6 @@
 * TRAVIS-CI
 
 * Мануал 1стр -> много страниц, слева TOC, снизу DISQUS
+
+* gh-144, gh-143, gh-146
+* client-master-(tc_cli.c)
