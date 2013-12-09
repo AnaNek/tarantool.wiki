@@ -119,60 +119,68 @@ SuSE 13.1 is support fixed.
 
 - ``tarantool`` printer for snapshots and xlogs was prettified, 
   added filtering support for lsns when playing snapshot files
-  * pretty print backtrace, demangle names
+  [@bigbes92](http://github.com/bigbes92)
+
 
 ### Bugs fixed (server)
 - [gh-33](http://github.com/tarantool/tarantool/issues/33)
+- [gh-35](http://github.com/tarantool/tarantool/issues/35)
 - [gh-37](http://github.com/tarantool/tarantool/issues/37)
-- [gh-35](http://github.com/tarantool/tarantool/issues/)
-- [gh-38](http://github.com/tarantool/tarantool/issues/)
-- [gh-43](http://github.com/tarantool/tarantool/issues/)
-- [gh-44](http://github.com/tarantool/tarantool/issues/)
-- [gh-47](http://github.com/tarantool/tarantool/issues/)
-- [gh-53](http://github.com/tarantool/tarantool/issues/)
-- [gh-54](http://github.com/tarantool/tarantool/issues/)
-- [gh-56](http://github.com/tarantool/tarantool/issues/)
-- [gh-62](http://github.com/tarantool/tarantool/issues/)
-- [gh-65](http://github.com/tarantool/tarantool/issues/)
-- [gh-68](http://github.com/tarantool/tarantool/issues/)
-- [gh-72](http://github.com/tarantool/tarantool/issues/)print() in a background fiber could hog memory
-- [gh-76](http://github.com/tarantool/tarantool/issues/)
-- [gh-87](http://github.com/tarantool/tarantool/issues/)
-- [gh-91],(http://github.com/tarantool/tarantool/issues/)
-- [gh-94](http://github.com/tarantool/tarantool/issues/)
-- [gh-99] (http://github.com/tarantool/tarantool/issues/)salloc initialization is not checked at startup, @rtsisyk
-- [gh-100](http://github.com/tarantool/tarantool/issues/)Segmentation fault if rows_per_wal =  1 (@rtsisyk)
-- [gh-103](http://github.com/tarantool/tarantool/issues/)
-- [gh-107](http://github.com/tarantool/tarantool/issues/) box.tuple.unpack asserts on extra arguments
-- [gh-112](http://github.com/tarantool/tarantool/issues/)- sigsergv during reload configuration
+- [gh-38](http://github.com/tarantool/tarantool/issues/38)
+- [gh-43](http://github.com/tarantool/tarantool/issues/43)
+- [gh-44](http://github.com/tarantool/tarantool/issues/44)
+- [gh-47](http://github.com/tarantool/tarantool/issues/47)
+- [gh-53](http://github.com/tarantool/tarantool/issues/53)
+- [gh-54](http://github.com/tarantool/tarantool/issues/54)
+- [gh-56](http://github.com/tarantool/tarantool/issues/56)
+- [gh-62](http://github.com/tarantool/tarantool/issues/62)
+- [gh-65](http://github.com/tarantool/tarantool/issues/65)
+- [gh-68](http://github.com/tarantool/tarantool/issues/68)
+- [gh-72](http://github.com/tarantool/tarantool/issues/72) 
+  print() in a background fiber could hog memory
+- [gh-76](http://github.com/tarantool/tarantool/issues/76)
+- [gh-87](http://github.com/tarantool/tarantool/issues/87)
+- [gh-91],(http://github.com/tarantool/tarantool/issues/91)
+- [gh-94](http://github.com/tarantool/tarantool/issues/94)
+- [gh-99] (http://github.com/tarantool/tarantool/issues/99)
+  salloc initialization is not checked at startup, @rtsisyk
+- [gh-100](http://github.com/tarantool/tarantool/issues/100)
+  Segmentation fault if rows_per_wal =  1 (@rtsisyk)
+- [gh-103](http://github.com/tarantool/tarantool/issues/103)
+- [gh-107](http://github.com/tarantool/tarantool/issues/107)
+  box.tuple.unpack asserts on extra arguments
+- [gh-112](http://github.com/tarantool/tarantool/issues/112)
+  SIGSEGV during reload configuration (@rtsisyk)
+- [gh-118](http://github.com/tarantool/tarantool/issues/118)
+  OpenVZ
+- [gh-119](http://github.com/tarantool/tarantool/issues/119)
+  A dead fiber could get reused prematurely (@kostja)
+- [gh-123](http://github.com/tarantool/tarantool/issues/123)
+  box.index.count and box.index.iterator do not check arguments
    (@rtsisyk)
-- [gh-118](http://github.com/tarantool/tarantool/issues/)- OpenVZ
-- [gh-119](http://github.com/tarantool/tarantool/issues/) A dead fiber could
-  get reused prematurely (@kostja)
-- [gh-123](http://github.com/tarantool/tarantool/issues/)box.index.count and box.index.iterator do not check arguments
-   (@rtsisyk)
-- [gh-131](http://github.com/tarantool/tarantool/issues/) A hang in
-  box.fiber.resume() if an attached fiber is cancelled
+- [gh-131](http://github.com/tarantool/tarantool/issues/131)
+  A hang in box.fiber.resume() if an attached fiber is cancelled
  (@kostja)
-lua-recvfrom: bugfix 1209189
-https://bugs.launchpad.net/tarantool/+bug/1209189
-Using box.socket:recvfrom on udp socket causing 100% CPU
-utilization instead of idle
-- memory leak in box.ipc.channel Unera
-
-Fix for bug #1204040: cdata, that returns, may be not only UINT64 or
-INT64
+- [lp-1209189](https://bugs.launchpad.net/tarantool/+bug/1209189)
+  Using box.socket:recvfrom on udp socket causing 100% CPU
+  utilization instead of idle
+- [lp-1204040](https://bugs.launchpad.net/tarantool/+bug/1204040)
+  Fix for bug #1204040: cdata, that returns, may be not only UINT64 or
+  INT64
+- memory leak in box.ipc.channel 
+  ([@unera]
 
 ### Bugs fixed (tools)
 - opentar-42(http://github.com/tarantool/tarantool/issues/)
 - opentar-43(http://github.com/tarantool/tarantool/issues/)
 - opentar-52(http://github.com/tarantool/tarantool/issues/)
 - opentar-48(http://github.com/tarantool/tarantool/issues/)
-- remote cookie is now saved in wal
+- remote cookie is now saved in wal (@alyapunov)
 
-- [gh-59](http://github.com/tarantool/tarantool/issues/)
-- [gh-93](http://github.com/tarantool/tarantool/issues/) tarantar segfault due to uninitialized variable access, @pmwkaa
-- [gh-102](http://github.com/tarantool/tarantool/issues/)
-- [gh-104](http://github.com/tarantool/tarantool/issues/)
-- [gh-121](http://github.com/tarantool/tarantool/issues/)
-- [gh-122](http://github.com/tarantool/tarantool/issues/)
+- [gh-93](http://github.com/tarantool/tarantool/issues/93)
+  tarantar segfault due to uninitialized variable access
+  @pmwkaa
+- [gh-102](http://github.com/tarantool/tarantool/issues/102)
+- [gh-104](http://github.com/tarantool/tarantool/issues/104)
+- [gh-121](http://github.com/tarantool/tarantool/issues/121)
+- [gh-122](http://github.com/tarantool/tarantool/issues/122)
