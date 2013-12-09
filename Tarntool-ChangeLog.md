@@ -1,10 +1,11 @@
-What's new in version 1.5.2
-===========================
+Version 1.5.2
+-------------
+(bugfix release, released 2013-12-06)
 
-Incompatible changes:
+### Incompatible changes
 
- * TEE option in the command line client is replaced with 
-   analogous PAGER option (gh-121)
+- TEE option in the command line client (``tarantool'') is replaced with 
+  analogous PAGER option [gh-121](http://github.com/tarantool/tarantool/issues/121)
 
 none
 
