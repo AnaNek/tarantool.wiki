@@ -1,4 +1,4 @@
-[Version 1.5.2](https://github.com/tarantool/tarantool/issues?milestone=3)
+[Version 1.5.2](https://github.com/tarantool/tarantool/issues?milestone=3&state=closed)
 -------------
 (bugfix release, released 2013-12-06)
 
