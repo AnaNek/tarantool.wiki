@@ -5,26 +5,31 @@
 ### Incompatible changes
 
 - TEE option in the command line client (``tarantool``) is replaced with 
-  analogous PAGER option ([gh-121](http://github.com/tarantool/tarantool/issues/121))
+  analogous PAGER option
+  ([gh-59](http://github.com/tarantool/tarantool/issues/59),
+  [@bigbes92](http://github.com/bigbes92))
 
 ### New and obsolete platforms
 
 Ubuntu  "Quantal", "Raring" and "Saucy" were added.
 Debian "Squeeze" is no longer supported.
+There is now a spec for building Tarantool "DMG"
+packages on Mac OS X.
+SuSE 13.1 is support fixed.
 
 ### Functionality added or changed
 
-- instead of using a pure copy-on-write and fork for 
-  snapshot, Tarantool began using tuple versions when saving a
+- instead of using a pure copy-on-write and ``fork()`` for 
+  snapshot, Tarantool began using *tuple versions* when saving a
   snapshot. During snapshot, the slab allocator is put into
   "delayed free" mode, in which old tupels are not removed, so
   that they can be put to the snapshot. Once a snapshot is done,
   these tuples are garbage collected. This significantly improved
-  speed of fork() for ``save snapshot`` and reduced snapshot
-  process memory consumption (odnoklassniki,
-  [@yuran](http://github.com/yuran)).
+  speed of ``fork()`` for ``save snapshot`` and reduced snapshot
+  process memory consumption (patch by odnoklassniki,
+  [@nevinitsin](http://github.com/nevinitsin)).
 
-- the previous feature unraveled a [bug in OpenVZ]()
+- the previous feature unraveled a [bug in OpenVZ](http://bugzilla.openvz.org/show_bug.cgi?id=2805)
   which caused Tarantool to crash with segmentation violation
   under OpenVZ. While the bug in OpenVZ is being fixed, a
   patch which automatically detects OpenVZ and disables
@@ -32,147 +37,140 @@ Debian "Squeeze" is no longer supported.
   ([gh-91](http://github.com/tarantol/tarantoool/issues/91), 
   [@unera](http://github.com/unera))
 
-- replica process title as well as 'show info' 'status'
-  field now reflects the state of the replica. When a replica
-  has just started, the field contains "connecting", 
-  once connected, the field say "connected", and if connection
+- replica process title and 'show info' 
+  now reflects the state of a replica. When the replica
+  has just started, the field contains ``connecting``, 
+  once connected, the field says ``connected``, and if connection
   has failed and the replica is trying to reconnect, the field
-  contains "failed" (mail.ru, @rtsisyk)
+  contains "failed" ([@rtsisyk](http://github.com/rtsisyk))
 
-- A new statement on the administrative console 'show index'
+- a new statement on the administrative console 'show index'
   displays memory used by Tarantool indexes (odnoklassniki
-  contribution @yuran)
+  contribution [@nevinitsin](http://github.com/nevinitsin))
 
 - 'show slab' now displays the amount of memory wasted by 
-   the slab allocator due to internal fragmentation
-   (odnoklassniki, @yuran)
+  the slab allocator due to internal fragmentation
+  (odnoklassniki contribution, [@nevinitsin](http://github.com/nevinitsin))
 
-- when saving a snapshot, and snap_io_rate_limit is set, the server now
-  fsync()s the snapshot file once in every snap_io_rate_limit
-  bytes. This reduces potentially destructive impact of the
-  file system cache and its parameters on the disk utilization
-  snap_io_rate_limit is supposed to limit.
+- when saving a snapshot, with ``snap_io_rate_limit`` set, the server
+  now ``fsync()``s the snapshot file once in every ``snap_io_rate_limit``
+  bytes. This reduces potentially destructive impact of the file system
+  cache and its parameters on the disk utilization, i.e. actually does the
+  job ``snap_io_rate_limit`` was designed to do (odnoklassniki contribution,
+  [@nevinitsin](http://github.com/nevinitsin))
 
-- box.session storage, there is now a Lua table in every
-  connection which is automatically cleaned up by the server
-  when the connection is destroyed. (gh-26, @unera)
+- there is now a local Lua table ``box.session.storage`` in every
+  connection which is automatically cleaned up by the server when the
+  connection is destroyed.
+  ([gh-26](http://github.com/tarantool/tarantoo/issues/26,
+  [@unera](http://github.com/unera)
 
-- Numerous additions and improvements in the User Guide
-   . new Tarantool tutorial
-   . description of the binary format of the write ahead log
-   . tarantar, tarancheck, tarantool, tarantool_deploy utilities
-   . basic examples for a few programming languages,
-     PHP, Perl, Python, C
-   . documentation for Tarantool plugins, in particular
-     MySQL and PostgreSQL connector plugin
-   . a Lua tutorial 
-   . numerous corrections and improvements throughout the manual
-   . added a new manual Appendix with server limitations
-   (ocelot.ca @pgulutzan)
+- a new UPDATE operation ``multi-delete`` can delete multiple
+  fields ([@rtsisyk](http://github.com/rtsisyk) )
 
-- tarantool command line client now only requires one of
-   the ports (either binary -p or administrative -a) and discovers the
-   remaining ports automatically using the specified port (gh-90 
-   mail.ru,
-   @bigbes92)
+- when reading the snapshot, the server now responds to signals
+  and can be terminated ([@rtsisyk](http://github.com/rtsisyk)
 
-- tarantool command line client now supports pager option.
-   For example, you can set pager to 'grep' to filter server 
-   output. (gh-59, @bigbes92)
+- replication spanwer process now ignores SIGUSR1/SIGUSR2 signals,
+  since these signals are used to save a snapshot and should not
+  kill any applicaiton in tarantool server process group
 
- * tarantar now supports log_dir/snap_dir in the configuration file
+- Tarantool now tries to give the ``logger`` option in the configuration
+  file a basic check at start, and refuse to start if it turns out to be
+  broken.  Otherwise, if logger option was set incorrectly, the server
+  could not even complain about it anywhere, since it had no logs.
 
- 
+- numerous additions and improvements in the User Guide
+  * new Tarantool tutorial
+  * description of the binary format of the write ahead log
+  * tarantar, tarancheck, tarantool, tarantool_deploy utilities
+  * basic examples for a few programming languages,
+    PHP, Perl, Python, C
+  * documentation for Tarantool plugins, in particular
+    MySQL and PostgreSQL connector plugin
+  * a Lua tutorial 
+  * numerous corrections and improvements throughout the manual
+  * added a new manual Appendix with server limitations
+    (ocelot.ca [@pgulutzan](http://github.com/ocelot-inc))
 
-- opentar-64, update_op_delete (multi-delete in 1.6)
+- ``tarantool`` command line client now only requires one of
+  the ports (either binary -p or administrative -a) and discovers the
+  remaining ports automatically using the specified port
+  ([gh-90](http://github.com/tarantool/tarantool/issues/90),
+  [@bigbes92](http://github.com/bigbes92)
 
+- ``tarantool`` command line client now supports PAGER option.
+  For example, you can set pager to 'grep' to filter server 
+  output. ([gh-59](http://github.com/tarantool/issues/59),
+  [@bigbes92](http://github.com/bigbes92))
 
-     opentar53: review fixes
+- ``tarantar`` now supports ``log_dir``/``snap_dir``
+  options in the configuration file ([gh
 
-    opentar53-sigterm: remove pid file on SIGTERM during the boot process
+- ``tarantar`` now can be given a memory limit, work in daemon mode, and
+  create a snapshot up to the given LSN.
 
-	     Set signal handler for all signals, not just SIGTERM.
-		     Print signal name to the log on exit.
-
-
-
-
-### Build
-
-- numerous build fixes on CentOS, ArchLinux, FreeBSD
-- gh-113
-- gh-110
-- gh-80
-- gh-89
-
-### Bugs fixed (server)
- Server:
-- gh-62
-- gh-43
-- gh-56
-- gh-53
-- gh-38
-- gh-35
-- opentar-48
-- opentar-52
-- gh-47
-- remote cookie is now saved in wal
-- gh-44
-- gh-37
-- gh-33
-- opentar-43
-- memory leak in box.ipc.channel Unera
-- opentar-42
-- gh-112 - sigsergv during reload configuration
-- gh-65
-- gh-72 print() in a background fiber could hog memory
-   (@rtsisyk)
-- gh-103
- gh-54
-- gh-94
-- gh-76
-- gh-87
-
-
-- gh-91, gh-118 - OpenVZ
-- gh-68
-- luajit update to 2.0.2
-- gh-119 A dead fiber could get reused prematurely (@kostja)
- gh-131 A hang in box.fiber.resume() if an attached fiber is cancelled
- (@kostja)
- * gh-99 salloc initialization is not checked at startup, @rtsisyk
- * gh-100 Segmentation fault if rows_per_wal =  1 (@rtsisyk)
- Tools:
- * gh-104
- * gh-121
- * gh-122
- * gh-123 box.index.count and box.index.iterator do not check arguments
-   (@rtsisyk)
-
- * gh-93 tarantar segfault due to uninitialized variable access, @pmwkaa
- * gh-59
- * gh-102
- * gh-107 box.tuple.unpack asserts on extra arguments
-
-- tarantar-limit and tarantar-daemon 
-  tarantar-lsn
-  * better snapshot player
-  * space filter for snapshot files
+- ``tarantool`` printer for snapshots and xlogs was prettified, 
+  added filtering support for lsns when playing snapshot files
   * pretty print backtrace, demangle names
-  * ignore sigusr1/sigusr2 in spawner/replication process
   * io is part of sandbox
 
+### Bugs fixed (server)
+- [gh-33](http://github.com/tarantool/tarantool/issues/33)
+- [gh-37](http://github.com/tarantool/tarantool/issues/37)
+- [gh-35](http://github.com/tarantool/tarantool/issues/)
+- [gh-38](http://github.com/tarantool/tarantool/issues/)
+- [gh-43](http://github.com/tarantool/tarantool/issues/)
+- [gh-44](http://github.com/tarantool/tarantool/issues/)
+- [gh-47](http://github.com/tarantool/tarantool/issues/)
+- [gh-53](http://github.com/tarantool/tarantool/issues/)
+- [gh-54](http://github.com/tarantool/tarantool/issues/)
+- [gh-56](http://github.com/tarantool/tarantool/issues/)
+- [gh-62](http://github.com/tarantool/tarantool/issues/)
+- [gh-65](http://github.com/tarantool/tarantool/issues/)
+- [gh-68](http://github.com/tarantool/tarantool/issues/)
+- [gh-72 (http://github.com/tarantool/tarantool/issues/)print() in a background fiber could hog memory
+- [gh-76](http://github.com/tarantool/tarantool/issues/)
+- [gh-87](http://github.com/tarantool/tarantool/issues/)
+- [gh-91],(http://github.com/tarantool/tarantool/issues/)
+- [gh-94](http://github.com/tarantool/tarantool/issues/)
+- [gh-99] (http://github.com/tarantool/tarantool/issues/)salloc initialization is not checked at startup, @rtsisyk
+- [gh-103(http://github.com/tarantool/tarantool/issues/)
+- [gh-112 (http://github.com/tarantool/tarantool/issues/)- sigsergv during reload configuration
+   (@rtsisyk)
+- [gh-118 (http://github.com/tarantool/tarantool/issues/)- OpenVZ
+- [gh-119 (http://github.com/tarantool/tarantool/issues/)A dead fiber could get reused prematurely (@kostja)
+ gh-131 (http://github.com/tarantool/tarantool/issues/)A hang in box.fiber.resume() if an attached fiber is cancelled
+ (@kostja)
+- [gh-107] box.tuple.unpack asserts on extra arguments
+- [gh-100 (http://github.com/tarantool/tarantool/issues/)Segmentation fault if rows_per_wal =  1 (@rtsisyk)
+- [gh-123 (http://github.com/tarantool/tarantool/issues/)box.index.count and box.index.iterator do not check arguments
+   (@rtsisyk)
+lua-recvfrom: bugfix 1209189
+https://bugs.launchpad.net/tarantool/+bug/1209189
 
-      lua-recvfrom: bugfix 1209189
-	      Using box.socket:recvfrom on udp socket causing 100% CPU
-		      utilization instead of idle
-			      https://bugs.launchpad.net/tarantool/+bug/1209189
+Fix for bug #1204040: cdata, that returns, may be not only UINT64 or
+INT64
+
+### Bugs fixed (tools)
+Using box.socket:recvfrom on udp socket causing 100% CPU
+utilization instead of idle
+- opentar-42(http://github.com/tarantool/tarantool/issues/)
+- opentar-43(http://github.com/tarantool/tarantool/issues/)
+- opentar-52(http://github.com/tarantool/tarantool/issues/)
+- opentar-48(http://github.com/tarantool/tarantool/issues/)
+- remote cookie is now saved in wal
+- memory leak in box.ipc.channel Unera
+
+### Bugs fixed (tools):
+- gh-104(http://github.com/tarantool/tarantool/issues/)
+- gh-121(http://github.com/tarantool/tarantool/issues/)
+- gh-122(http://github.com/tarantool/tarantool/issues/)
+(http://github.com/tarantool/tarantool/issues/)
+- gh-93(http://github.com/tarantool/tarantool/issues/) tarantar segfault due to uninitialized variable access, @pmwkaa
+- gh-59(http://github.com/tarantool/tarantool/issues/)
+- gh-102(http://github.com/tarantool/tarantool/issues/)
 
 
-    Fix for bug #1204040: cdata, that returns, may be not only UINT64 or
-	INT64
-
-
-  * new rpm spec installs tarantool to /usr/bin
 
 
