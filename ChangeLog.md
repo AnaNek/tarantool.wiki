@@ -9,36 +9,53 @@
 
 ### New and obsolete platforms
 
-
+Ubuntu  "Quantal", "Raring" and "Saucy" were added.
+Debian "Squeeze" is no longer supported.
 
 ### Functionality added or changed
 
-- a new scheme for adding snapshots
+- instead of using a pure copy-on-write and fork for 
+  snapshot, Tarantool began using tuple versions when saving a
+  snapshot. During snapshot, the slab allocator is put into
+  "delayed free" mode, in which old tupels are not removed, so
+  that they can be put to the snapshot. Once a snapshot is done,
+  these tuples are garbage collected. This significantly improved
+  speed of fork() for ``save snapshot`` and reduced snapshot
+  process memory consumption (odnoklassniki,
+  [@yuran](http://github.com/yuran)).
+
+- the previous feature unraveled a [bug in OpenVZ]()
+  which caused Tarantool to crash with segmentation violation
+  under OpenVZ. While the bug in OpenVZ is being fixed, a
+  patch which automatically detects OpenVZ and disables
+  tuple versioning on it was implemented
+  ([gh-91](http://github.com/tarantol/tarantoool/issues/91), 
+  [@unera](http://github.com/unera))
 
 - replica process title as well as 'show info' 'status'
-   field now reflects the state of the replica. When a replica
-   has just started, the field contains "connecting", 
-   once connected, the field say "connected", and if connection
-   has failed and the replica is trying to reconnect, the field
-   contains "failed" (mail.ru, @rtsisyk)
+  field now reflects the state of the replica. When a replica
+  has just started, the field contains "connecting", 
+  once connected, the field say "connected", and if connection
+  has failed and the replica is trying to reconnect, the field
+  contains "failed" (mail.ru, @rtsisyk)
 
 - A new statement on the administrative console 'show index'
-   displays memory used by Tarantool indexes (odnoklassniki
-   contribution @yuran)
+  displays memory used by Tarantool indexes (odnoklassniki
+  contribution @yuran)
 
 - 'show slab' now displays the amount of memory wasted by 
-    the slab allocator due to internal fragmentation
-	(odnoklassniki, @yuran)
+   the slab allocator due to internal fragmentation
+   (odnoklassniki, @yuran)
 
 - when saving a snapshot, and snap_io_rate_limit is set, the server now
-	fsync()s the snapshot file once in every snap_io_rate_limit
-	bytes. This reduces potentially destructive impact of the
-	file system cache and its parameters on the disk utilization
-	snap_io_rate_limit is supposed to limit.
+  fsync()s the snapshot file once in every snap_io_rate_limit
+  bytes. This reduces potentially destructive impact of the
+  file system cache and its parameters on the disk utilization
+  snap_io_rate_limit is supposed to limit.
 
 - box.session storage, there is now a Lua table in every
-   connection which is automatically cleaned up by the server
-   when the connection is destroyed. (gh-26, @unera)
+  connection which is automatically cleaned up by the server
+  when the connection is destroyed. (gh-26, @unera)
 
 - Numerous additions and improvements in the User Guide
    . new Tarantool tutorial
@@ -117,7 +134,6 @@
 - gh-87
 
 
-
 - gh-91, gh-118 - OpenVZ
 - gh-68
 - luajit update to 2.0.2
@@ -159,8 +175,4 @@
 
   * new rpm spec installs tarantool to /usr/bin
 
-     Document that we have packages for Ubuntu "Quantal", "Raring" and
-	 "Saucy".
-
-Debian Squeeze in unsupported
 
