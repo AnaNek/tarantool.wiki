@@ -7,6 +7,7 @@
 The bits:
 
 * [[FAQ]]
+* [[ChangeLog]]
 * Developer information
   - [**Tarantool 1.6**](wiki/New-feature-specifications#1.6)
   - [[What's in a good specification]]
