@@ -1,20 +1,17 @@
-Version 1.5.2
+[Version 1.5.2](https://github.com/tarantool/tarantool/issues?milestone=3)
 -------------
 (bugfix release, released 2013-12-06)
 
 ### Incompatible changes
 
-- TEE option in the command line client (``tarantool'') is replaced with 
-  analogous PAGER option [gh-121](http://github.com/tarantool/tarantool/issues/121)
+- TEE option in the command line client (``tarantool``) is replaced with 
+  analogous PAGER option ([gh-121](http://github.com/tarantool/tarantool/issues/121))
 
-none
+### Functionality added or changed
 
+- a new scheme for adding snapshots
 
-Functionality added or changed: 
-
- * a new scheme for adding snapshots
-
- * replica process title as well as 'show info' 'status'
+- replica process title as well as 'show info' 'status'
    field now reflects the state of the replica. When a replica
    has just started, the field contains "connecting", 
    once connected, the field say "connected", and if connection
