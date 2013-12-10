@@ -44,42 +44,42 @@ Numerous fixes in the RPM spec file.
   has just started, the field contains ``connecting``, 
   once connected, the field says ``connected``, and if connection
   has failed and the replica is trying to reconnect, the field
-  contains "failed", [@rtsisyk](http://github.com/rtsisyk)
+  contains ``failed``, [@rtsisyk](http://github.com/rtsisyk)
 
-- a new statement on the administrative console 'show index'
+- a new statement on the administrative console ``show index``
   displays memory used by Tarantool indexes (odnoklassniki
   contribution, [@nevinitsin](http://github.com/nevinitsin))
 
-- 'show slab' now displays the amount of memory wasted by 
+- ``show slab`` now displays the amount of memory wasted by 
   the slab allocator due to internal fragmentation
   (odnoklassniki contribution, [@nevinitsin](http://github.com/nevinitsin))
 
 - when saving a snapshot, with ``snap_io_rate_limit`` set, the server
   now ``fsync()``s the snapshot file once in every ``snap_io_rate_limit``
   bytes. This reduces potentially destructive impact of the file system
-  cache and its parameters on the disk utilization, i.e. actually does the
+  cache and its parameters on disk utilization, i.e. actually does the
   job ``snap_io_rate_limit`` was designed to do (odnoklassniki contribution,
   [@nevinitsin](http://github.com/nevinitsin))
 
 - there is now a local Lua table ``box.session.storage`` in every
   connection which is automatically cleaned up by the server when the
   connection is destroyed,
-  [gh-26](http://github.com/tarantool/tarantoo/issues/26,
-  [@unera](http://github.com/unera
+  [gh-26](http://github.com/tarantool/tarantoo/issues/26),
+  [@unera](http://github.com/unera)
 
 - a new UPDATE operation ``multi-delete`` can delete multiple
   fields, [@rtsisyk](http://github.com/rtsisyk)
 
 - when reading the snapshot, the server now responds to signals
-  and can be terminated, [@rtsisyk](http://github.com/rtsisyk
+  and can be terminated, [@rtsisyk](http://github.com/rtsisyk)
 
-- replication spanwer process now ignores SIGUSR1/SIGUSR2 signals,
+- replication spanwer process now ignores ``SIGUSR1/SIGUSR2`` signals,
   since these signals are used to save a snapshot and should not
-  kill any applicaiton in tarantool server process group,
+  kill any application in tarantool server process group,
   [@kostja](http://github.com/kostja)
 
 - Tarantool now tries to give the ``logger`` option in the configuration
-  file a basic check at start, and refuse to start if it turns out to be
+  file a basic check at start, and refuses to start if it turns out to be
   broken.  Otherwise, if logger option was set incorrectly, the server
   could not even complain about it anywhere, since it had no logs,
   [@kostja](http://github.com/kostja)
@@ -89,9 +89,10 @@ Numerous fixes in the RPM spec file.
   [@kostja](http://github.com/kostja)
 
 - numerous additions and improvements in the User Guide
+  [@pgulutzan](http://github.com/ocelot-inc)
   * new Tarantool tutorial
   * description of the binary format of the write ahead log
-  * tarantar, tarancheck, tarantool, tarantool_deploy utilities
+  * tarantar, tarancheck, tarantool, tarantool_deploy utilities documented
   * basic examples for a few programming languages,
     PHP, Perl, Python, C
   * documentation for Tarantool plugins, in particular
@@ -99,16 +100,16 @@ Numerous fixes in the RPM spec file.
   * a Lua tutorial 
   * numerous corrections and improvements throughout the manual
   * added a new manual Appendix with server limitations
-  [@pgulutzan](http://github.com/ocelot-inc)
+
 
 - ``tarantool`` command line client now only requires one of
-  the ports (either binary -p or administrative -a) and discovers the
+  the ports (either binary ``-p`` or administrative ``-a``) and discovers the
   remaining ports automatically using the specified port
   [gh-90](http://github.com/tarantool/tarantool/issues/90),
   [@bigbes92](http://github.com/bigbes92)
 
-- ``tarantool`` command line client now supports PAGER option.
-  For example, you can set pager to 'grep' to filter server 
+- ``tarantool`` command line client now supports ``PAGER`` option.
+  For example, you can set pager to ``grep`` to filter server 
   output, [gh-59](http://github.com/tarantool/issues/59),
   [@bigbes92](http://github.com/bigbes92)
 
@@ -172,7 +173,7 @@ Numerous fixes in the RPM spec file.
   [@rtsisyk](http://github.com/rtsisyk)
 - [gh-112](http://github.com/tarantool/tarantool/issues/112)
   Tarantool crashes with SIGSEGV during reload configuration
-  (@alyapunov)
+  [@alyapunov](http://github.com/alyapunov)
 - [gh-119](http://github.com/tarantool/tarantool/issues/119)
   A dead fiber could get reused prematurely
   [@kostja](http://github.com/kostja)
@@ -187,23 +188,21 @@ Numerous fixes in the RPM spec file.
   [@kostja](http://github.com/kostja)
 - [lp-1209189](https://bugs.launchpad.net/tarantool/+bug/1209189)
   Using box.socket:recvfrom on udp socket causing 100% CPU
-  utilization instead of idle ([@pmwkaa])
-  [@pmwkaa](http://github.com/pmwkaa)
+  utilization instead of idle [@pmwkaa](http://github.com/pmwkaa)
 - [lp-1204040](https://bugs.launchpad.net/tarantool/+bug/1204040)
   Fix for bug #1204040: cdata, that returns, may be not only UINT64 or
-  INT64
-  [@pmwkaa](http://github.com/pmwkaa)
+  INT64 [@pmwkaa](http://github.com/pmwkaa)
 - memory leak in box.ipc.channel 
   [@unera](http://github.com/unera)
+- remote cookie is now saved in wal
+  [@alyapunov](http://github.com/alyapunov)
 
 ### Bugs fixed (tools)
 
 - support for 1.3 ``DELETE`` in ``tarantool --cat``
   [@pmwkaa](http://github.com/pmwkaa)
-- remote cookie is now saved in wal
-  [@alyapunov](http://github.com/alyapunov)
 - [gh-35](http://github.com/tarantool/tarantool/issues/35)
-  tarantool --cat format is not grep friendly
+  ``tarantool --cat`` format is not grep friendly
   [@bigbes92](http://github.com/bigbes92)
 - [gh-93](http://github.com/tarantool/tarantool/issues/93)
   tarantar segfault due to uninitialized variable access
