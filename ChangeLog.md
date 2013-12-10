@@ -15,7 +15,7 @@ Ubuntu  "Quantal", "Raring" and "Saucy" were added.
 Debian "Squeeze" is no longer supported.
 There is now a spec for building Tarantool "DMG"
 packages on Mac OS X.
-SuSE 13.1 is support fixed.
+SuSE 13.1 support has been added for builds from the source code.
 Numerous fixes in the RPM spec file.
 
 ### Functionality added or changed
