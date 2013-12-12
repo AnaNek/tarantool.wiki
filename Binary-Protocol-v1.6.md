@@ -29,7 +29,6 @@ MsgPack fixint only supports [0..127] values. All available key codes are define
 ## Key codes
 
 The types codes are numbered continuously for both requests and responses.
-Default values provided after = sign.
 
 1. **shard_id**: MsgPack uint - a hint from client 
 1. **request_id**: MsgPack uint - a sequence number chosen by client to match responses with requests (needed to make the protocol asynchronous)
@@ -57,10 +56,12 @@ Each request && response is defined as a list of available pairs.
 
 ## Requests
 
+Default values provided after = sign.
+
 ### Common fields
 
 * **shard_id**
-* **request_id**
+* **request_id** 
 
 ### SELECT
 
@@ -149,6 +150,13 @@ JSON-path is not supported by 1.6.0
   * **request_type**: uint32be - same values as for requests
   * **len**: uint32be - full request length without the header
 * **body**: MsgPack Map `{key: MsgPack positive fixint, value: MsgPack}` - a key/value map that depends on **request_type**
+
+### Common fields
+
+* **request_id** 
+* **tuples** 
+
+No specific fields are defined for existing request ids.
 
 # Pros and Cons
 
