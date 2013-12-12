@@ -92,7 +92,7 @@ Default values provided after = sign.
 * **space**
 * **index** = 0
 * **keys** - only one key is supported by 1.6.0 (need transactions for more)
-* **limit** = UINT_MAX
+* **limit** = UINT32_MAX
 * **offset** = 0 
 * **oplist**
 
