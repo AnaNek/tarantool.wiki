@@ -30,13 +30,13 @@ MsgPack fixint only supports [0..127] values. All available key codes are define
 
 The types codes are numbered continuously for both requests and responses.
 
-* `0` **sync**: MsgPack uint - a sequence number chosen by client to match responses with requests (needed to make the protocol asynchronous)
-* `5` **shard_id**: MsgPack uint - a hint from client 
-* `10` **space**: MsgPack uint - space identifier
-* `11` **index**: MsgPack uint - index identifier
-* `12` **offset**: MsgPack uint - specifies how many tuples to skip before returning result
-* `13` **limit**: MsgPack uint - a maximum number of affected rows (how many tuples to return/update/delete)
-* `14` **iterator**: MsgPack uint - an [iterator type](http://www.tarantool.org/tarantool_user_guide.html#sp-box-index) for select
+* `0` **sync**: MsgPack uint: 64 - a sequence number chosen by client to match responses with requests (needed to make the protocol asynchronous)
+* `5` **shard_id**: MsgPack uint: 32 - a hint from client 
+* `10` **space**: MsgPack uint: 32 - space identifier
+* `11` **index**: MsgPack uint: 32 - index identifier
+* `12` **offset**: MsgPack uint: 32 - specifies how many tuples to skip before returning result
+* `13` **limit**: MsgPack uint: 32 - a maximum number of affected rows (how many tuples to return/update/delete)
+* `14` **iterator**: MsgPack uint: 8 - an [iterator type](http://www.tarantool.org/tarantool_user_guide.html#sp-box-index) for select
     - 0x0 **ALL**
     - 0x1 **EQ**
     - 0x2 **GT**
@@ -67,7 +67,7 @@ Default values provided after = sign.
 
 * **space**
 * **index** = 0
-* **limit** = UINT_MAX
+* **limit** = UINT32_MAX
 * **offset** = 0
 * **iterator** = EQ
 * **keys**
@@ -77,7 +77,7 @@ Default values provided after = sign.
 * **space**
 * **tuples** - only one tuple is supported by 1.6.0 (need transactions for more)
 * **offset** = 0
-* **limit** = UINT_MAX
+* **limit** = UINT32_MAX
 
 ### DELETE
 
@@ -85,7 +85,7 @@ Default values provided after = sign.
 * **index** = 0
 * **keys** - only one key is supported by 1.6.0 (need transactions for more)
 * **offset** = 0
-* **limit** = UINT_MAX
+* **limit** = UINT32_MAX
 
 ### UPDATE 
 
@@ -101,38 +101,38 @@ where oplist ``[ [ op: uint, args: any...] ]``
 Available operations:
 
  * `0x0` **UPDATE_OP_SET**
-  - op = `0x0`: MsgPack uint 
-  - docpath: MsgPack uint (field_id) | MsgPack string (JSON-path)
+  - op = `0x0`: MsgPack uint: 8
+  - docpath: MsgPack uint : 32 (field_id) | MsgPack string (JSON-path)
   - value: MsgPack any 
  * `0x1` **UPDATE_OP_ADD**
-  - op = `0x1`: MsgPack uint 
-  - docpath: MsgPack uint (field_id) | MsgPack string (JSON-path)
+  - op = `0x1`: MsgPack uint: 8
+  - docpath: MsgPack uint : 32 (field_id) | MsgPack string (JSON-path)
   - value: MsgPack uint | MsgPack int | MsgPack float | MsgPack double
  * `0x2` **UPDATE_OP_AND**
-  - op = `0x2`: MsgPack uint 
+  - op = `0x2`: MsgPack uint: 8
   - docpath: MsgPack uint (field_id) | MsgPack string (JSON-path)
   - value: MsgPack uint | MsgPack int
  * `0x3` **UPDATE_OP_XOR**
-  - op = `0x3`: MsgPack uint 
-  - docpath: MsgPack uint (field_id) | MsgPack string (JSON-path)
+  - op = `0x3`: MsgPack uint : 8
+  - docpath: MsgPack uint : 32 (field_id) | MsgPack string (JSON-path)
   - value: MsgPack uint | MsgPack int 
  * `0x4` **UPDATE_OP_OR**
-  - op = `0x4`: MsgPack uint 
-  - docpath: MsgPack uint (field_id) | MsgPack string (JSON-path)
+  - op = `0x4`: MsgPack uint : 8
+  - docpath: MsgPack uint : 32 (field_id) | MsgPack string (JSON-path)
   - value: MsgPack uint | MsgPack int
  * `0x5` **UPDATE_OP_SUBSTRING** (was **UPDATE_OP_SPLICE**)
-  - op = `0x5`: MsgPack uint 
-  - docpath: MsgPack uint (field_id) | MsgPack string (JSON-path)
+  - op = `0x5`: MsgPack uint : 8
+  - docpath: MsgPack uint : 32 (field_id) | MsgPack string (JSON-path)
   - offset
   - cut_length
   - paste
  * `0x6` **UPDATE_OP_DELETE**
-  - op = `0x6`: MsgPack uint 
-  - docpath: MsgPack uint (field_id) | MsgPack string (JSON-path)
+  - op = `0x6`: MsgPack uint : 8
+  - docpath: MsgPack uint : 32 (field_id) | MsgPack string (JSON-path)
   - count: MsgPack uint
  * `0x7` **UPDATE_OP_INSERT**
-  - op = `0x7`: MsgPack uint 
-  - docpath: MsgPack uint (field_id) | MsgPack string (JSON-path)
+  - op = `0x7`: MsgPack uint : 8
+  - docpath: MsgPack uint : 32 (field_id) | MsgPack string (JSON-path)
   - value: MsgPack any
 
 JSON-path is not supported by 1.6.0
