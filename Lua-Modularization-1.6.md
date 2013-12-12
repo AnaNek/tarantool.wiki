@@ -57,8 +57,7 @@ Modularization:
 * `box.info.uptime` => `require('server').info.uptime`
 * `box.info.logger_pid` => `require('server').info.logger_pid`
 * `box.info.uptime` => `require('server').info.uptime`
-* `box.cfg.*` (all params that are not related to box) => `require('server').cfg`
-* `box.cfg.*` (all params that are related to box) => `require('box').cfg`
+* `box.cfg.*` do not touch (see #138)
 * `box.info.snapshot_pid` => `require('box').snapshot_pid`
 * `box.info.lsn` => `require('box').lsn`
 * `box.info.recovery_last_update` => `require('box').recovery.last_update`
