@@ -2,16 +2,16 @@
 
 * **server** - Tarantool
 * **client** -  a client program that connects to the server (can be another Tarantool)
-* **uint32le** - 32-bit unsigned integer little-endian 
 * **MsgPack** - a [binary serialization format](/msgpack/msgpack/blob/master/spec.md)
 * **MsgPack Type** - a MsgPack data type as defined in MsgPack spec
+* **uint32be** - 32-bit unsigned integer big-endian 
 
 # Request Structure
 
 Protocol is fully asynchronous - responses can arrive out of order.
 
-* **header** ([cannot be changed due to MRU requirements](#todo))
-  * **request_type**: uint32le
+* **header**
+  * **request_type**: uint32be
     - `0x20` **SELECT** - select tuples
     - `0x21` **INSERT** - insert tuples only if tuples with same keys do not exist
     - `0x22` **REPLACE** - find tuples with the same key and replace they
@@ -19,25 +19,24 @@ Protocol is fully asynchronous - responses can arrive out of order.
     - `0x24` **UPDATE** - update tuples
     - `0x25` **DELETE** - delete tuple
     - `0x26` **CALL** - call a Lua procedure by its name
-  * **len**: uint32le - full request length without the header
-  * **request_id**: uint32le - a sequence number chosen by client to match responses with requests (needed to make the protocol asynchronous)
+  * **len**: uint32be - full request length without the header
 * **body**: MsgPack Map `{key: MsgPack positive fixint, value: MsgPack}` - a key/value map that depends on **request_type**
 
 Order of `{key, value}` pairs is not important. If implementation does no support some key for given request_type the server must ignore it.
 
 MsgPack fixint only supports [0..127] values. All available key codes are defined by the specification (see below). 
 
-## Requests
+## Key codes
 
-Each request is defined as a list of available pairs.
-The types codes are numbered continuously.
+The types codes are numbered continuously for both requests and responses.
 Default values provided after = sign.
 
+1. **shard_id**: MsgPack uint - a hint from client 
+1. **request_id**: MsgPack uint - a sequence number chosen by client to match responses with requests (needed to make the protocol asynchronous)
 1. **space**: MsgPack uint - space identifier
 1. **index**: MsgPack uint - index identifier
-1. **return_offset**: MsgPack uint - specifies how many tuples to skip before returning result
-1. **return_limit**: MsgPack uint - specifies how many tuples to return
-1. **limit** - specifies the number of tuples to update/delete
+1. **offset**: MsgPack uint - specifies how many tuples to skip before returning result
+1. **limit**: MsgPack uint - a maximum number of affected rows (how many tuples to return/update/delete)
 1. **iterator**: MsgPack uint - an [iterator type](http://www.tarantool.org/tarantool_user_guide.html#sp-box-index) for select
     - 0x0 **ALL**
     - 0x1 **EQ**
@@ -54,12 +53,21 @@ Default values provided after = sign.
 1. **procname**: MsgPack string - a procedure name for CALL
 1. **exprlist** `[ [ op: uint, args: any...] ]` - an update expression for CALL
 
+Each request && response is defined as a list of available pairs.
+
+## Requests
+
+### Common fields
+
+* **shard_id**
+* **request_id**
+
 ### SELECT
 
 * **space**
 * **index** = 0
-* **return_limit** = UINT_MAX
-* **return_offset** = 0
+* **limit** = UINT_MAX
+* **offset** = 0
 * **iterator** = EQ
 * **keys**
 
@@ -67,16 +75,15 @@ Default values provided after = sign.
 
 * **space**
 * **tuples** - only one tuple is supported by 1.6.0 (need transactions for more)
-* **return_offset** = 0
-* **return_limit** = UINT_MAX
+* **offset** = 0
+* **limit** = UINT_MAX
 
 ### DELETE
 
 * **space**
 * **index** = 0
 * **keys** - only one key is supported by 1.6.0 (need transactions for more)
-* **return_offset** = 0
-* **return_limit** = UINT_MAX
+* **offset** = 0
 * **limit** = UINT_MAX
 
 ### UPDATE 
@@ -84,9 +91,8 @@ Default values provided after = sign.
 * **space**
 * **index** = 0
 * **keys** - only one key is supported by 1.6.0 (need transactions for more)
-* **return_limit** = UINT_MAX
-* **return_offset** = 0 
 * **limit** = UINT_MAX
+* **offset** = 0 
 * **oplist**
 
 where oplist ``[ [ op: uint, args: any...] ]``
@@ -127,10 +133,6 @@ Available operations:
   - op = `0x7`: MsgPack uint 
   - docpath: MsgPack uint (field_id) | MsgPack string (JSON-path)
   - value: MsgPack any
- * `0x8` **UPDATE_OP_SUBTRACT**
-  - op = `0x8`: MsgPack uint 
-  - docpath: MsgPack uint (field_id) | MsgPack string (JSON-path)
-  - value: MsgPack uint | MsgPack int | MsgPack float | MsgPack double
 
 JSON-path is not supported by 1.6.0
 
@@ -138,8 +140,8 @@ JSON-path is not supported by 1.6.0
 
 * **procname**
 * **args**
-* **return_offset** = 0
-* **return_limit** = UINT32_MAX
+* **offset** = 0
+* **limit** = UINT32_MAX
 
 ### Pros and Cons
 
@@ -155,11 +157,10 @@ Cons:
 
 # Responses
 
-* **header** ([cannot be changed due to MRU requirements](#todo))
-  * **request_type**: uint32le - see request
-  * **len**: uint32le  - see request
-  * **request_id**: uint32le - see request
-* **body**: MsgPack Array `[ [ MsgPack any ] ]` - the list of tuples (tuple = MsgPack Array)
+* **header**
+  * **request_type**: uint32be - same values as for requests
+  * **len**: uint32be - full request length without the header
+* **body**: MsgPack Map `{key: MsgPack positive fixint, value: MsgPack}` - a key/value map that depends on **request_type**
 
 # Proposed Changes
 
