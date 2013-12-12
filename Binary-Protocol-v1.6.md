@@ -47,10 +47,10 @@ The types codes are numbered continuously for both requests and responses.
     - 0x7 **BITS_ALL_SET**
     - 0x8 **BITS_ANY_SET**
     - 0x9 **BITS_ALL_NOT_SET**
-1. **keys** `[ [ key_part: any ] ]` - keys for select, update, delete
-1. **tuples** `[ [ field: any ] ]` - tuples for insert, replace
 1. **procname**: MsgPack string - a procedure name for CALL
 1. **exprlist** `[ [ op: uint, args: any...] ]` - an update expression for CALL
+1. **keys** `[ [ key_part: any ] ]` - keys for select, update, delete
+1. **tuples** `[ [ field: any ] ]` - tuples for insert, replace
 
 Each request && response is defined as a list of available pairs.
 
