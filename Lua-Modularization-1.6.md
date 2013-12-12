@@ -91,3 +91,4 @@ Lua supports hierarchical modules!
 * `require("tarantool")` will try to load ${path}/tarantool.lua or ${path}/tarantool/init.lua
 * `require("tarantool.queue")` will try to load ${path}/tarantool/queue.lua or ${path}/tarantool/queue/init.lua
 
+Therefore, it is possible to put all our modules to "tarantool" namespace.
