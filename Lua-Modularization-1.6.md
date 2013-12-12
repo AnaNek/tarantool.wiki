@@ -78,3 +78,16 @@ Move to global namespace:
 Lua doesn't have a concept on namespaces in modules, i.e. ther is no java.util.package or Python tarantool.connection. Yet for effective module management one needs to put them into a hierarchy,
 rather than use a flat namespace. We need to address this too in this proposal, adopt the current
 best practice in the Lua community.
+
+@rtsisyk:
+
+Lua supports hierarchical modules!
+
+```lua
+> =package.path
+/usr/local/share/lua/5.1/?.lua;/usr/local/share/lua/5.1/?/init.lua
+```
+
+* `require("tarantool")` will try to load ${path}/tarantool.lua or ${path}/tarantool/init.lua
+* `require("tarantool.queue")` will try to load ${path}/tarantool/queue.lua or ${path}/tarantool/queue/init.lua
+
