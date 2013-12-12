@@ -30,13 +30,13 @@ MsgPack fixint only supports [0..127] values. All available key codes are define
 
 The types codes are numbered continuously for both requests and responses.
 
-1. **request_id**: MsgPack uint - a sequence number chosen by client to match responses with requests (needed to make the protocol asynchronous)
+0. **request_id**: MsgPack uint - a sequence number chosen by client to match responses with requests (needed to make the protocol asynchronous)
 1. **shard_id**: MsgPack uint - a hint from client 
-1. **space**: MsgPack uint - space identifier
-1. **index**: MsgPack uint - index identifier
-1. **offset**: MsgPack uint - specifies how many tuples to skip before returning result
-1. **limit**: MsgPack uint - a maximum number of affected rows (how many tuples to return/update/delete)
-1. **iterator**: MsgPack uint - an [iterator type](http://www.tarantool.org/tarantool_user_guide.html#sp-box-index) for select
+10. **space**: MsgPack uint - space identifier
+11. **index**: MsgPack uint - index identifier
+12. **offset**: MsgPack uint - specifies how many tuples to skip before returning result
+13. **limit**: MsgPack uint - a maximum number of affected rows (how many tuples to return/update/delete)
+14. **iterator**: MsgPack uint - an [iterator type](http://www.tarantool.org/tarantool_user_guide.html#sp-box-index) for select
     - 0x0 **ALL**
     - 0x1 **EQ**
     - 0x2 **GT**
@@ -47,10 +47,10 @@ The types codes are numbered continuously for both requests and responses.
     - 0x7 **BITS_ALL_SET**
     - 0x8 **BITS_ANY_SET**
     - 0x9 **BITS_ALL_NOT_SET**
-1. **procname**: MsgPack string - a procedure name for CALL
-1. **exprlist** `[ [ op: uint, args: any...] ]` - an update expression for CALL
-1. **keys** `[ [ key_part: any ] ]` - keys for select, update, delete
-1. **tuples** `[ [ field: any ] ]` - tuples for insert, replace
+20. **procname**: MsgPack string - a procedure name for CALL
+21. **exprlist** `[ [ op: uint, args: any...] ]` - an update expression for CALL
+50. **keys** `[ [ key_part: any ] ]` - keys for select, update, delete
+55. **tuples** `[ [ field: any ] ]` - tuples for insert, replace
 
 Each request && response is defined as a list of available pairs.
 
