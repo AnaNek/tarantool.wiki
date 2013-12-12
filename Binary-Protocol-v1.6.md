@@ -30,8 +30,8 @@ MsgPack fixint only supports [0..127] values. All available key codes are define
 
 The types codes are numbered continuously for both requests and responses.
 
-1. **shard_id**: MsgPack uint - a hint from client 
 1. **request_id**: MsgPack uint - a sequence number chosen by client to match responses with requests (needed to make the protocol asynchronous)
+1. **shard_id**: MsgPack uint - a hint from client 
 1. **space**: MsgPack uint - space identifier
 1. **index**: MsgPack uint - index identifier
 1. **offset**: MsgPack uint - specifies how many tuples to skip before returning result
