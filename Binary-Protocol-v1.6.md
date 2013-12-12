@@ -143,7 +143,14 @@ JSON-path is not supported by 1.6.0
 * **offset** = 0
 * **limit** = UINT32_MAX
 
-### Pros and Cons
+## Responses
+
+* **header**
+  * **request_type**: uint32be - same values as for requests
+  * **len**: uint32be - full request length without the header
+* **body**: MsgPack Map `{key: MsgPack positive fixint, value: MsgPack}` - a key/value map that depends on **request_type**
+
+# Pros and Cons
 
 Pros:
 
@@ -155,16 +162,9 @@ Cons:
 
 * Decode can be a little bit slow than current implementation (not more than 2-3%)
 
-# Responses
-
-* **header**
-  * **request_type**: uint32be - same values as for requests
-  * **len**: uint32be - full request length without the header
-* **body**: MsgPack Map `{key: MsgPack positive fixint, value: MsgPack}` - a key/value map that depends on **request_type**
-
 # Proposed Changes
 
-## Optimization #1
+## Optimization #1 -> discarded
 
 Split **data** to **meta** and **data**
 
@@ -175,7 +175,7 @@ Split **data** to **meta** and **data**
 
 Reason: keys and tuples can be very huge
 
-## Optimization #2
+## Optimization #2 -> discarded
 
 Same as #1, but use MsgPack map for `data`.
 
