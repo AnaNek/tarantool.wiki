@@ -30,7 +30,7 @@ MsgPack fixint only supports [0..127] values. All available key codes are define
 
 The types codes are numbered continuously for both requests and responses.
 
-* `0` **sync**: MsgPack uint: 64 - a sequence number chosen by client to match responses with requests (needed to make the protocol asynchronous)
+* `0` **sync**: MsgPack uint: 32 - a sequence number chosen by client to match responses with requests (needed to make the protocol asynchronous)
 * `5` **shard_id**: MsgPack uint: 32 - a hint from client 
 * `10` **space**: MsgPack uint: 32 - space identifier
 * `11` **index**: MsgPack uint: 32 - index identifier
