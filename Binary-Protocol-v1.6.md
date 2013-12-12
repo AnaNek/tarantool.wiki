@@ -189,13 +189,19 @@ Same as #1, but use MsgPack map for `data`.
 
 Reason: more flexible
 
-## Tuple Transform for Select
+## Tuple Transform for Select -> discussion
 
 A feature request from D. Isaikin / MRU.
 Dima wants to select individual parts of tuples instead in SELECT request.
 It is equivalent to applying tuple_transform / tuple_update operation to the output result.
 **exprlist** pair is needed for SELECT to implement that.
 
+## Allow 1-byte fixstr for map keys -> discussion
+
+Some programming languages (e.g. Perl) do not support numbers as Map keys.
+As alternative we can allow user to send 1-char strings with key code instead of 
+fixint.
+ 
 # TODO/Questions
 
 <a name="todo"></a>
