@@ -30,7 +30,7 @@ MsgPack fixint only supports [0..127] values. All available key codes are define
 
 The types codes are numbered continuously for both requests and responses.
 
-* `0` **request_id**: MsgPack uint - a sequence number chosen by client to match responses with requests (needed to make the protocol asynchronous)
+* `0` **sync**: MsgPack uint - a sequence number chosen by client to match responses with requests (needed to make the protocol asynchronous)
 * `5` **shard_id**: MsgPack uint - a hint from client 
 * `10` **space**: MsgPack uint - space identifier
 * `11` **index**: MsgPack uint - index identifier
@@ -61,7 +61,7 @@ Default values provided after = sign.
 ### Common fields
 
 * **shard_id**
-* **request_id** 
+* **sync** 
 
 ### SELECT
 
@@ -153,7 +153,7 @@ JSON-path is not supported by 1.6.0
 
 ### Common fields
 
-* **request_id** 
+* **sync** 
 * **tuples** 
 
 No specific fields are defined for existing request ids.
