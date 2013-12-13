@@ -15,18 +15,18 @@ Ubuntu  "Quantal", "Raring" and "Saucy" were added.
 Debian "Squeeze" is no longer supported.
 There is now a spec for building Tarantool "DMG"
 packages on Mac OS X.
-SuSE 13.1 support has been added for builds from the source code.
+SUSE 13.1 support has been added for builds from the source code.
 Numerous fixes in the RPM spec file.
 
 ### Functionality added or changed
 
 - instead of using a pure copy-on-write and ``fork()`` for 
   snapshot, Tarantool began using *tuple versions* when saving a
-  snapshot. During snapshot, the slab allocator is put into
-  "delayed free" mode, in which old tupels are not removed, so
-  that they can be put to the snapshot. Once a snapshot is done,
+  snapshot. During a snapshot, the slab allocator is put into
+  "delayed free" mode, in which old tuples are not removed, so
+  that they can be put into the snapshot. Once a snapshot is done,
   these tuples are garbage collected. This significantly improved
-  speed of ``fork()`` for ``save snapshot`` and reduced snapshot
+  the speed of ``fork()`` for ``save snapshot`` and reduced snapshot
   process memory consumption (patch by odnoklassniki,
   [gh-47](http://github.com/tarantool/tarantool/issues/47),
   [@nevinitsin](http://github.com/nevinitsin)).
@@ -73,13 +73,13 @@ Numerous fixes in the RPM spec file.
 - when reading the snapshot, the server now responds to signals
   and can be terminated, [@rtsisyk](http://github.com/rtsisyk)
 
-- replication spanwer process now ignores ``SIGUSR1/SIGUSR2`` signals,
+- replication spawner process now ignores ``SIGUSR1/SIGUSR2`` signals,
   since these signals are used to save a snapshot and should not
   kill any application in tarantool server process group,
   [@kostja](http://github.com/kostja)
 
 - Tarantool now tries to give the ``logger`` option in the configuration
-  file a basic check at start, and refuses to start if it turns out to be
+  file a basic check at the start, and refuses to start if it turns out to be
   broken.  Otherwise, if logger option was set incorrectly, the server
   could not even complain about it anywhere, since it had no logs,
   [@kostja](http://github.com/kostja)
@@ -122,7 +122,7 @@ Numerous fixes in the RPM spec file.
   [@pmwkaa](http://github.com/pmwkaa)
 
 - ``tarantool`` printer for snapshots and xlogs was prettified, 
-  added filtering support for lsns when playing snapshot files
+  added filtering support for LSNs when playing snapshot files
   [gh-102](http://github.com/tarantool/tarantool/issues/102)
   [@bigbes92](http://github.com/bigbes92)
 
