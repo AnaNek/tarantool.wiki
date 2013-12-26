@@ -1,18 +1,23 @@
 # Definitions
 
 * **server** - Tarantool
-* **client** -  a client program that connects to the server (can be another Tarantool)
-* **MsgPack** - a [binary serialization format](/msgpack/msgpack/blob/master/spec.md)
+* **client** -  a client program that connects to the server (can be another
+  Tarantool)
+* **MsgPack** - a [binary serialization
+  format](/msgpack/msgpack/blob/master/spec.md)
 * **MsgPack Type** - a MsgPack data type as defined in MsgPack spec
 * **uint32be** - 32-bit unsigned integer big-endian 
 
 # Request Structure
 
-Protocol is fully asynchronous - responses can arrive out of order.
+The protocol is fully asynchronous, responses can arrive out of order.
 
-Order of `{key, value}` pairs is not important. If implementation does no support some key for given request_type the server must ignore it.
+In a request, the order of `{key, value}` pairs is not important. If
+the implementation does no support a key for a given request type
+it ignores it.
 
-MsgPack fixint only supports [0..127] values. All available key codes are defined by the specification (see below). 
+MsgPack fixint only supports values in range [0..127]. All available
+fixint key codes are defined by the specification (see below). 
 
 The top-level structure of the request is:
 
@@ -23,98 +28,87 @@ The top-level structure of the request is:
 Header
 ------
 
-Header is a message pack map {key: MsgPack positive fixint, value: MsgPack} which may contain 
-the following members:
+The header is a message pack map {key: MsgPack positive fixint, value:
+MsgPack} which contains the following members:
 
 * **len** - mandatory - MsgPack uint 32, body length, key code 0
 * **type** - mandatory - MsgPack uint 32, request type, key code 1,
-* **sync** - mandatory - MsgPack uint 32 - a sequence number chosen by client to match responses with requests (needed to make the protocol asynchronous), key code 2
+* **sync** - mandatory - MsgPack uint 32 - a sequence number chosen by
+  client to match responses with requests (needed to make the protocol
+  asynchronous), key code 2
 * **shard id** - optional, a hint 
 
 **request_type** is one of:
-* `0x0` **SELECT** - select tuples
-* `0x1` **INSERT** - insert tuples only if tuples with same keys do not exist
-* `0x2` **REPLACE** - find tuples with the same key and replace they
-* `0x3` **STORE** - insert or replace tuples
-* `0x4` **UPDATE** - update tuples
-* `0x5` **DELETE** - delete tuple
-* `0x6` **CALL** - call a Lua procedure by its name
-* `0x7` **AUTH** - invoke an authentication plugin method
+* `0x0` **PING** - check if the server is alive
+* `0x1` **AUTH** - invoke an authentication plugin method
+* `0x2` **SELECT** - select tuples
+* `0x3` **INSERT** - insert tuples only if tuples with same keys do not exist
+* `0x4` **REPLACE** - find tuples with the same key and replace they
+* `0x5` **REPLACE_IF_EXISTS** - insert or replace tuples
+* `0x6` **UPDATE** - update tuples
+* `0x7` **DELETE** - delete tuple
+* `0x8` **CALL** - call a Lua procedure by its name
+* `0x9` **SUBSCRIBE** - replica subscription to updates 
 
 Body
 ----
-MsgPack, the content depends on request type
+MsgPack, the content depends on the request type
 
-
-## Key codes
+Since requests have common attributes, they will all be described
+first.
 
 The types codes are numbered continuously for both requests and responses.
 
-* `0` 
-* `5` **shard_id**: MsgPack uint: 32 - a hint from client 
-* `10` **space**: MsgPack uint: 32 - space identifier
-* `11` **index**: MsgPack uint: 32 - index identifier
-* `12` **offset**: MsgPack uint: 32 - specifies how many tuples to skip before returning result
-* `13` **limit**: MsgPack uint: 32 - a maximum number of affected rows (how many tuples to return/update/delete)
-* `14` **iterator**: MsgPack uint: 8 - an [iterator type](http://www.tarantool.org/tarantool_user_guide.html#sp-box-index) for select
-    - 0x0 **ALL**
-    - 0x1 **EQ**
-    - 0x2 **GT**
-    - 0x3 **REQ**
-    - 0x4 **GE**
-    - 0x5 **LT**
-    - 0x6 **LE**
-    - 0x7 **BITS_ALL_SET**
-    - 0x8 **BITS_ANY_SET**
-    - 0x9 **BITS_ALL_NOT_SET**
-* `20` **procname**: MsgPack string - a procedure name for CALL
-* `25` **exprlist** `[ [ op: uint, args: any...] ]` - an update expression for CALL
-* `30` **keys** `[ [ key_part: any ] ]` - keys for select, update, delete
-* `35` **tuples** `[ [ field: any ] ]` - tuples for insert, replace
-
-Each request && response is defined as a list of available pairs.
+* `0x0` **space**: MsgPack uint: 32 - space identifier
+* `0x1` **index**: MsgPack uint: 32 - index identifier
 
 ## Requests
 
-Default values provided after = sign.
+### PING
 
-### Common fields
+Ping request has no body.
 
-* **shard_id**
-* **sync** 
+### AUTH
+
+* `0x10` **mech** -  MsgPack string
+* `0x11` **args**  - MsgPack
 
 ### SELECT
 
-* **space**
-* **index** = 0
-* **limit** = UINT32_MAX
-* **offset** = 0
-* **iterator** = EQ
-* **keys**
+* `0x1` - **space**
+* `0x2` **index**
+* `0x23` **iterator**: MsgPack uint 8 - an [iterator type](http://www.tarantool.org/tarantool_user_guide.html#sp-box-index) for select
+    - 0x0 **EQ**
+    - 0x1 **GT**
+    - 0x2 **REQ**
+    - 0x3 **GE**
+    - 0x4 **LT**
+    - 0x5 **LE**
+    - 0x6 **BITS_ALL_SET**
+    - 0x7 **BITS_ANY_SET**
+    - 0x8 **BITS_ALL_NOT_SET**
+    - 0x9 **ALL**
+* `0x24` **limit** - MsgPack uint 32 
+* `0x25` **offset** - MsgPack uint 32
+* `0x26` **keys** - MsgPack array
 
-### STORE, INSERT, REPLACE
+### INSERT, REPLACE, REPLACE_IF_EXISTS
 
-* **space**
-* **tuples** - only one tuple is supported by 1.6.0 (need transactions for more)
-* **offset** = 0
-* **limit** = UINT32_MAX
+* `0x1` **space**
+* `0x3` **tuple**
 
 ### DELETE
 
-* **space**
-* **index** = 0
-* **keys** - only one key is supported by 1.6.0 (need transactions for more)
-* **offset** = 0
-* **limit** = UINT32_MAX
+* `0x1` - **space**
+* `0x2 - **index**
+* `0x3` - **key**
 
 ### UPDATE 
 
-* **space**
-* **index** = 0
-* **keys** - only one key is supported by 1.6.0 (need transactions for more)
-* **limit** = UINT32_MAX
-* **offset** = 0 
-* **oplist**
+* 0x1 - **space**
+* 0x2 - **index**
+* 0x3 - **key*
+* 0x60 - **oplist**
 
 where oplist ``[ [ op: uint, args: any...] ]``
 
@@ -157,6 +151,17 @@ Available operations:
 
 JSON-path is not supported by 1.6.0
 
+## Key codes
+Default values provided after = sign.
+
+* `20` **procname**: MsgPack string - a procedure name for CALL
+* `25` **exprlist** `[ [ op: uint, args: any...] ]` - an update expression for CALL
+* `30` **keys** `[ [ key_part: any ] ]` - keys for select, update, delete
+* `35` **tuples** `[ [ field: any ] ]` - tuples for insert, replace
+
+Each request && response is defined as a list of available pairs.
+
+
 ### CALL
 
 * **procname**
@@ -167,49 +172,13 @@ JSON-path is not supported by 1.6.0
 ## Responses
 
 * **header**
-  * **request_type**: uint32be - same values as for requests
   * **len**: uint32be - full request length without the header
+  * **request_type**: uint32be - same values as for requests
 * **body**: MsgPack Map `{key: MsgPack positive fixint, value: MsgPack}` - a key/value map that depends on **request_type**
-
-### Common fields
 
 * **sync** 
 * **tuples** 
 
-No specific fields are defined for existing request ids.
-
-# Pros and Cons
-
-Pros:
-
-* Good forward and backward compatibility
-* Easy to decode
-* Easy to encode
-
-Cons:
-
-* Decode can be a little bit slow than current implementation (not more than 2-3%)
-
-# Proposed Changes
-
-## Optimization #1 -> discarded
-
-Split **data** to **meta** and **data**
-
-* **meta_size**: uint32
-* **meta**: MsgPack Map as defined above
-* **data_size**: uint32
-* **data**: MsgPack Array - to store ``keys``, ``tuples``
-
-Reason: keys and tuples can be very huge
-
-## Optimization #2 -> discarded
-
-Same as #1, but use MsgPack map for `data`.
-
-Reason: more flexible
-
-## Tuple Transform for Select -> discussion
 
 A feature request from D. Isaikin / MRU.
 Dima wants to select individual parts of tuples instead in SELECT request.
@@ -221,9 +190,3 @@ It is equivalent to applying tuple_transform / tuple_update operation to the out
 Some programming languages (e.g. Perl) do not support numbers as Map keys.
 As alternative we can allow user to send 1-char strings with key code instead of 
 fixint.
- 
-# TODO/Questions
-
-<a name="todo"></a>
-* Change header
-* Properly define UPDATE operations
