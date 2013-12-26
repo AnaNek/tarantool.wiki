@@ -10,16 +10,15 @@
 
 Protocol is fully asynchronous - responses can arrive out of order.
 
-* **header**
-  * **request_type**: uint32be
-    - `0x20` **SELECT** - select tuples
-    - `0x21` **INSERT** - insert tuples only if tuples with same keys do not exist
-    - `0x22` **REPLACE** - find tuples with the same key and replace they
-    - `0x23` **STORE** - insert or replace tuples
-    - `0x24` **UPDATE** - update tuples
-    - `0x25` **DELETE** - delete tuple
-    - `0x26` **CALL** - call a Lua procedure by its name
-  * **len**: uint32be - full request length without the header
+* **request_type**: uint32be
+  - `0x20` **SELECT** - select tuples
+  - `0x21` **INSERT** - insert tuples only if tuples with same keys do not exist
+  - `0x22` **REPLACE** - find tuples with the same key and replace they
+  - `0x23` **STORE** - insert or replace tuples
+  - `0x24` **UPDATE** - update tuples
+  - `0x25` **DELETE** - delete tuple
+  - `0x26` **CALL** - call a Lua procedure by its name
+* **len**: uint32be - full request length without the header
 * **body**: MsgPack Map `{key: MsgPack positive fixint, value: MsgPack}` - a key/value map that depends on **request_type**
 
 Order of `{key, value}` pairs is not important. If implementation does no support some key for given request_type the server must ignore it.
