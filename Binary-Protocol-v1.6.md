@@ -52,12 +52,9 @@ MsgPack} which contains the following members:
 
 Body
 ----
-MsgPack, the content depends on the request type
-
-Since requests have common attributes, they will all be described
+MsgPack, the content depends on the request type.
+Since requests have common attributes, they will be described
 first.
-
-The types codes are numbered continuously for both requests and responses.
 
 * `0x0` **space**: MsgPack uint: 32 - space identifier
 * `0x1` **index**: MsgPack uint: 32 - index identifier
@@ -76,7 +73,7 @@ Ping request has no body.
 ### SELECT
 
 * `0x1` - **space**
-* `0x2` **index**
+* `0x2` - **index**
 * `0x23` **iterator**: MsgPack uint 8 - an [iterator type](http://www.tarantool.org/tarantool_user_guide.html#sp-box-index) for select
     - 0x0 **EQ**
     - 0x1 **GT**
@@ -100,15 +97,15 @@ Ping request has no body.
 ### DELETE
 
 * `0x1` - **space**
-* `0x2 - **index**
+* `0x2` - **index**
 * `0x3` - **key**
 
 ### UPDATE 
 
-* 0x1 - **space**
-* 0x2 - **index**
-* 0x3 - **key*
-* 0x60 - **oplist**
+* `0x1` - **space**
+* `0x2` - **index**
+* `0x3` - **key*
+* `0x60` - **oplist**
 
 where oplist ``[ [ op: uint, args: any...] ]``
 
@@ -151,6 +148,13 @@ Available operations:
 
 JSON-path is not supported by 1.6.0
 
+### CALL
+
+* **procname**
+* **args**
+* **offset** = 0
+* **limit** = UINT32_MAX
+
 ## Key codes
 Default values provided after = sign.
 
@@ -161,14 +165,6 @@ Default values provided after = sign.
 
 Each request && response is defined as a list of available pairs.
 
-
-### CALL
-
-* **procname**
-* **args**
-* **offset** = 0
-* **limit** = UINT32_MAX
-
 ## Responses
 
 * **header**
@@ -178,7 +174,6 @@ Each request && response is defined as a list of available pairs.
 
 * **sync** 
 * **tuples** 
-
 
 A feature request from D. Isaikin / MRU.
 Dima wants to select individual parts of tuples instead in SELECT request.
