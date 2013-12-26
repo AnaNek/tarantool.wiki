@@ -10,10 +10,14 @@
 
 Protocol is fully asynchronous - responses can arrive out of order.
 
+Order of `{key, value}` pairs is not important. If implementation does no support some key for given request_type the server must ignore it.
+
+MsgPack fixint only supports [0..127] values. All available key codes are defined by the specification (see below). 
+
 The top-level structure of the request is:
 
 * **len**: uint32be - length of the request header
-* **header** - message pack map
+* **header** - MsgPack map with fields common to all or most requests
 * [**body**] - optional, the exact format is defined by the header
 
 Header
@@ -22,10 +26,10 @@ Header
 Header is a message pack map {key: MsgPack positive fixint, value: MsgPack} which may contain 
 the following members:
 
-* **request_type** - mandatory
-* **sync** - mandatory - MsgPack uint: 32 - a sequence number chosen by client to match responses with requests (needed to make the protocol asynchronous)
-* **len** - mandatory - body length
-* **shard id** - optional
+* **len** - mandatory - MsgPack uint 32, body length, key code 0
+* **type** - mandatory - MsgPack uint 32, request type, key code 1,
+* **sync** - mandatory - MsgPack uint 32 - a sequence number chosen by client to match responses with requests (needed to make the protocol asynchronous), key code 2
+* **shard id** - optional, a hint 
 
 **request_type** is one of:
 * `0x0` **SELECT** - select tuples
@@ -41,9 +45,6 @@ Body
 ----
 MsgPack, the content depends on request type
 
-Order of `{key, value}` pairs is not important. If implementation does no support some key for given request_type the server must ignore it.
-
-MsgPack fixint only supports [0..127] values. All available key codes are defined by the specification (see below). 
 
 ## Key codes
 
