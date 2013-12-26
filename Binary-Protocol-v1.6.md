@@ -10,16 +10,36 @@
 
 Protocol is fully asynchronous - responses can arrive out of order.
 
-* **request_type**: uint32be
-  - `0x20` **SELECT** - select tuples
-  - `0x21` **INSERT** - insert tuples only if tuples with same keys do not exist
-  - `0x22` **REPLACE** - find tuples with the same key and replace they
-  - `0x23` **STORE** - insert or replace tuples
-  - `0x24` **UPDATE** - update tuples
-  - `0x25` **DELETE** - delete tuple
-  - `0x26` **CALL** - call a Lua procedure by its name
-* **len**: uint32be - full request length without the header
-* **body**: MsgPack Map `{key: MsgPack positive fixint, value: MsgPack}` - a key/value map that depends on **request_type**
+The top-level structure of the request is:
+
+* **len**: uint32be - length of the request header
+* **header** - message pack map
+* [**body**] - optional, the exact format is defined by the header
+
+Header
+------
+
+Header is a message pack map {key: MsgPack positive fixint, value: MsgPack} which may contain 
+the following members:
+
+* **request_type** - mandatory
+* **sync** - mandatory - MsgPack uint: 32 - a sequence number chosen by client to match responses with requests (needed to make the protocol asynchronous)
+* **len** - mandatory - body length
+* **shard id** - optional
+
+**request_type** is one of:
+* `0x0` **SELECT** - select tuples
+* `0x1` **INSERT** - insert tuples only if tuples with same keys do not exist
+* `0x2` **REPLACE** - find tuples with the same key and replace they
+* `0x3` **STORE** - insert or replace tuples
+* `0x4` **UPDATE** - update tuples
+* `0x5` **DELETE** - delete tuple
+* `0x6` **CALL** - call a Lua procedure by its name
+* `0x7` **AUTH** - invoke an authentication plugin method
+
+Body
+----
+MsgPack, the content depends on request type
 
 Order of `{key, value}` pairs is not important. If implementation does no support some key for given request_type the server must ignore it.
 
@@ -29,7 +49,7 @@ MsgPack fixint only supports [0..127] values. All available key codes are define
 
 The types codes are numbered continuously for both requests and responses.
 
-* `0` **sync**: MsgPack uint: 32 - a sequence number chosen by client to match responses with requests (needed to make the protocol asynchronous)
+* `0` 
 * `5` **shard_id**: MsgPack uint: 32 - a hint from client 
 * `10` **space**: MsgPack uint: 32 - space identifier
 * `11` **index**: MsgPack uint: 32 - index identifier
