@@ -44,7 +44,7 @@ MsgPack} which contains the following members:
 * `0x2` **SELECT** - select tuples
 * `0x3` **INSERT** - insert tuples only if tuples with same keys do not exist
 * `0x4` **REPLACE** - find tuples with the same key and replace they
-* `0x5` **STORE** - insert or replace tuples
+* `0x5` **MERGE** - insert or replace tuples
 * `0x6` **UPDATE** - update tuples
 * `0x7` **DELETE** - delete tuple
 * `0x8` **CALL** - call a Lua procedure by its name
