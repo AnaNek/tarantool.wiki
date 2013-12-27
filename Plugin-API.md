@@ -70,7 +70,7 @@ git clone --recursive git@github.com:mailru/tarantool.git
 	add_subdirectory(monitor)
 ```
 ## 4. Add  cmake rules to build the plugin:
-(file `src/plugins/monitor/CMakeLists.txt`):
+(file `src/plugin/monitor/CMakeLists.txt`):
 ```cmake
 add_library(monitor SHARED monitor.cc)
 install(TARGETS monitor LIBRARY DESTINATION ${PLUGIN_DIR})
@@ -234,7 +234,7 @@ status. The connection object has two metamethods:
 	make
 ```
 
-Library `libmonitor.so` will appear in `src/plugins/monitor`.
+Library `libmonitor.so` will appear in `src/plugin/monitor`.
 
 
 ## 7. Notes and comments
