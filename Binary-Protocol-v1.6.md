@@ -1,3 +1,8 @@
+# This is a draft specification and it is now obsolete
+
+Please see https://github.com/tarantool/tarantool/blob/master/doc/box-protocol.txt
+
+
 # Definitions
 
 * **server** - Tarantool
