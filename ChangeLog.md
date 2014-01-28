@@ -1,3 +1,39 @@
+[Version 1.5.3](https://github.com/tarantool/tarantool/issues?milestone=4&state=closed)
+-------------
+(bugfix release, released 2014-01-28)
+
+### Incompatible changes
+
+The number of log levels is increased by 1. Anyone using a non-default
+log_level setting in the configuration file should modify their
+configuration file to preserve the same level of log verbosity.
+
+### Bugs fixed (server)
+- [gh-69](https://github.com/tarantool/tarantool/issues/69)
+  A new severity '!' introduced for system errors. System
+  errors are errors a system administrator shoud pay particular
+  attention to, so a dedicated log level was introduced for them.
+  [@kostja](http://github.com/kostja)
+- [gh-79](http://github.com/tarantool/tarantool/issues/171)
+  Additional check for memory allocations were implemented
+  in the TREE index.
+  [@alyapunov](http://github.com/alyapunov)
+- [gh-136](http://github.com/tarantool/tarantool/issues/136)
+  Call box.dostring('box.cfg.wal_mode') could crash the server
+  [@pmwkaa](http://github.com/pmwkaa)
+- [gh-171](http://github.com/tarantool/tarantool/issues/171)
+  A few inconsistencies in the RPM specification were fixed.
+  [@pmwkaa](http://github.com/pmwkaa)
+
+### Bugs fixed (tools)
+
+- a memory leak in tarantool --cat was fixed
+  [@bigbes92](http://github.com/bigbes92)
+- tarantool --cat now supports DELETE from Tarantool 1.3
+  [@kostja](http://github.com/kostja)
+- tarantar manpage was added 
+  [@pgulutzan](http://github.com/pgulutzan)
+
 [Version 1.5.2](https://github.com/tarantool/tarantool/issues?milestone=3&state=closed)
 -------------
 (bugfix release, released 2013-12-06)
