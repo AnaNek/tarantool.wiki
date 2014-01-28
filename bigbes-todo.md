@@ -2,7 +2,6 @@
 * Версионированное кросс-тестирование
 * Коннектор на Lua -> NGINX
 * Tarantool в качестве бекэнда для nginx
-* Вынуть создание портов из BOX в Lua, добавить(?? udp, unix)
 * Тесты на клиент
 * Распараллеливание сборки LuaJIT
 * Бенчмарк памяти используя YCSB
@@ -10,7 +9,6 @@
 * Распараллеливание тестов
 
 -----------------------------------
-* Мануал 1стр -> много страниц, слева TOC, снизу DISQUS
-* gh-146
-* double run of (big (tree-pk.test)) and (wal (lua.test))
-* client-master-(tc_cli.c)
+* gh-145
+* fix for lua files, that was copied in var dir
+* random ports for tarantool server
