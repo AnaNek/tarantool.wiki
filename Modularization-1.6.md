@@ -1,14 +1,16 @@
 ### Tarantool v1.6 modularization proposal
 
-### /client
-```bash
-client.lua
-...
-tarantool # symlink to tarantool_box
+This proposal comes together with [[Lua Modularization 1.6]].
 
-it is also possible to make client as tarantool lua module
-```
+Modularization purpose is to separate applications server part from database one.
+
+### /client
+
+- client.lua ` installed to /usr/share/tarantool/client/...`
+- tarantool ` symlink to tarantool_box ` or ` #!/usr/bin/tarantool_box require('tarantool.client') `
+
 ### lib/
+
 - bitset
 - bit
 - msgpuck
@@ -40,7 +42,7 @@ it is also possible to make client as tarantool lua module
 - ipc
 - mutex
 - lua/
-- tarantool_box # binary
+- tarantool_box ` main binary `
 
 ### /box
 
@@ -72,6 +74,7 @@ it is also possible to make client as tarantool lua module
 - lua/
 
 ### /modules
+
 - sql
 - mysql
 - pg
