@@ -4,12 +4,17 @@ This proposal comes together with [[Lua Modularization 1.6]].
 
 Modularization purpose is to separate applications server part from database one.
 
+Open question:
+- tarantool lua modules namespaces vs. common lua modules
+
+## List of Changes
+
 ### /client
 
 - client.lua ` installed to /usr/share/tarantool/client/...`
 - tarantool ` symlink to tarantool_box ` or ` #!/usr/bin/tarantool_box require('tarantool.client') `
 
-### lib/
+### /lib
 
 - bitset
 - bit
@@ -48,7 +53,7 @@ Modularization purpose is to separate applications server part from database one
 
 - errcode
 - errinj
-- iproto
+- iproto ` box iproto might use runtime/evio service hooks `
 - iproto_constants
 - iproto_port
 - log_io
