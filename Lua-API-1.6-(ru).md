@@ -18,7 +18,7 @@ roman: Var args (...) больше не используется.  После в
 
 ```lua
 
-box.space.name:iterator(key, opts)
+box.space.name.index.iname:iterator(key, opts)
 
 ```
 
@@ -29,6 +29,20 @@ box.space.name:iterator(key, opts)
 1. `offset` - начальное смещение итератора
 1. `grep` - функция для фильтрации значений
 
+## min, max, count
+
+```lua
+
+box.space.name.index.iname:min(key, opts)
+box.space.name.index.iname:max(key, opts)
+box.space.name.index.iname:count(key, opts)
+
+```
+
+возвращает минимум, максимум, количество записей, соответствующих ключу. 
+Опции:
+
+1. `grep` - функция для фильтрации значений
 
 ## select
 
