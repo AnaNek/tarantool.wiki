@@ -11,6 +11,25 @@ roman: Var args (...) больше не используется.  После в
 - `struct` = table as array | table as map | tuple (=== table as array)`
 - `elem =  scalar | struct`
 
+
+## iterator
+
+Возвращает итератор.
+
+```lua
+
+box.space.name:iterator(key, opts)
+
+```
+
+Опции итератора:
+
+1. `type` - тип итератора (если не передан - `box.index.EQ`), можно задавать строкой `EQ`, `ALL`, `GE` итп
+1. `limit` - ограничение на число итераций
+1. `offset` - начальное смещение итератора
+1. `grep` - функция для фильтрации значений
+
+
 ## select
 
 1. удаляем все select'ы: `select_limit`, `select_*_range` как методы `space`
