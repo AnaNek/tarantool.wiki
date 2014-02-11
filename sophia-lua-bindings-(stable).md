@@ -1,4 +1,3 @@
-
 Bindings are mostly identical to the original api, which is documented here [http://sphia.org/documentation.html](http://sphia.org/documentation.html).
 
 Exception is that box.sophia.create() should be used to create a database environment.
@@ -24,7 +23,7 @@ Example:
 require(box.sophia)
 
 env = box.sophia.create()
-flags = bit.bor(box.sophia.SPO_RDWR)
+flags = bit.bor(box.sophia.SPO_RDWR, box.sophia.SPO_CREAT)
 env:ctl(box.sophia.SPDIR, flags, "./db")
 env:open()
 env:set("key", "value")
