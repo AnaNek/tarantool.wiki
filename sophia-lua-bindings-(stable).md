@@ -27,6 +27,6 @@ flags = bit.bor(box.sophia.SPO_RDWR, box.sophia.SPO_CREAT)
 env:ctl(box.sophia.SPDIR, flags, "./db")
 env:open()
 env:set("key", "value")
-env:get("key")
+print(env:get("key"))
 env:close()
 ```
