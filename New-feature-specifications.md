@@ -27,3 +27,4 @@
   - [[Plugin API]]
   - [[box.net.sql-(ru)]]
   - [[Tarantar]]
+  - [[sophia-lua-bindings-(stable)]]
