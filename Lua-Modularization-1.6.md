@@ -46,20 +46,15 @@ Modularization:
 * `box.uuid_hex()` -> `require('digest').uuid_hex()`
 
 * `box.ipc` => `require('ipc')`
+* `box.socket` => `require('socket')`
+* `box.session` = `require('session')`
 * `box.net.sql.connect('pg', ...)` => `require('remote.pg').connect(...)`
 * `box.net.sql.connect('mysql', ...)` => `require('remote.mysql').connect(...)`
 * `box.net.box.new(xxx).connect(...)` => `require('remote.box').connect(...)`
 * `box.net.self` => `require('remote.box').self`
-* `box.socket` => `require('socket')`
-* `box.session` = `require('session')`
 * `box.cfg.*` do not touch (see #138)
 * `box.info.*` do not touch (see #138)
 * `box` => `require('box')` but please also keep a global variable for compatibility (discussion?)
-
-Move to global namespace:
-
-* `box.dostring()` => `eval()`
-* `box.time()` => `time()`
 
 [require]: http://www.lua.org/manual/5.2/manual.html#pdf-require
 [modules]: http://lua-users.org/wiki/ModulesTutorial
