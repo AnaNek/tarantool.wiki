@@ -38,7 +38,13 @@ If you are making a new Lua module please control that it do not use global vari
 Modularization:
 
 * `box.fiber` -> `require('fiber')`
-* `box.cjson` => `require('json')`
+* `box.cjson` => `require('json')` && `require('cjson')`
+* `bit` => `require('bit')` - just remove the global variable
+* `yaml` => `require('yaml')`
+* `msgpack` => `require('msgpack')`
+* `box.uuid()` -> `require('digest').uuid()`
+* `box.uuid_hex()` -> `require('digest').uuid_hex()`
+
 * `box.ipc` => `require('ipc')`
 * `box.net.sql.connect('pg', ...)` => `require('remote.pg').connect(...)`
 * `box.net.sql.connect('mysql', ...)` => `require('remote.mysql').connect(...)`
@@ -46,22 +52,8 @@ Modularization:
 * `box.net.self` => `require('remote.box').self`
 * `box.socket` => `require('socket')`
 * `box.session` = `require('session')`
-* `bit` => `require('bit')` - just remove the global variable
-* `yaml` => `require('yaml')`
-* `msgpack` => `require('msgpack')`
-* `box.uuid()` -> `require('uuid').bin()` and `require 'uuid'()`
-* `box.uuid_hex()` -> `require('uuid').hex()`
-* `box.info.version` => `require('server').info.version`
-* `box.info.build` => `require('server').info.build`
-* `box.info.pid` => `require('server').info.pid`
-* `box.info.uptime` => `require('server').info.uptime`
-* `box.info.logger_pid` => `require('server').info.logger_pid`
-* `box.info.uptime` => `require('server').info.uptime`
 * `box.cfg.*` do not touch (see #138)
-* `box.info.snapshot_pid` => `require('box').snapshot_pid`
-* `box.info.lsn` => `require('box').lsn`
-* `box.info.recovery_last_update` => `require('box').recovery.last_update`
-* `box.info.recovery_lag` => `require('box').recovery.lag`
+* `box.info.*` do not touch (see #138)
 * `box` => `require('box')` but please also keep a global variable for compatibility (discussion?)
 
 Move to global namespace:
