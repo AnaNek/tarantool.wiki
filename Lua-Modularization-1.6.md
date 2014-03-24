@@ -37,28 +37,31 @@ If you are making a new Lua module please control that it do not use global vari
 
 Modularization:
 
-* `box.fiber` -> `require('fiber')`
+* `box.fiber` -> `require('box.fiber')`
+* `box.ipc` => `require('box.ipc')`
+* `box.socket` => `require('box.socket')`
+* `box.session` = `require('box.session')`
+* `box` => allow both global variable and `require('box')`
 * `box.cjson` => `require('json')` && `require('cjson')`
 * `bit` => `require('bit')` - just remove the global variable
 * `yaml` => `require('yaml')`
 * `msgpack` => `require('msgpack')`
+* `box.net.box` => `require('box.net.box')`
+
+Global variables for these modules MUST be removed.
+
+Done:
+* `box.net.sql` => `require('box.net.sql')`
+* `box.net.mysql` => `require('box.net.mysql')`
+* `box.net.pgsql` => `require('box.net.pgsql')`
+
+New modules:
+
 * `box.uuid()` -> `require('digest').uuid()`
 * `box.uuid_hex()` -> `require('digest').uuid_hex()`
 
-* `box.ipc` => `require('ipc')`
-* `box.socket` => `require('socket')`
-* `box.session` = `require('session')`
-* `box.net.sql.connect('pg', ...)` => `require('remote.pg').connect(...)`
-* `box.net.sql.connect('mysql', ...)` => `require('remote.mysql').connect(...)`
-* `box.net.box.new(xxx).connect(...)` => `require('remote.box').connect(...)`
-* `box.net.self` => `require('remote.box').self`
-* `box.cfg.*` do not touch (see #138)
-* `box.info.*` do not touch (see #138)
-* `box` => `require('box')` but please also keep a global variable for compatibility (discussion?)
-
 [require]: http://www.lua.org/manual/5.2/manual.html#pdf-require
 [modules]: http://lua-users.org/wiki/ModulesTutorial
-
 
 @kostja: 
 
