@@ -18,7 +18,7 @@
   - [[Disk Store Architecture v1]]
   - [[R-Tree Index]]
   - [[Brokers-ru]]
-  - [[New-Configuration]
+  - [[New-Configuration]]
   - Fiber Join and Fiber Mailboxes [[fibers-(ru)]]
 
 ## Implemented
