@@ -123,9 +123,6 @@ print(box.cfg.modulename.configurationkey)
 
 `box.cfg` contains current configuration.
 
+## Under the Hood
 
-Under the Hood
-==============
-
-`modulename.start()` reads current configuration from `box.cfg` variable and updates his internal state.  `modulename.set(key, value)` changes some parameter on the fly or raises exception. `box.cfg.modulename.key` is also updated. Direct changes to box.cfg is prohibitted (or simple ignored).
-
+`modulename.start()` reads current configuration from `box.cfg` variable and updates his internal state.  `modulename.set(key, value)` changes some parameter on the fly or raises exception. `box.cfg.modulename.key` is also updated. Direct changes to box.cfg is prohibited (or simple ignored).
