@@ -1,6 +1,3 @@
-Example
-=======
-
 ## Configuration file example
 
 appconfig.lua:
