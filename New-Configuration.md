@@ -58,7 +58,7 @@ return {
 **Configuration file is optional!**
 
 Configuration structure strongly corresponds to modules hierarchy.
-
+All Tarantool modules has `box` prefix (e.g. `box.db`, `box.iproto`, `box.queue`, `box.http`, `box.shard`).
 
 ## Starting server (regular way)
 
