@@ -171,3 +171,18 @@ end
 
 ms:close()
 ```
+
+## Клиент HTTP
+
+```lua
+
+function http_request(request)
+    local s = box.rawsocket('PF_INET', 'SOCK_STREAM', 'tcp')
+    s:connect('mail.ru', 80)
+    s:write(request)
+    local header = s:readline(4096, { "\r\n\r\n", "\n\n" })
+    header = parse_header(header)
+    local body = s:read(header['content-length'])
+    return body, header
+end
+```
