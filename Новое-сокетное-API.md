@@ -145,3 +145,29 @@ s = box.rawsocket(domain, type, protocol)
 Позволяет отправлять и принимать датаграммы с использованием системных вызовов `man 3 recv` и `man 3 send`.
 Метод `s:send` возвращает `true` или `false` в случае успеха или ошибки.
 Метод `s:recv` возвращает полученные данные в случае успеха и `nil` в случае ошибки.
+
+# Пример
+
+## Echo-server
+
+```lua
+
+local ms = box.rawsocket('PF_INET', 'SOCK_STREAM', 'tcp')
+ms:nonblock(true)
+ms:bind('127.0.0.1', 8080)
+ms:listen(128)
+while ms:readable() do
+  local client = ms:accept()
+  client:nonblock(true)
+  box.fiber.wrap(
+    function(client)
+      local request = client:readline(512, { "\n" })
+      client:shutdown('READ')
+      client:write(request)
+      client:close()
+    end,
+    client)
+end
+
+ms:close()
+```
