@@ -1,8 +1,32 @@
+## Резолвинг адресов `box.socket.dns(host, port[, timeout][, hints ])`
+
+Возвращает табличку вида:
+
+```lua
+{
+  { host, port, family, socktype, protocol },
+  { host, port, family, socktype, protocol },
+  ...
+}
+
+```
+
+где `hints` - табличка со следующими возможными полями:
+
+`family` - семейство протоколов (строковая константа AF_INET, AF_UNIX, итп)
+`type` - тип сокета (строковая константа SOCK_STREAM, SOCK_DGRAM итп)
+`protocol` - название протокола (строковая константа: tcp, ip, итп)
+`flags` - таблица список флагов (строковые константы: AI_*)
+
+## Высокоуровневый коннект `box.socket.tcp_connect(host, port[, timeout][, hints])`
+
+Выполняет DNS-преобразование и создает сокет присоединенный к указанному порту и хосту. Возвращает новый 
+
 ## Создание сокета
 
 ```lua
 
-s = box.rawsocket(domain, type, protocol)
+s = box.socket(domain, type, protocol)
 
 ```
 Домен, тип, протокол - **текстовые** константы аналогичные описанию `man 2 socket`, а так же в файле `/etc/protocols`
@@ -16,6 +40,10 @@ s = box.rawsocket(domain, type, protocol)
 ## `s:errno()`, `s:error()`
 
 Код и текст последней ошибки, связанной с сокетом.
+
+## `s:sysconnect(host, port)`
+
+Осуществляет коннект к хосту с указанным адресом. `host`, `port` - обязаны быть низкоуровневым адресом (IPv4, IPv6 или UNIX Path).
 
 ## `s:connect(host, port[, timeout])`
 
