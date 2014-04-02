@@ -1,4 +1,10 @@
-## Резолвинг адресов `box.socket.dns(host, port[, timeout][, hints ])`
+## Резолвинг адресов
+
+```lua
+
+box.socket.dns(host, port[, timeout][, hints ])
+
+```
 
 Возвращает табличку вида:
 
