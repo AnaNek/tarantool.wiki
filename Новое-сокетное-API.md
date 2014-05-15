@@ -1,8 +1,20 @@
+## box.errno
+
+Пакет содержит набор для работы с `(7) errno.h` из lua.
+
+содержит следующие функции и методы:
+
+* `box.errno()` - возвращает/устанавливает код последней ошибки
+* `box.errno.E*` - содержит константы, соответствующие кодам ошибок из `(7) errno.h` (например `box.errno.EBUSY`)
+* `box.errno.strerror(code)` - возвращает строковое описание ошибки по ее коду
+
+
+
 ## Резолвинг адресов
 
 ```lua
 
-box.socket.dns(host, port[, timeout][, hints ])
+box.socket.getaddrinfo(host, port[, timeout][, hints ])
 
 ```
 
@@ -24,25 +36,10 @@ box.socket.dns(host, port[, timeout][, hints ])
 `protocol` - название протокола (строковая константа: tcp, ip, итп)
 `flags` - таблица список флагов (строковые константы: AI_*)
 
-## Высокоуровневый коннект
+Любой элемент таблички можно использовать для создания нового сокета.
 
-```lua
-box.socket.tcp_connect(host, port[, timeout])
-```
-
-Выполняет DNS-преобразование и создает сокет присоединенный к указанному порту и хосту. Возвращает новый сокет или `nil` в случае ошибки.
-
-## Высокоуровневый `tcp` сервер
-
-```lua
-box.socket.tcp_server(host, port[, timeout][, opts])
-```
-
-Выполняет DNS-преобразование (по необходимости) и создает tcp-сервер.
-Возможные опции:
-
-* `backlog` - параметр, передаваемый listen
-
+Возвращает таблицу с результатами, либо `nil` в случае ошибки.
+Код ошибки можно определить используя `box.errno()`
 
 ## Создание сокета
 
@@ -55,7 +52,8 @@ s = box.socket(domain, type, protocol)
 
 Возвращает объект-сокет, либо nil в случае ошибки.
 
-В случае ошибки код и текстовое описание ошибки можно получить используя вызовы: `box.rawsocket:errno()` и `box.rawsocket:error()`
+В случае ошибки код и текстовое описание ошибки можно получить используя вызовы:
+`box.socket:errno()` и `box.socket:error()`
 
 Все остальные операции с сокетами осуществляются при помощи методов:
 
@@ -67,21 +65,10 @@ s = box.socket(domain, type, protocol)
 
 Осуществляет коннект к хосту с указанным адресом. `host`, `port` - обязаны быть низкоуровневым адресом (IPv4, IPv6 или UNIX Path).
 
-## `s:connect(host, port[, timeout])`
-
-Осуществляет коннект с указанным адресом. Осуществляет DNS преобразование аргумента `host` в адрес. В связи с этим действием принимает опциональный аргумент - `timeout`.
-
-Особенности:
-
-* В случае, если `host` содержит в себе строку `unix/`, то это означает что используется UNIX socket. Переменная `port` при этом используется как путь в файловой системе, определяющий UNIX-сокет (сделано по аналогии с `AnyEvent::Socket`, а так же нашими плагинами `pg` и `mysql`). В данном случае фукнция не делает переключений на другие файберы.
-* Если хост содержит в себе строку с IPv4 адресом (`x.x.x.x`), то DNS преобразование так же не осуществляется, переключений на другие файберы не производится.
-* В остальных случаях производится обычный DNS-резолвинг (см. `man getaddrinfo`) и одновременно с этим резолвингом производится переключение на другие файберы.
-* Возвращает `true` или `false` в случае успеха или ошибки, поэтому доступен синтаксис вида:
-
 ```lua
   local s = box.rawsocket('PF_INET', 'SOCK_STREAM', 'tcp')
-  if not s:connect('mail.ru', 80) then
-     error("Can't connect to server 'mail.ru': " .. s:error())
+  if not s:connect('127.0.0.1', 80) then
+     error("Can't connect to server '127.0.0.1:80': " .. s:error())
   end
   s:write("HEAD / HTTP/1.1\r\nHost: mail.ru\r\nConnection: close\r\n\r\n")
   return s:readline({ "\r\n\r\n", "\n\n" })
@@ -143,6 +130,10 @@ s = box.socket(domain, type, protocol)
 
 Блокирует текущий файбер до того момента пока сокет не станет доступным для записи (либо до тех пор пока таймаут не истечет). Возвращает `true` в случае, если сокет доступен для записи, `false` в случае, если произошел таймаут или ошибка сокета.
 
+## `s:wait([timeout])`
+
+Блокирует текущий файбер до тех пор пока сокет не станет доступным для записи или чтения. Возвращает строку `R`, `W`, `RW` - описывающую состояние сокета или `nil` в случае таймаута.
+
 ## `s:read([len[, timeout]])`
 
 Надстройка над методом `s:sysread()`
@@ -202,7 +193,7 @@ s = box.socket(domain, type, protocol)
 
 ```lua
 
-local ms = box.rawsocket('PF_INET', 'SOCK_STREAM', 'tcp')
+local ms = box.socket('PF_INET', 'SOCK_STREAM', 'tcp')
 ms:nonblock(true)
 ms:bind('127.0.0.1', 8080)
 ms:listen(128)
@@ -227,8 +218,8 @@ ms:close()
 ```lua
 
 function http_request(request)
-    local s = box.rawsocket('PF_INET', 'SOCK_STREAM', 'tcp')
-    s:connect('mail.ru', 80)
+    local s = box.socket('PF_INET', 'SOCK_STREAM', 'tcp')
+    s:sysconnect('127.0.0.1', 80)
     s:write(request)
     local header = s:readline(4096, { "\r\n\r\n", "\n\n" })
     header = parse_header(header)
