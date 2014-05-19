@@ -229,7 +229,7 @@ end
 
 function tcp_connect(host, port)
 	local ainfo =
-		 box.socket.getaddrinfo(host, port, nil, { protocol = 'tcp })
+		 box.socket.getaddrinfo(host, port, nil, { protocol = 'tcp' })
 	if ainfo == nil then
 		error( box.errno.strerror(box.errno()) )
 	end
