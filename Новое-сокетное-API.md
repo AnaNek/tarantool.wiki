@@ -22,8 +22,8 @@ box.socket.getaddrinfo(host, port[, timeout][, hints ])
 
 ```lua
 {
-  { host, port, family, socktype, protocol },
-  { host, port, family, socktype, protocol },
+  { host = '127.0.0.1', port = 8080, family = 'AF_INET', type = 'SOCK_STREAM', protocol = 'tcp' },
+  { host = '::1', port = 8080, family = 'AF_INET6', type = 'SOCK_STREAM', protocol = 'tcp' },
   ...
 }
 
@@ -53,11 +53,20 @@ s = box.socket(domain, type, protocol)
 Возвращает объект-сокет, либо nil в случае ошибки.
 
 В случае ошибки код и текстовое описание ошибки можно получить используя вызовы:
-`box.socket:errno()` и `box.socket:error()`
+`box.socket:errno()` и `box.socket:errstr()`
+
+Пример
+
+```lua
+
+local socket = box.socket('AF_INET', 'SOCK_STREAM', 'tcp')
+
+```
+
 
 Все остальные операции с сокетами осуществляются при помощи методов:
 
-## `s:errno()`, `s:error()`
+## `s:errno()`, `s:errstr()`
 
 Код и текст последней ошибки, связанной с сокетом.
 
@@ -66,12 +75,14 @@ s = box.socket(domain, type, protocol)
 Осуществляет коннект к хосту с указанным адресом. `host`, `port` - обязаны быть низкоуровневым адресом (IPv4, IPv6 или UNIX Path).
 
 ```lua
-  local s = box.rawsocket('PF_INET', 'SOCK_STREAM', 'tcp')
-  if not s:connect('127.0.0.1', 80) then
-     error("Can't connect to server '127.0.0.1:80': " .. s:error())
+
+  local s = box.socket('PF_INET', 'SOCK_STREAM', 'tcp')
+  if not s:sysconnect('127.0.0.1', 80) then
+     error("Can't connect to server '127.0.0.1:80': " .. s:errstr())
   end
   s:write("HEAD / HTTP/1.1\r\nHost: mail.ru\r\nConnection: close\r\n\r\n")
   return s:readline({ "\r\n\r\n", "\n\n" })
+
 ```
 
 ## `s:sysread(count)`
@@ -79,10 +90,32 @@ s = box.socket(domain, type, protocol)
 Низкоуровневое чтение (системный вызов). Возвращает строку (возможно пустую) с прочитанными данными.
 В случае ошибки возвращает `nil`. Может заблокировать работу текущего потока в случае, если сокет не помечен, как "неблокирующий".
 
+```lua
+
+local data = s:sysread(4096)
+if data == nil then
+	error(s:errstr())
+end
+buf = buf .. data
+
+```
+
 ## `s:syswrite(sring)`
 
 Низкоуровневая запись. Возвращает длину реально записанных данных, либо `nil` в случае ошибки.
 Может заблокировать работу текущего потока, если сокет не помечен как "неблокирующий".
+
+
+```lua
+
+local sent = s:syswrite('Hello, world')
+if sent == nil then
+	error(s:errstr())
+end
+
+
+```
+
 
 ## `s:nonblock([flag])`
 
@@ -187,7 +220,52 @@ s = box.socket(domain, type, protocol)
 Метод `s:send` возвращает `true` или `false` в случае успеха или ошибки.
 Метод `s:recv` возвращает полученные данные в случае успеха и `nil` в случае ошибки.
 
-# Пример
+# Примеры
+
+## tcp-коннектор
+
+
+```lua
+
+function tcp_connect(host, port)
+	local ainfo =
+		 box.socket.getaddrinfo(host, port, nil, { protocol = 'tcp })
+	if ainfo == nil then
+		error( box.errno.strerror(box.errno()) )
+	end
+	for i, a in pairs(ainfo) do
+		local s = box.socket(a.family, a.type, a.protocol)
+		if s == nil then
+			error( box.errno.strerror(box.errno()) )
+		end
+
+		s:nonblock(true)
+
+		if s:sysconnect(a.host, a.port) then
+			return s
+		end
+	end
+
+	error("Can't connect to " .. host .. ":" .. port)
+end
+
+
+```
+
+## Клиент HTTP
+
+```lua
+
+function http_request(host, port, request)
+    local s = tcp_connect(host, port)
+    s:write(request)
+    local header = s:readline(4096, { "\r\n\r\n", "\n\n" })
+    header = parse_header(header)
+    local body = s:read(header['content-length'])
+    return body, header
+end
+
+```
 
 ## Echo-server
 
@@ -211,19 +289,6 @@ while ms:readable() do
 end
 
 ms:close()
+
 ```
 
-## Клиент HTTP
-
-```lua
-
-function http_request(request)
-    local s = box.socket('PF_INET', 'SOCK_STREAM', 'tcp')
-    s:sysconnect('127.0.0.1', 80)
-    s:write(request)
-    local header = s:readline(4096, { "\r\n\r\n", "\n\n" })
-    header = parse_header(header)
-    local body = s:read(header['content-length'])
-    return body, header
-end
-```
