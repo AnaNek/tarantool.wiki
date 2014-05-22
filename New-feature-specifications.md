@@ -3,21 +3,20 @@
 
   - [[Modularization 1.6]]
   - [[Lua Modularization 1.6]]
-  - [Console Client](Консолька) - currently in Russian
 
 ## Prototyped
 
-  - [[Tarantool/Proxy]] (mostly)
+  - [[Tarantool/Proxy]]
   - [[JavaScript]] 
 
 ## Proposals and Ideas
 
+  - [[New-Configuration]]
   - [[New Test System (ru)]] - currently in Russian
-  - [[Disk Store Architecture v1]]
   - [[R-Tree Index]]
   - [[Brokers-ru]]
-  - [[New-Configuration]]
   - Fiber Join and Fiber Mailboxes [[fibers-(ru)]]
+  - [Console Client](Консолька) - currently in Russian
 
 ## Implemented
 
@@ -29,3 +28,4 @@
   - [[box.net.sql-(ru)]]
   - [[Tarantar]]
   - [[sophia-lua-bindings-(stable)]]
+  - [[Disk Store Architecture v1]] (partially implemented)
