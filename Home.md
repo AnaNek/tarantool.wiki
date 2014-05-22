@@ -7,7 +7,7 @@
 The bits:
 
 * [[FAQ]]
-* [[**1.6 state **|http://github.com/tarantool/tarantool/issues/306]]
+* [**1.6 state**](http://github.com/tarantool/tarantool/issues/306)
 * [[ChangeLog]]
 * Developer information
   - [**Tarantool 1.6**](wiki/New-feature-specifications#1.6)
