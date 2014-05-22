@@ -7,6 +7,7 @@
 The bits:
 
 * [[FAQ]]
+* [[1.6 (master) state supertask|issues/306]]
 * [[ChangeLog]]
 * Developer information
   - [**Tarantool 1.6**](wiki/New-feature-specifications#1.6)
