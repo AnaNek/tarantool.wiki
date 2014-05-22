@@ -20,13 +20,15 @@
 
 ## Implemented
 
+  - [Новое-сокетное-API](New Socket API) - currently in Russian
   - [[Lua-API-1.6-(ru)]] - currently in Russian
   - [[Binary Protocol v1.6]]
   - [[System Spaces v2]]
-  - [[UPDATE request implementation (ropes)]]
+  - [[Инициализация-1.6]] 
   - [[Plugin API]]
+  - [[Disk Store Architecture v1]] (partially implemented)
   - [[box.net.sql-(ru)]]
   - [[Tarantar]]
   - [[sophia-lua-bindings-(stable)]]
-  - [[Disk Store Architecture v1]] (partially implemented)
-  - [[Инициализация-1.6]] 
+  - [[UPDATE request implementation (ropes)]]
+
