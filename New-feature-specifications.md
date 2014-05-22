@@ -17,7 +17,7 @@
   - [[Brokers-ru]]
   - Fiber Join and Fiber Mailboxes [[fibers-(ru)]]
   - [Console Client](Консолька) - currently in Russian
-  - [API над GEO](GEO Indexes) - currently in Russian
+  - [GEO Indexes](API над GEO) - currently in Russian
 
 ## Implemented
 
