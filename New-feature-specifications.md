@@ -1,8 +1,9 @@
 ## Work in Progress (Tarantool 1.6)
 <a name="1.6"></a>
 
-  - [[Modularization 1.6]]
+  - [[Source Modularization 1.6]]
   - [[Lua Modularization 1.6]]
+  - [[New-Configuration]]
 
 ## Prototyped
 
@@ -11,13 +12,11 @@
 
 ## Proposals and Ideas
 
-  - [[New-Configuration]]
   - [[New Test System (ru)]] - currently in Russian
-  - [[R-Tree Index]]
+  - [GEO Indexes](API над GEO) - currently in Russian
   - [[Brokers-ru]]
   - Fiber Join and Fiber Mailboxes [[fibers-(ru)]]
   - [Console Client](Консолька) - currently in Russian
-  - [GEO Indexes](API над GEO) - currently in Russian
 
 ## Implemented
 
@@ -30,3 +29,4 @@
   - [[Tarantar]]
   - [[sophia-lua-bindings-(stable)]]
   - [[Disk Store Architecture v1]] (partially implemented)
+  - [[Инициализация-1.6]] 
