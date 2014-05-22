@@ -20,7 +20,7 @@
 
 ## Implemented
 
-  - [Новое-сокетное-API](New Socket API) - currently in Russian
+  - [New Socket API](Новое-сокетное-API) - currently in Russian
   - [[Lua-API-1.6-(ru)]] - currently in Russian
   - [[Binary Protocol v1.6]]
   - [[System Spaces v2]]
