@@ -1,10 +1,8 @@
 ## Work in Progress (Tarantool 1.6)
 <a name="1.6"></a>
 
-  - [[Binary Protocol v1.6]]
   - [[Modularization 1.6]]
   - [[Lua Modularization 1.6]]
-  - [[Lua-API-1.6-(ru)]] - currently in Russian
   - [Console Client](Консолька) - currently in Russian
 
 ## Prototyped
@@ -23,6 +21,8 @@
 
 ## Implemented
 
+  - [[Lua-API-1.6-(ru)]] - currently in Russian
+  - [[Binary Protocol v1.6]]
   - [[System Spaces v2]]
   - [[UPDATE request implementation (ropes)]]
   - [[Plugin API]]
