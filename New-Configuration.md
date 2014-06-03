@@ -3,8 +3,8 @@
 appconfig.lua:
 
 ```
-return {
-    box = {
+box.cfg {
+   app { -- application-server specific settings
         username = name;
         workdir = dir;
         pid_file = pid_file;
@@ -13,44 +13,50 @@ return {
         logger_nonblock = true;
         coredump = true/false;
         custom_proc_title = ?;
-        db = {
-            replication_source =;
-            too_long_threshold =;
-            memtx = {
-                slab_alloc_arena = ;
-                slab_alloc_minimal= ;
-                slab_alloc_factor = ;
-            };
-            wal =  {
-                mode = snap_dir = ;
-                fsync_delay = ;
-                rows_per_wal = ;
-                panic_on_error = ;
-                rescan_delay = ;
-                snap_io_rate_limit = ;
-           };           
+    },
+
+    box = { -- database settings
+        cluster = {
+            remote = {
+                'tcp://10.10.10.1:3301',
+                'tcp://10.10.10.2:3301'
+            }
+        }
+        too_long_threshold =;
+        memtx = {
+            slab_alloc_arena = ;
+            slab_alloc_minimal= ;
+            slab_alloc_factor = ;
+        };
+        wal =  {
+            mode = snap_dir = ;
+            fsync_delay = ;
+            rows_per_wal = ;
+            panic_on_error = ;
+            rescan_delay = ;
+            snap_io_rate_limit = ;
+           };
             -- note: local_hot_standby is gone, it's always on
         };
-        iproto = {
-            listen = {
-                'tcp://localhost:3313/',
-                'unix://tmp/tarantool-3313.sock',
-            }
-        };
-        admin = {
-            listen = {
-                'unix://tmp/tarantool-admin.sock',
-            }
-        };
-        mymodname = {
-        
-        };
-        
-        myapp = {
-        };
-        
-        someothermod = {
-        };
+    };
+
+    mymodname = { -- settings for mymodname
+    };
+
+    myapp = { -- settings for myapp
+    };
+
+    iproto = {
+        listen = {
+            'tcp://localhost:3313/',
+            'unix://tmp/tarantool-3313.sock',
+        }
+    };
+
+    admin = {
+        listen = {
+            'unix://tmp/tarantool-admin.sock',
+        }
     };
 }
 ```
