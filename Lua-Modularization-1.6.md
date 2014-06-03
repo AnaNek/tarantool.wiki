@@ -35,33 +35,89 @@ If you are making a new Lua module please control that it do not use global vari
 
 ## List of Changes
 
-Modularization:
+### Module `box`
 
-* `box.fiber` -> `require('box.fiber')`
-* `box.ipc` => `require('box.ipc')`
-* `box.socket` => `require('box.socket')`
-* `box.session` = `require('box.session')`
-* `box` => allow both global variable and `require('box')`
-* `box.cjson` => `require('json')` && `require('cjson')`
-* `bit` => `require('bit')` - just remove the global variable
-* `yaml` => `require('yaml')`
-* `msgpack` => `require('msgpack')`
-* `box.net.box` => `require('box.net.box')`
+* Most internal methods were hidden from the user (try to type 'box' in console).
+* All non-database related stuffed splitted to modules (see below).
 
-Global variables for these modules MUST be removed.
+### Module `fiber`
 
-Done:
-* `box.net.sql` => `require('box.net.sql')`
-* `box.net.mysql` => `require('box.net.mysql')`
-* `box.net.pgsql` => `require('box.net.pgsql')`
+* box.fiber => fiber = require('fiber')
+* box.ipc => merged into fiber module
+* box.ipc.channel() => fiber = require('fiber'); fiber.channel()
+* box.time() => fiber = require('fiber'); fiber.time()
+* box.time64() => fiber = require('fiber'); fiber.time64()
 
-New modules:
+See also https://github.com/tarantool/tarantool/issues/309 proposal.
 
-* `box.uuid()` -> `require('digest').uuid()`
-* `box.uuid_hex()` -> `require('digest').uuid_hex()`
+### Module `session`
+
+* box.session     => require('session')
+
+See also https://github.com/tarantool/tarantool/issues/309 proposal.
+
+### Module `socket`
+
+* box.socket      => require('socket')
+
+### Module `errno`
+
+* box.errno       => require('errno')
+
+### Module `errinj`
+
+* box.errinj => require('errinj')
+
+### Module `error`
+
+WIP, see https://github.com/tarantool/tarantool/issues/318 proposal.
+
+### Module `digest`
+
+* box.digest      =>  require('digest')
+
+### Module `uuid`
+
+* box.uuid() => uuid = require('uuid'); uuid.bin() or uuid()
+* box.uuid_hex() => uuid = require('uuid'); uuid.hex()
+
+### Module `pickle`
+
+Based on former box.pack/box.unpack functions.
+See https://github.com/tarantool/tarantool/issues/130 proposal.
+
+### Module `json`
+
+* box.cjson       => json = require('json') <!-- cjson replaced with json
+
+### Module `yaml` (NEW)
+
+* yaml            => require('yaml')
+
+See also https://github.com/tarantool/tarantool/issues/319.
+
+### Module `msgpack`
+
+msgpack         => require('msgpack')
+
+### Module `pg`, `mysql`, `sql`
+
+See https://github.com/tarantool/tarantool/issues/324 proposal.
+
+### Module `box.net.box`
+
+See https://github.com/tarantool/tarantool/issues/325 proposal.
+
+### Other
+
+* box.dostring() => dostring()
+* box.coredump() => coredump() - see https://github.com/tarantool/tarantool/issues/326 ticket.
+
 
 [require]: http://www.lua.org/manual/5.2/manual.html#pdf-require
 [modules]: http://lua-users.org/wiki/ModulesTutorial
+
+## Discussion
 
 @kostja: 
 
