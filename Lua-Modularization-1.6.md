@@ -38,7 +38,7 @@ If you are making a new Lua module please control that it do not use global vari
 ### Module `box`
 
 * Most internal methods were hidden from the user (try to type 'box' in console).
-* All non-database related stuffed splitted to modules (see below).
+* All non-database related stuffed converted to modules (see below).
 
 ### Module `fiber`
 
