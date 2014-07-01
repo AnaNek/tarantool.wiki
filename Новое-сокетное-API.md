@@ -53,7 +53,7 @@ s = box.socket(domain, type, protocol)
 Возвращает объект-сокет, либо nil в случае ошибки.
 
 В случае ошибки код и текстовое описание ошибки можно получить используя вызовы:
-`box.socket:errno()` и `box.socket:errstr()`
+`box.socket:errno()` и `box.socket:error()`
 
 Пример
 
@@ -66,7 +66,7 @@ local socket = box.socket('AF_INET', 'SOCK_STREAM', 'tcp')
 
 Все остальные операции с сокетами осуществляются при помощи методов:
 
-## `s:errno()`, `s:errstr()`
+## `s:errno()`, `s:error()`
 
 Код и текст последней ошибки, связанной с сокетом.
 
@@ -78,7 +78,7 @@ local socket = box.socket('AF_INET', 'SOCK_STREAM', 'tcp')
 
   local s = box.socket('PF_INET', 'SOCK_STREAM', 'tcp')
   if not s:sysconnect('127.0.0.1', 80) then
-     error("Can't connect to server '127.0.0.1:80': " .. s:errstr())
+     error("Can't connect to server '127.0.0.1:80': " .. s:error())
   end
   s:write("HEAD / HTTP/1.1\r\nHost: mail.ru\r\nConnection: close\r\n\r\n")
   return s:readline({ "\r\n\r\n", "\n\n" })
@@ -94,7 +94,7 @@ local socket = box.socket('AF_INET', 'SOCK_STREAM', 'tcp')
 
 local data = s:sysread(4096)
 if data == nil then
-	error(s:errstr())
+	error(s:error())
 end
 buf = buf .. data
 
@@ -110,7 +110,7 @@ buf = buf .. data
 
 local sent = s:syswrite('Hello, world')
 if sent == nil then
-	error(s:errstr())
+	error(s:error())
 end
 
 
@@ -292,3 +292,15 @@ ms:close()
 
 ```
 
+## tcp коннектор
+
+На базе вышеприведенных функций написана функция `box.socket.tcp_connect`.
+
+```lua
+
+local socket = box.socket.tcp_connect(host, port, timeout)
+
+```
+
+Функция выполняет DNS преобразование переданных `host`, `port` и устанавливает соединение.
+Так же как и в других случаях, если `host` содержит строку `unix/`, то `port` должен содержать путь к UNIX-сокету.
