@@ -4,24 +4,19 @@ appconfig.lua:
 
 ```
 box.cfg {
-   app { -- application-server specific settings
-        username = name;
-        workdir = dir;
-        pid_file = pid_file;
-        logger = logger;
-        log_level = ...;
-        logger_nonblock = true;
-        coredump = true/false;
-        custom_proc_title = ?;
-    },
+    username = name;
+    workdir = dir;
+    pid_file = pid_file;
+    logger = logger;
+    log_level = ...;
+    logger_nonblock = true;
+    coredump = true/false;
+    custom_proc_title = ?
+    background=true/false
+    
+    replication={'tcp://192.168.1.1', ...}
 
-    box = { -- database settings
-        cluster = {
-            remote = {
-                'tcp://10.10.10.1:3301',
-                'tcp://10.10.10.2:3301'
-            }
-        }
+    listen={"msgpack://...", "
         too_long_threshold =;
         memtx = {
             slab_alloc_arena = ;
@@ -30,12 +25,12 @@ box.cfg {
         };
         wal =  {
             mode = snap_dir = ;
-            fsync_delay = ;
-            rows_per_wal = ;
+            rowsl = ;
             panic_on_error = ;
             rescan_delay = ;
-            snap_io_rate_limit = ;
+            io_rate_limit = ;
            };
+         snapshot=
             -- note: local_hot_standby is gone, it's always on
         };
     };
