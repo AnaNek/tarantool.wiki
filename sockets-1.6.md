@@ -1,16 +1,15 @@
 ## box.errno
+A list of error codes from `(7) errno.h` exported to Lua.
 
-Пакет содержит набор для работы с `(7) errno.h` из lua.
+Methods:
 
-содержит следующие функции и методы:
-
-* `box.errno()` - возвращает/устанавливает код последней ошибки
-* `box.errno.E*` - содержит константы, соответствующие кодам ошибок из `(7) errno.h` (например `box.errno.EBUSY`)
-* `box.errno.strerror(code)` - возвращает строковое описание ошибки по ее коду
-
+* `box.errno()` - last errno
+* `box.errno.E*` - error codes from `(7) errno.h` (for example, `box.errno.EBUSY`)
+* `box.errno.strerror(code)` - returns string error description based on error code
 
 
-## Резолвинг адресов
+
+## Domain Name Resolution
 
 ```lua
 
@@ -18,7 +17,7 @@ box.socket.getaddrinfo(host, port[, timeout][, hints ])
 
 ```
 
-Возвращает табличку вида:
+Returns an array with hosts, e.g.:
 
 ```lua
 {
@@ -29,17 +28,17 @@ box.socket.getaddrinfo(host, port[, timeout][, hints ])
 
 ```
 
-где `hints` - табличка со следующими возможными полями:
+Optional `hints` argument is a Lua table with one of several of the hints below:
 
-`family` - семейство протоколов (строковая константа AF_INET, AF_UNIX, итп)
-`type` - тип сокета (строковая константа SOCK_STREAM, SOCK_DGRAM итп)
-`protocol` - название протокола (строковая константа: tcp, ip, итп)
-`flags` - таблица список флагов (строковые константы: AI_*)
+`family` - protocol family (a string such as  'AF_INET', 'AF_UNIX', etc)
+`type` - socket type (string, 'SOCK_STREAM', 'SOCK_DGRAM', etc)
+`protocol` - protocol name (string, 'tcp', 'ip', etc)
+`flags` - a table with flags (strings in AI_* family)
 
-Любой элемент таблички можно использовать для создания нового сокета.
+Any value of the returned array can be used to create a socket.
 
-Возвращает таблицу с результатами, либо `nil` в случае ошибки.
-Код ошибки можно определить используя `box.errno()`
+In case of error, returns n `nil`. Use `box.errno()` to find out
+more about the occurred error.
 
 ## Создание сокета
 
