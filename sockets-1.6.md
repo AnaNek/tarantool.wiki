@@ -7,8 +7,6 @@ Methods:
 * `box.errno.E*` - error codes from `(7) errno.h` (for example, `box.errno.EBUSY`)
 * `box.errno.strerror(code)` - returns string error description based on error code
 
-
-
 ## Domain Name Resolution
 
 ```lua
@@ -30,10 +28,10 @@ Returns an array with hosts, e.g.:
 
 Optional `hints` argument is a Lua table with one of several of the hints below:
 
-`family` - protocol family (a string such as  'AF_INET', 'AF_UNIX', etc)
-`type` - socket type (string, 'SOCK_STREAM', 'SOCK_DGRAM', etc)
-`protocol` - protocol name (string, 'tcp', 'ip', etc)
-`flags` - a table with flags (strings in AI_* family)
+ `family` - protocol family (a string such as  'AF_INET', 'AF_UNIX', etc)
+ `type` - socket type (string, 'SOCK_STREAM', 'SOCK_DGRAM', etc)
+ `protocol` - protocol name (string, 'tcp', 'ip', etc)
+ `flags` - a table with flags (strings in AI_* family)
 
 Any value of the returned array can be used to create a socket.
 
