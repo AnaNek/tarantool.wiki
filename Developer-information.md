@@ -1,4 +1,4 @@
-* [[New feature specifications]]
+*** [[New feature specifications]]**
 * [[What's in a good specification]]
 * [[Code review procedure guidelines - checklist]] 
 * [[How to debug core dump of stripped tarantool]]
