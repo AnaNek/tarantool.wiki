@@ -19,7 +19,6 @@
   - [[Lua-API-1.6)]]
   - [[System Spaces v2]]
   - [[Plugin API]]
-  - [[Disk Store Architecture v1]] (partially implemented)
   - [[box.net.sql]]
   
 ## 1.5
