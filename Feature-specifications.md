@@ -1,27 +1,23 @@
-## Work in Progress
+## Proposals and Ideas
 
+  - [[New Test System (ru)]]
+  - [GEO Indexes](GEO API)
+  - [[Brokers-ru]]
+  - Fiber Join and Fiber Mailboxes [[fibers-(ru)]]
   - [[Source Modularization 1.6]]
+  - [Console Client](Interactive console)
 
 ## Prototyped
 
   - [[Tarantool/Proxy]]
   - [[JavaScript]] 
 
-## Proposals and Ideas
-
-  - [[New Test System (ru)]] - currently in Russian
-  - [GEO Indexes](API над GEO) - currently in Russian
-  - [[Brokers-ru]]
-  - Fiber Join and Fiber Mailboxes [[fibers-(ru)]]
-  - [Console Client](Консолька) - currently in Russian
-
 ## Implemented
 
 ### 1.6
-  - (A new binary protocol)[[Binary protocol 1.6]]
-  - [New Socket API](Новое-сокетное-API) - currently in Russian
-  - [[Lua-API-1.6-(ru)]] - currently in Russian
-  - [[Binary Protocol v1.6]]
+  - [Binary protocol v1.6](A new binary protocol)
+  - [New Socket API](Новое-сокетное-API)
+  - [[Lua-API-1.6-(ru)]]
   - [[System Spaces v2]]
   - [[Инициализация-1.6]] 
   - [[Plugin API]]
