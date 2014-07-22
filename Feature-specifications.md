@@ -1,9 +1,8 @@
 ## Proposals and Ideas
 
-  - [[New Test System (ru)]]
   - [GEO Indexes](GEO API)
-  - [[Brokers-ru]]
-  - Fiber Join and Fiber Mailboxes [[fibers-(ru)]]
+  - [[Brokers]]
+  - [[New fiber API]]
   - [[Source Modularization 1.6]]
   - [Console Client](Interactive console)
 
