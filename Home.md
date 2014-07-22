@@ -9,6 +9,7 @@ The bits:
 * [[FAQ]]
 * [[ChangeLog]]
 * [[Developer information]]
+* [[Python example]]
 
 
 
