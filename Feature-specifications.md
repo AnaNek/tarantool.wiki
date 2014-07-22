@@ -14,7 +14,7 @@
 ## Implemented
 
 ### 1.6
-  - [Binary protocol v1.6](A new binary protocol)
+  - [A new binary protocol](Binary protocol v1.6)
   - [[New Socket API]]
   - [[Lua-API-1.6)]]
   - [[System Spaces v2]]
