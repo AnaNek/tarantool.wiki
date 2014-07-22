@@ -2,7 +2,7 @@
 
   - [GEO Indexes](GEO API)
   - [[Brokers]]
-  - [[New fiber API]]
+  - [New fiber API](Fiber JOIN and fiber mailboxes)
   - [[Source Modularization 1.6]]
   - [Console Client](Interactive console)
 
