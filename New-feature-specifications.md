@@ -2,8 +2,6 @@
 <a name="1.6"></a>
 
   - [[Source Modularization 1.6]]
-  - [[Lua Modularization 1.6]]
-  - [[New-Configuration]]
 
 ## Prototyped
 
