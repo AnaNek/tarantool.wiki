@@ -8,11 +8,7 @@ The bits:
 
 * [[FAQ]]
 * [[ChangeLog]]
-* Developer information
-  - [**Tarantool 1.6**](wiki/New-feature-specifications#1.6)
-  - [[What's in a good specification]]
-  - [[Code review procedure guidelines - checklist]] 
-  - [[New feature specifications]]
+* [[Developer information]]
 * [[How to debug core dump of stripped tarantool]]
 
 
