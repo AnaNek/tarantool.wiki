@@ -31,3 +31,5 @@
   - [[sophia-lua-bindings-(stable)]]
   - [[UPDATE request implementation (ropes)]]
   
+## 1.5
+  - A new update algorithm
