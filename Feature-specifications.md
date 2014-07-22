@@ -5,6 +5,8 @@
   - [Fiber JOIN and mailboxes](New fiber API)
   - [[Source Modularization 1.6]]
   - [Console Client](Interactive console)
+  - [box.tuple TODO](Tuples TODO)
+  - [[Functional indexes]]
 
 ## Prototyped
 
@@ -15,7 +17,7 @@
 
 ### 1.6
   - [A new binary protocol](Binary protocol v1.6)
-  - [[New Socket API]]
+  - [New Socket API](sockets 1.6)
   - [[Lua-API-1.6)]]
   - [[System Spaces v2]]
   - [[Plugin API]]
@@ -24,5 +26,4 @@
 ## 1.5
   - [UPDATE request implementation (ropes)](A new update algorithm)
   - [[Tarantar]]
-  - [[sophia-lua-bindings-(stable)]]
-  - 
+  - [[sophia-lua-bindings-(stable)]] 
