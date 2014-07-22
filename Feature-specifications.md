@@ -1,5 +1,4 @@
-## Work in Progress (Tarantool 1.6)
-<a name="1.6"></a>
+## Work in Progress
 
   - [[Source Modularization 1.6]]
 
@@ -18,6 +17,8 @@
 
 ## Implemented
 
+### 1.6
+  - (A new binary protocol)[[Binary protocol 1.6)]]
   - [New Socket API](Новое-сокетное-API) - currently in Russian
   - [[Lua-API-1.6-(ru)]] - currently in Russian
   - [[Binary Protocol v1.6]]
@@ -29,4 +30,4 @@
   - [[Tarantar]]
   - [[sophia-lua-bindings-(stable)]]
   - [[UPDATE request implementation (ropes)]]
-
+  
