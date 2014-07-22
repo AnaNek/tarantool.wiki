@@ -1,4 +1,4 @@
-# Accessing SQL database management systems from Tarantool Lua
+# Accessing SQL databases from Tarantool Lua
 
 Tarantool supports a generic API to access external databases.
 A connector for a specific product can be implemented as aserver plug-in.
