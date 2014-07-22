@@ -9,6 +9,6 @@ The bits:
 * [[FAQ]]
 * [[ChangeLog]]
 * [[Developer information]]
-* [[How to debug core dump of stripped tarantool]]
+
 
 
