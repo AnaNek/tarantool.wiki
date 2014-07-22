@@ -18,8 +18,6 @@
 ### 1.6
   - [A new binary protocol](Binary protocol v1.6)
   - [New Socket API](sockets 1.6)
-  - [[Lua-API-1.6)]]
-  - [[System Spaces v2]]
   - [[Plugin API]]
   - [[box.net.sql]]
   
