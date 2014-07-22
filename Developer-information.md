@@ -3,3 +3,4 @@
 * [[Code review procedure guidelines - checklist]] 
 * [[New feature specifications]]
 * [[How to debug core dump of stripped tarantool]]
+* [[Automatic-RPM-DEB-Packages-module-building]]
