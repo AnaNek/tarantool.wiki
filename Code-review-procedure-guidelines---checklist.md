@@ -1,4 +1,4 @@
-* Coding style (we use Linux Kernel style, the rest is in the [http://tarantool.org/tarantool_developer_guide.html](developer manual))
+* Coding style (we use Linux Kernel style, the rest is in the [[http://tarantool.org/tarantool_developer_guide.html]](developer manual))
 * Specification (if there is none - have one created);
 * Task-specific tests:
    * patches for bugs should include a test case or explain in commit comments why it's not present
