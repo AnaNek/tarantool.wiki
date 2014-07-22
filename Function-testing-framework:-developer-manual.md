@@ -1,4 +1,3 @@
-# Tarantool Test framework (we will call it TT)
 ## Test Suite
 Набор тестов, которые лежат в одной папке, вместе с suite.ini. В свою очередь suite.ini это обычный ini-файл, состоящий из одной секции [default] и, в ней, набора полей:
 * `core`
