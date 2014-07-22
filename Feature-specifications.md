@@ -15,16 +15,15 @@
 
 ### 1.6
   - [Binary protocol v1.6](A new binary protocol)
-  - [New Socket API](Новое-сокетное-API)
-  - [[Lua-API-1.6-(ru)]]
+  - [[New Socket API]]
+  - [[Lua-API-1.6)]]
   - [[System Spaces v2]]
-  - [[Инициализация-1.6]] 
   - [[Plugin API]]
   - [[Disk Store Architecture v1]] (partially implemented)
-  - [[box.net.sql-(ru)]]
-  - [[Tarantar]]
-  - [[sophia-lua-bindings-(stable)]]
-  - [[UPDATE request implementation (ropes)]]
+  - [[box.net.sql]]
   
 ## 1.5
-  - A new update algorithm
+  - [UPDATE request implementation (ropes)](A new update algorithm)
+  - [[Tarantar]]
+  - [[sophia-lua-bindings-(stable)]]
+  - 
