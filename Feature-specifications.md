@@ -18,7 +18,7 @@
 ## Implemented
 
 ### 1.6
-  - (A new binary protocol)[[Binary protocol 1.6)]]
+  - (A new binary protocol)[[Binary protocol 1.6]]
   - [New Socket API](Новое-сокетное-API) - currently in Russian
   - [[Lua-API-1.6-(ru)]] - currently in Russian
   - [[Binary Protocol v1.6]]
