@@ -10,6 +10,6 @@ The bits:
 * [[ChangeLog]]
 * [[Developer information]]
 * [[Python example]]
-
+* [[Plugin API]]
 
 
