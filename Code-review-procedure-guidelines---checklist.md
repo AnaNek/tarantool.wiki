@@ -9,7 +9,7 @@
 * Code readability: concise, readable and reasonably commented;
 * Memory issues: leaks, access faults  (valgrind-enabled tests must pass);
 * Any other reasons to revise/correct the code before it goes to production (main);
-* Whenever you review/approve a bug, more or less formalized comment should be written at bugs.launchpad.net.
+* Whenever you review/approve a bug, more or less formalized comment should be written at http://github.com/tarantool/tarantool/issues.
 ***
 
 **P.S: it might NOT be your code but it will be your neck.**
