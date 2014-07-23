@@ -1,63 +1,87 @@
-# Работа с SQL-базами данных из хранимых процедур tarantool
+#### Accessing SQL databases from Tarantool Lua
 
-Tarantool поддерживает обобщенный способ доступа к разным базам данных. Собственно коннекторы к конкретным движкам БД реализуются при помощи плагинов. В настоящее время реализованы плагины для БД PostgreSQL и MySQL. Реализованные
-коннекторы используют стандартные библиотеки: libmysqlclient и libpq.
+This has wiki page has been documented in the manual,
+http://tarantool.org/doc/mpage/plugins.html
 
-# Описание API
+Tarantool supports a generic API to access external databases.
+A connector for a specific product can be implemented as aserver plug-in.
+At the time of writing, a PostgreSQL and MySQL drivers are implemented.
+These drivers use the standard libraries to access PostgreSQL and MySQL:
+libpq and libmysqlclient respectively.
 
-## Глобальные методы
+# The API
 
-### Соединение с БД (box.net.sql.connect)
+## Global methods
+
+### Connecting to the database (box.net.sql.connect)
 
 ```lua
   dbh = box.net.sql.connect(driver, host, port, user, password, database, cfg, ...)
 ```
 
-Принимает следующие параметры:
+The method accepts the following arguments:
 
-1. `driver` - драйвер коннектора (в настоящее время поддерживаются два варианта: `mysql` и `postgresql`
-1. `host`, `port`, `user`, `password`, `database` - доступы к БД. Для MySQL возможно так же подключение через UNIX-сокет. Для этого `host` должен иметь значение `unix/`, а `port` - быть полным путем к сокету в файловой системе. Для PostgreSQL работа через UNIX-сокеты пока не поддерживается.
-1. `cfg` - конфигурационные параметры коннектора. Представляют собой Lua-таблицу с настроечными значениями:
- * `raise` (значение по умолчанию - `true`) - указывает коннектору нужно ли выбрасывать исключения при ошибках
-1. `...` - далее идет список SQL запросов, которые коннектор должен выполнить сразу после создания соединения. Это могут быть настройки коннектора, установка переменных итп. Например директива `SET NAMES utf8` для MySQL.
+1. `driver` - the driver to use (either `mysql` or `postgresql`)
+1. `host`, `port`, `user`, `password`, `database` - connection properties.
+It is also possible to connect to MySQL via a UNIX socket. In that case,
+`host` must be set to `unix/` and `port` must provide a complete
+path to the socket on the file system.
+There is no UNIX socket support when connecting to PostgreSQL.
+1. `cfg` - this argument contains connector options. It is a Lua
+table with one or more of the following fields:
+ * `raise` (default: `true`) - whether or not the library should throw
+ a Lua error when a driver error happens.
+1. `...` - the optional variadic argument may contain a list of SQL queries,
+   which the driver runs right upon connect. These can be such settings as
+   assignments of local variables, transaction properties, etc.
+   For example, `SET NAMES utf8` in case of MySQL.
 
-Возвращает объект для работы с БД, либо выбрасывает исключение о невозможности установки соединения. В случае если исключения запрещены, возвращает `nil` и строку-описание ошибки.
+This method returns a database object which the rest of the API requires,
+or raises an error. In case `raise` is set to false, it returns `nil` and a
+string description of the error.
 
-## Методы коннектора
+## Database handle methods
 
-После того как соединение было установлено можно использовать следующие методы для доступа к БД:
+Once a connection is established, the following methods can be used
+to work with the database:
 
 ### execute
 
-Основной метод для выполнения запросов.
+The main method to execute statements.
 
 ```lua
    local rows, count, status = dbh:execute('SELECT * FROM users WHERE id > ?', 123)
 ```
 
-Принимает следующие параметры:
+Accepts the following arguments:
 
-1. SQL-запрос. Запрос может содержать в себе подстановочные символы `?`, которые будут заменены на идущие следом за запросом переменные, которые будут необходимым образом вставлены в SQL запрос. В указанном выше примере результирующий запрос будет выглядеть так:
+1. SQL-query. The query can contain placeholders (`?`, aka parameter
+   markers), which will e replaced with the argumetns that follow the query
+   string.
+   In the example above, the resulting qurey will look like:
 ```sql
     SELECT * FROM users WHERE id > 123
 ```
-1. Ноль или более подстановочных переменных
+1. Zero  or more placeholder values
 
-В случае если запрос прошел успешно, то возвращаются следующие параметры:
+In case the query has been executed successfully, the following is
+returned:
 
-* Таблица с результатами запроса
-* Число строк, затронутых запросом (например число измененных строк в таблице, или число выбранных строк)
-* Строковый статус выполнения запроса (только для PostgreSQL)
+* a Lua table with query results
+* The number of rows affected (for example, the number of changed
+rows, or the number of rows retuned by SELECT).
+* string SQL statement execution state (PostgreSQL only)
 
-В случае ошибки при выполнении запроса выбрасывается исключение с произошедшей ошибкой, либо возвращается пара значений:
+In case of error, an error is raised, or, when errors are
+banned in connection configuration, a tripplet:
 
- * `nil` - отсутствуют результаты выполнения запроса
+ * `nil` - no execution results
  * -1
- * текстовая строка ошибки
+ * string representation of the error
 
 ### quote
 
-Позволяет подготовить переменную для вставки ее в SQL-запрос.
+Escape a string before appending it to an SQL statement:
 
 ```lua
 
@@ -67,11 +91,13 @@ Tarantool поддерживает обобщенный способ досту�
 
 ### quote_ident
 
-Позволяет подготовить переменную для вставки ее в SQL-запрос в качестве идентификатора SQL (например в качестве названия таблицы, столбца итп)
+Escape a string which will server as an SQL identifier in a statement (for
+example, as a table or column name).
 
-### ping (надстройка над `execute`)
+### ping (calls `execute` under the hood)
 
-Выполняет проверку доступности БД. Возвращает истину или ложь в зависимости от того возможно ли выполнять запросы на данном коннекторе, либо коннектор не доступен
+Check if the connection to the database is alive. Returns true/false
+meaning that the connection is alive/is dead respectively.
 
 ```lua
   if not dbh:ping() then
@@ -79,9 +105,11 @@ Tarantool поддерживает обобщенный способ досту�
   end
 ```
 
-### select (надстройка над `execute`)
+### select (a wrapper around `execute`)
 
-Выполняет запрос, возвращающий набор данных. Возвращает таблицу с результатами (`nil` если отключены исключения), либо выбрасывает исключение с ошибкой.
+Executes a statement, which returns a data set. Returns a Lua table with 
+results or raises an error. With exceptions turned off, returns
+`nil` in case of error.
 
 ```lua
   local users = dbh:select('SELECT * FROM users')
@@ -90,42 +118,50 @@ Tarantool поддерживает обобщенный способ досту�
   end
 ```
 
-### single (надстройка над `execute`)
+### single (a wrapper around execute`)
 
-Выполняет запрос, возвращающий 0 или одну строку выборки.
+Executes a query, which may return 0 or 1 row.
 
 ```lua
-
   local user = dbh:single('SELECT * FROM users WHERE id = ?', 123)
   print(user.name, ' ', user.surname)
 ```
 
-В случае, если по какой-то причине запрос вернул более одного результата, то данный метод выбросит исключение.
+Should the result containmore than one row, an error is raised.
 
-### perform (надстройка над `execute`)
+### perform (a wrapper around `execute`)
 
-Выполняет запрос в котором данные, возвращаемые SQL-запросом не планируются к использованию. Возвращает число затронутых запросом строк (например число измененных полей) = второй возвращаемый параметр метода `execute`
+Executes a query but does not return any data. If the query returns
+a data set, it is ignored. Returns the number
+of affected rows. 
 
-### begin_work (надстройка над `execute`)
+### begin_work (a wrapper around `execute`)
 
-Начинает транзакцию. Эквивалентен `dbh:perform('BEGIN')`.
+Starts a transaction. Is the same as `dbh:perform('BEGIN')`.
 
-### commit (надстройка над `execute`)
+### commit (a wrapper around `execute`)
 
-Завершает транзакцию с фиксацией результатов транзакции на диске. Эквивалентен `dbh:perform('COMMIT')`.
+Ends the transaction. Is the same as `dbh:perform('COMMIT')`.
 
-### rollback (надстройка над `execute`)
+### rollback (a wrapper around `execute`)
 
-Завершает транзакцию, отменяет все выполявшиеся в ней действия. Эквивалентен `dbh:perform('ROLLBACK')`.
+Ends the transaction and rolls back all its changes. 
+Is the same as `dbh:perform('ROLLBACK')`.
 
 ### txn
 
-Функциональный вариант работы с транзакциями.
-Выполняет следующие действия:
+`txn()` is for working with transactions using paradigms of functional
+programming. 
 
-1. Включает исключения для выполнения запросов в коннекторе (таким образом опция коннектора `raise` игнорируется на этапе выполнения кода транзакции)
-1. Начинает транзакцию
-1. Вызывает переданную функцию перехватывая возможные исключения
-1. Если функция завершена обычным способом, то делает dbh:commit() и возвращает `true`
-1. Если функция завершена по факту того что произошло исключение, то откатывает транзакцию выполняя `dbh:rollback` и возвращает `false` и строку ошибки.
-1. По завершении функции восстанавливает режим работы с исключениями
+Does the following:
+
+1. Turns on exceptions (regardless of `raise` setting in connection
+configuration)
+1. Starts a transaction
+1. Executes the function passed inas an argument
+1. If the function executes successfully, commits the transaction
+and returns `true`
+1. If the function or one of SQL statements it executes raises an error,
+   rolls back the transaction and returns `false` along with the error
+   message.
+1. Restores the original exception handling settings.

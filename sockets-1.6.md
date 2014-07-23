@@ -41,38 +41,39 @@ Any value of the returned array can be used to create a socket.
 In case of error, returns n `nil`. Use `box.errno()` to find out
 more about the occurred error.
 
-## Создание сокета
+## Creating a socket
 
 ```lua
 
 s = box.socket(domain, type, protocol)
 
 ```
-Домен, тип, протокол - **текстовые** константы аналогичные описанию `man 2 socket`, а так же в файле `/etc/protocols`
+Domain, type, protocol - **string** constants with names identical to one in
+man 2 socket and to the contents of `/etc/protocols`
 
-Возвращает объект-сокет, либо nil в случае ошибки.
+Returns a socket object, or nil in case of error.
 
-В случае ошибки код и текстовое описание ошибки можно получить используя вызовы:
-`box.socket:errno()` и `box.socket:error()`
+In case of error, an error code and a text description of the error are available with:
+`socket:errno()` and `socket:error()`
 
-Пример
+Example:
 
 ```lua
 
-local socket = box.socket('AF_INET', 'SOCK_STREAM', 'tcp')
+local s = socket('AF_INET', 'SOCK_STREAM', 'tcp')
 
 ```
 
-
-Все остальные операции с сокетами осуществляются при помощи методов:
-
 ## `s:errno()`, `s:error()`
 
-Код и текст последней ошибки, связанной с сокетом.
+Error code and error message of the last error occurred on this
+socket.
 
 ## `s:sysconnect(host, port)`
 
-Осуществляет коннект к хосту с указанным адресом. `host`, `port` - обязаны быть низкоуровневым адресом (IPv4, IPv6 или UNIX Path).
+A low level binding to `man 2 connect`, which tries to connect
+to the given address .
+`host`, `port` - must be an IPv4, IPv6 address or a UNIX path.
 
 ```lua
 
@@ -87,8 +88,10 @@ local socket = box.socket('AF_INET', 'SOCK_STREAM', 'tcp')
 
 ## `s:sysread(count)`
 
-Низкоуровневое чтение (системный вызов). Возвращает строку (возможно пустую) с прочитанными данными.
-В случае ошибки возвращает `nil`. Может заблокировать работу текущего потока в случае, если сокет не помечен, как "неблокирующий".
+A low level read. Issues `man 2 read` under the hood. Returns
+a Lua string (possibly empty) with read data.
+In case of error, returns `nil`. Can block the calling process
+in case the socket is blocking. 
 
 ```lua
 
@@ -102,9 +105,9 @@ buf = buf .. data
 
 ## `s:syswrite(string)`
 
-Низкоуровневая запись. Возвращает длину реально записанных данных, либо `nil` в случае ошибки.
-Может заблокировать работу текущего потока, если сокет не помечен как "неблокирующий".
-
+A low level write. Calls `man 2 write` under the hood. Returns the number
+of bytes written or `nil` in case of error.
+Can block the calling process if the socket is blocking.
 
 ```lua
 
@@ -119,110 +122,144 @@ end
 
 ## `s:nonblock([flag])`
 
-Позволяет установить/снять/получить флаг неблокирующего ввода-вывода для сокета.
-Возвращает текущее значение флага.
+Get, set or clear the non-blocking socket flag.
+Returns the current value of the flag.
 
 ## `s:close()`
 
-Закрывает сокет. Возвращает значение `true` или `false` в зависимости от успеха операции.
+Close the socket. Returns `true` in case of success or `false` in
+case of error.
 
 ## `s:shutdown(how)`
 
-Частичное закрытие сокета. Возвращает значение `true` или `false` в зависимости от успеха операции.
-Параметр `how` может принимать следующие значения:
+Shut down the reading or writing end of the socket, or both.
+See `man 2 shutdown`. Returns `true` in case of success and `false`
+in case of error.
+`how` can be one of the following:
 
-* `R` или `READ` или `0` - закрыть сокет для чтения
-* `W` или `WRITE` или `1` - закрыть сокет для записи
-* `RW` или `READ_WRITE` или `2` - закрыть сокет и для чтения и для записи.
+* `R` or `READ` or `0` - close the reading end
+* `W` or `WRITE` or `1` - close the wtiting end
+* `RW` or `READ_WRITE` or `2` - close both the reading and the writing end.
 
 ## `s:sysbind(host, port)` 
 
-Биндит сокет к хосту/порту. Хост и порт должны быть строками не требующими DNS-преобразования (аналогично методу `:sysconnect`).
-Возвращает `true` или `false` в зависимости от успешности операции.
+Bind a socket to a host/port pair. The host and port must not
+require a domain name resolution, same as in `:sysconnect`.
+Returns `true` on success and `false` on error.
 
 ## `s:listen(backlog)`
 
-Указывает на необходимость слушать соединения на сокете (подробности в `man 2 listen`). Возвращает `true` в случае 
-успеха и `false` в случае ошибки.
-
+Begins listening on a socket. See also `man 2 listen`.
+Returns `true` on success and `false` on error.
 
 ## `s:accept()`
 
-Принимает соединение. Возвращает новый сокет или `nil` в случае ошибки. Может заблокировать текущий поток в случае если сокет не помечен как "неблокирующий". Необхобимо отметить, что установка флага режима "блокирующий/не блокирующий" для нового сокета зависит от операционной системы, поэтому возможно необходимо в явной форме после этого метода вызвать метод `s:nonblock(true|false)`
+Accepts an incoming connection. Returns a new socket or `nil` in 
+case of error. Can block the calling process unless the socket
+is marked as non-blocking.
+Note that the new socket inherits the blocking mode
+from the acceptor socket on some operating system, and
+does not inherits the mode on others, so it is a good
+practice to set the mode explicitly on the accepted socket.
 
-## `s:setsockopt(level, name, value)` и `s:getsockopt(level, name)`
+## `s:setsockopt(level, name, value)` and `s:getsockopt(level, name)`
 
-Позволяет манипулировать флагами сокета (см `man setsockopt` и `man getsockopt`). Поддерживаются следующие флаги: `SO_ACCEPTCONN`,  `SO_BINDTODEVICE`, `SO_BROADCAST`,  `SO_BSDCOMPAT`,   `SO_DEBUG`,       `SO_DOMAIN`,      `SO_ERROR`,       `SO_DONTROUTE`,   `SO_KEEPALIVE`,   `SO_MARK`,        `SO_OOBINLINE`,   `SO_PASSCRED`,    `SO_PEERCRED`,    `SO_PRIORITY`,    `SO_PROTOCOL`,    `SO_RCVBUF`,      `SO_RCVBUFFORCE`, `SO_RCVLOWAT`,    `SO_SNDLOWAT`,    `SO_RCVTIMEO`,    `SO_SNDTIMEO`,    `SO_REUSEADDR`,   `SO_SNDBUF`,      `SO_SNDBUFFORCE`, `SO_TIMESTAMP`,   `SO_TYPE`. Манипуляции с флагом `SO_LINGER` вынесены в отдельный метод: `so:linger(active, timeout)`
+Set or clear socket flags (see `man setsockopt` and `man
+getsockopt`). Supports the following flags:
+`SO_ACCEPTCONN`,
+`SO_BINDTODEVICE`, `SO_BROADCAST`,  `SO_BSDCOMPAT`,   `SO_DEBUG`,
+`SO_DOMAIN`,      `SO_ERROR`,       `SO_DONTROUTE`,   `SO_KEEPALIVE`,
+`SO_MARK`,        `SO_OOBINLINE`,   `SO_PASSCRED`,    `SO_PEERCRED`,
+`SO_PRIORITY`,    `SO_PROTOCOL`,    `SO_RCVBUF`,      `SO_RCVBUFFORCE`,
+`SO_RCVLOWAT`,    `SO_SNDLOWAT`,    `SO_RCVTIMEO`,    `SO_SNDTIMEO`,
+`SO_REUSEADDR`,   `SO_SNDBUF`,      `SO_SNDBUFFORCE`, `SO_TIMESTAMP`,
+`SO_TYPE`.
 
+Setting or clearing `SO_LINGER` is done with `so:linger(active, timeout)`
 
 ## `s:readable([timeout])`
 
-Блокирует текущий файбер до того момента пока сокет не станет доступным для чтения (либо до тех пор пока таймаут не истечет). Возвращает `true` в случае, если сокет доступен для чтения, `false` в случае, если произошел таймаут или ошибка сокета.
+Block the calling fiber until the socket becomes readable or
+the timeout expires.
+Returns `true` if/when the socket has data available for reading, and
+`false` in case of error or timeout.
 
 ## `s:writable([timeout])`
 
-Блокирует текущий файбер до того момента пока сокет не станет доступным для записи (либо до тех пор пока таймаут не истечет). Возвращает `true` в случае, если сокет доступен для записи, `false` в случае, если произошел таймаут или ошибка сокета.
+Block the calling fiber until the socket becomes writable or
+the timeout expires.
+Returns `true` if/when the socket is available for reading, and
+`false` in case of error or timeout.
 
 ## `s:wait([timeout])`
 
-Блокирует текущий файбер до тех пор пока сокет не станет доступным для записи или чтения. Возвращает строку `R`, `W`, `RW` - описывающую состояние сокета или `nil` в случае таймаута.
+Block the calling fiber until the socket becomes readable or writable or
+the timeout expires.
+Returns string `R`, `W`, `RW`, describing the state of the socket,
+or `nil` in case of timeout.
 
 ## `s:read([len[, timeout]])`
 
-Надстройка над методом `s:sysread()`
-Читает данные из сокета до тех пор пока не будет достигнуто одно из условий:
+A wrapper around `s:sysread()`.
+Reads data from the socket until one of the following
+conditions is met:
 
-* Количество прочитанных не достигнет указанного
-* Не будет достигнут `eof` (очередной `sysread` вернет нулевое количество байт)
-* Не будет достигнут таймаут
-* Не произойдет ошибка при чтении
+* the number of bytes read is at least `len`
+* `eof` is read from the socket (`sysread` returns 0 bytes)
+* timeout is reached
+* a read error occurred
 
-В случае успешного чтения возвращается строка с прочитанными байтами.
-В противном случае возвращается `nil`
+Returns a string with data in cases of success or `nil` in case of error.
 
-Особенности:
+Notes:
 
-* Чтение производится во внутренний буффер `s.rbuf`
-* При наличии непрочитанных данных в `s.rbuf` эти данные могут быть использованы при последующих чтениях в методах `s:read` и `s:readline` (но не в `s:sysread`)
-* Метод `s:sysread()` игнорирует байты в буфере `s.rbuf`
+* the data is read into an internal buffer, `s.rbuf`
+* if there is data already in `s.rbuf` this data is taken into account in a
+  subsequent call to `s:read()` and `s:readline()` (but not in
+  `s:sysread()`)
+* `s:sysread()` bypasses `s.rbuf`
 
 ## `s:readline([len], [eols], [timeout])`
 
-Надстройка над `s:sysread`.
+A wrapper around `s:sysread()`.
 
-Читает до тех пор пока:
+Read data from the socket until one of the following conditions
+is met:
 
-* Не будет вычитана строка, оканчивающаяся одним из маркеров в передаваемой таблице `eols`
-* Не будет достигнут `eof` (очередной `s:sysread` вернет нулевую строку)
-* Не будет достигнут таймаут
-* Не будет достигнуто ограничение по размеру
+* A string ending with one of the markers passed in `eols` table
+is read
+* `eof` is read (`sysread()` returns 0 bytes)
+* timeout is reached
+* length limit (passed in `len`) is reached
+* error occurred
 
-В случае успеха возвращает строку с прочитанными данными.
-В случае неудачи (таймаут, ошибка сокета) возвращается `nil`
+Returns a string with data in case of success and `nil 
+in case of error.
 
-Наряду с функцией `s:read` использует буферизацию `s.rbuf`.
+Uses `s.rbuf` along with `s:read()`.
 
 ## `s:write(str[, timeout])`
 
-Надстройка над методом `s:syswrite`.
-Осуществляет запись до тех пор, пока:
+A wrapper around `s:syswrite()`.
+Write str to the socket, untl one of the following
+events occurs:
 
-* не будут записаны все данные
-* не будет достигнут таймаут
-* не произойдет ошибка
+* str is fully written
+* timeout is reached.
+* an error occurred.
 
-Возвращает `true` или `false` в случае успеха или ошибки.
+Returns `true` on success and `false` on error.
 
+## `s:recv(size[, flags])` and `s:send(str[, flags])`
 
-## `s:recv(size[, flags])` и `s:send(str[, flags])`
+Receive or send a datagramm. See `man 3 recv` и `man 3 send`.
+`s:send()` returns `true` on success and `false` on error.
+`s:recv()` returns a string with a datagram on success and `nil`
+in case of error.
 
-Позволяет отправлять и принимать датаграммы с использованием системных вызовов `man 3 recv` и `man 3 send`.
-Метод `s:send` возвращает `true` или `false` в случае успеха или ошибки.
-Метод `s:recv` возвращает полученные данные в случае успеха и `nil` в случае ошибки.
+# Examples
 
-# Примеры
-
-## tcp-коннектор
+## Connect to a TCP server
 
 
 ```lua
@@ -252,7 +289,7 @@ end
 
 ```
 
-## Клиент HTTP
+## A simple HTTP client
 
 ```lua
 
@@ -267,7 +304,7 @@ end
 
 ```
 
-## Echo-server
+## A simple Echo-server
 
 ```lua
 
@@ -292,9 +329,9 @@ ms:close()
 
 ```
 
-## tcp коннектор
+## A high level TCP connect 
 
-На базе вышеприведенных функций написана функция `box.socket.tcp_connect`.
+`socket.tcp_connect()`
 
 ```lua
 
@@ -302,5 +339,7 @@ local socket = box.socket.tcp_connect(host, port, timeout)
 
 ```
 
-Функция выполняет DNS преобразование переданных `host`, `port` и устанавливает соединение.
-Так же как и в других случаях, если `host` содержит строку `unix/`, то `port` должен содержать путь к UNIX-сокету.
+This functions resolves the host and port, and establishes
+a connection.
+If `host` contains string `unix/`, then `port` must contain a path to a
+UNIX-socket.

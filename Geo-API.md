@@ -1,88 +1,71 @@
-## UPDATE
+## The task
 
-я тут повозился над задачей "поиск ближайших (географически) объектов с похожим (текстово) названием" и понял следующее:
+We need not only to be able to find the nearest neighbor, or a surrounding
+polygon, but answer questions like "where is the nearest restaurant of this
+chain" or "where is the nearest grocery shop".
 
-* нужно очень внимательно посмотреть на Postgresql GIST индекс (дерево). То есть они написали некое обобщенное дерево которое опирается на пять калбеков: объединение, сплит, расстояние, пенальти, консистентность. Дали пользователю определять эти калбеки и соответственно пользователи могут писать произвольный (в пределах разумного конечно) индекс. И как пример там написаны над этим API: BTREE, RTREE (пространственный), серия текстовых индексов итп итд. Поэтому если делать новый GEO индекс то стоит попробовать реализовать подобную парадигму (на тему определения индексов - мысли ниже).
+Therefore:
 
-Можно сделать чтобы эти пять функций пользователь мог определить прямо на lua заполнив структуру
-`create_our_index('unique_name', {cb1 = foo1, ...})`, но поскольку каждая из функций будет иметь фиксированный прототип, то нужно дать возможность определить как собственно калбек, так и имя функции.
-Если пользователь передает lua function, значит этот калбек реализован им на lua, следовательно индекс будет видимо хранить отдельный lua контекст для всей работы. Но если пользователь на имя функции передает строку 'fooname' то это значит что саму функцию код индекса должен поискать через функцию `dlsym`. Таким образом можно будет писать производительные индексы с одной стороны, но без перекомпиляции тарантула с другой.
+* we need to follow the design of PostgreSQL GIST API and index. 
+  This index uses 5 user-supplied callbacks:
 
+  - merge
+  - split
+  - distance
+  - penalty 
+  - consistency
+  
+  These callbacks allow the user to parameterize a multi-dimensional
+  index with function which 'map' non-spatial dimensions to a
+  multi-dimensional tree.
 
-* насчет хранения геометрических данных, думаю тоже не стоит вводить расширения в msgpack а пойти по пути похожему на Pg, но несколько упрощенному. Суть в следующем: практически все геометрические операции именно своим контекстом предполагают вид объекта на входе.
-
-Например:
-
-* точка: x, y
-* линия: точка, точка
-* квадат (прямоугольник): точка, точка
-* ломаная: точка, точка, точка, ...
-* полигон: точка, точка, точка, ...
-
-то есть отличие линии от например прямоугольника - только контекстное.
-
-
-Таким образом предлагаю:
-
-1. геометрические типы данных не вводить, а пойти по пути постгри:
- * точка - массив из двух чисел
- * линия, box - массив из двух точек (массив массивов)
- * полилиния, полигон, итп - массив из n точек.
-1. различаться они будут только по контексту применения. То есть если например ответ на вопрос: пересекаются ли два полигона - функции ожидать на входе должны полигоны (список точек). Принадлежность точки полигону - точку и полигон. итп
-1. Из этого ряда выбивается только окружность (точка и радиус), но в принципе `[[x,y], r]` - она отличается от остальных довольно просто (кроме того формулы работы с окружностями оригинальные - и надо еще решить стоит ли их поддерживать: вычислительно во многих случаях окружность может быть как дороже так и дешевле полигона)
-
-таким образом:
-* `[x, y]` - точка (она же нулевой прямоугольник, линия,итп)
-* `[[x1,y1],[x2,y2]]` - линия, прямоугольник
-* `[[x,y], r]` или `[r, [x,y]]` - окружность
-* `[[x1,y1],[x2,y2],...]` - произвольный полигон, полилиния, многоугольник
-
-соответственно когда мы индексируем некий географический объект, то задача индекса - просто прочекать формат объекта перед индексацией (но он это и так и этак будет делать).
-
-
-## Старый текст статьи
-
-я думаю схема работы с GEO-индексами должна быть такой:
-
-1. пользователь создает индекс
-2. указывает какие поля в тапле индексируются
-3. по количеству полей определяем мерность индекса. одно поле индексируется - 1 мерный. два поля - на плоскости, и так далее
-
-далее нам поставлена задача:
-
-1. найти <= N точек ближайших к данной точке
-1. найти точки, входящие в данный регион
-
-соответственно n-мерный элемент на lua предлагаю записывать так:
-
+* these callbacks can be defined in Lua, at the time when the index
+ is defined. For example:
 ```lua
-{{x,y,z,u,v,w,...}}
+create_our_index('unique_name', {cb1 = foo1, ...}),
 ```
+* it should be possible to pass into the index definition a function
+  object, not only a function name. QQQ: how to persist such 
+  an index definition on disk?
 
-либо полная запись:
+* to store spatial types, we do not have to extend MessagePack with
+  a custom type, but instead could follow PostgreSQL road, where 
+  anything that looks like a duck (a point or a polygon) is treated
+  as a duck. For example, a point could be defined with an array 
+  of two coordinates. A polygon could be defined as an array of points
+  (array of arrays of numbers).
+  This is possible to do since almost all spatial operations define
+  the type of object they expect as input (a point, a line, etc).
 
-```lua
+For example:
 
-{{x1,y1,z1,u1,v1,w1},{x2,y2,z2,u2,v2,w2}}
+* point: x, y
+* line: point, point 
+* rectangle: point, point
+* polylie: point, point, point , ...
+* polygon: point, point, point , ...
 
-```
+In other words, the only difference between a line and a rectangle
+is in the usage.
 
-далее строим API над такими элементами:
+1. As long as the only difference between a line and a rectangle is in the
+   usage, the GIST functions may simply expect generic MessagePack types
+   (arrays of floats, arrays of arrays of floats), and interpret them
+   depending on the semantics of the function. I.e. INTERSECTS(polygon,
+   polygon), which normally expects two polygons, would expect two 
+   arrays of points, LAYS-WITHIN(point, polygon) would expect
+   an array of floats and then an array of arrays of floats.
+1. the only exception would be with circles and ellipses, which expect a
+   point and a radius, or a point and two radiuses. 
 
-```lua
-tuples = box.select(space, index, {{x1,y1,z1},{x2,y2,z2}})
-```
+To sum up:
+* `[x, y]` - is a point, (aka a 'zero' rectangle, a line, etc)
+* `[[x1,y1],[x2,y2]]` - a line or a rectangle
+* `[[x,y], r]` or `[r, [x,y]]` - a circle 
+* `[[x1,y1],[x2,y2],...]` - an arbitrary polygon, polyline
 
-итератор в данном случае можно использовать `EQ`
-
-должен вернуть все объекты, пересекающиеся с заданным регионом
-
-```lua
-tuples = box.select_range(space, index, limit, {{x1,y1,z1},{x2,y2,z2}})
-```
-возвратит `limit` объектов максимально ближайших к данному (начиная с пересекающихся)
-
-итератор в данном случае - `GE`
+Indexing works similarly to other Tarantool indexes: type of object stored
+must match the type of the index, and this is checked at indexing time.
 
 ================================================================================
 R-Tree Index
@@ -90,7 +73,6 @@ R-Tree Index
 
 Postgres 8.x
 ------------
-
 
 
 Support for R-Tree index was dropped after 8.1. The documentation suggests to

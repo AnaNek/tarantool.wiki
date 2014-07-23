@@ -1,34 +1,51 @@
-# API fibers
+## join()
 
-## join
+We need to be able to syncrhonously wait till a fiber ends (already
+possible with checking for `fiber:status()` and grab the results 
+its main function returns.
 
-нужно следующее
+Something like:
 
 ```lua
 local v1, v2, v3 = fiber:join()
 
 ```
 
-Данная функция будет возвращать то, что вернула функция, переданная `box.fiber.create`. При этом необходимо следующее:
+`fiber:join()` returns what the function, passed to `fiber:create()` 
+has returned. 
 
-1. чтобы `fiber:join()` мог быть вызван значительно позже реального завершения функции файбера
-1. чтобы `fiber:join()` мог быть вызван сколько угодно раз (всегда возвращал бы одно и то же)
-1. чтобы `fiber:join()` мог быть вызван из множества разных файберов (при этом если он вызывается до завершения файбера, то вызывающий файбер засыпает, если после - сразу возвращается результат)
+It is also necessary :
 
-Так же:
+1. to make it possible to call `fiber:join()` a long time after
+the fiber main function has ended
+1. to make `fiber:join()` callable multiple times (it should return
+the same all the time). QQQ (@kostja this would leak memory)
+1. make `fiber:join()` callable from multiple fibers, and, if called
+before the subject fiber has finished work, the caller is suspended
+until the subject fiber has ended.
 
-1. если функция fiber завершилась исключением, то `fiber:join()` должен выбрасывать такое же исключение
-1. `fiber:join()` может быть вызван на файбер на который в коде не держат ссылку (но помнят `fiber.id`. то есть комбинация `fiber.find` + `fiber.join`)
-1. `fiber:join()` на системные файберы должен выбрасывать исключение (видимо).
+Additinally:
 
-## mailbox'ы
+1. if the subject fiber ended with an exception, `fiber:join()` 
+should throw the same exception
+1. `fiber:join()` should be callable on a fiber which has no variables
+referencing it, but was obtained with `fiber.find()`
+1. `fiber:join()` on a system fiber should be safe (should throw an error)
 
-Если к каждому lua-fiber'у приатачить канал, то получится следующее API
+## Fiber mailboxes
 
-1. Послыка сообщения fiber'у: `fiber:sendmsg(...)` или `box.fiber.sendmsg(fiber, ...)`
-1. Сам файбер может принять сообщения предназначенные ему: `box.fiber.recvmsg( [ timeout ] )`, либо `box.fiber.self():recvmsg( [ timeout ] )`
-1. Попытка принять сообщения за другой файбер должна приводить к исключению
-1. Канал необходимо создавать отложенно (то есть по факту первого обращения)
-1. Так же в fiber где-то запоминается размер канала (если не установлено, то всегда равен 1).
-1. И нужен метод для переопределения размера канала. `box.fiber.mailboxsize(10)`. Данный метод должен проверить: нет ли в данный момент кого-либо ожидающего события на канале (`:has_writers()` или `has_readers()`), а так же есть ли сообщения в канале (`:is_empty()`) во всех случаях - выбросить исключение.
-1. Файбер на который не держится ссылка (а помнится `id`) не должен терять информацию о размере канала.
+Note: mailboxes seem to be obsolete with fiber local storage.
+
+Each fiber should have a built-in fiber-ipc-channel.
+
+This simplifies the following matters:
+
+1. Sending a mesasge to the fiber: `fiber.sendmsg{}` could be used.
+1. Receiving a message: `fiber.recvmsg( [ timeout ] )`
+1. An attemt to get another fiber s message should lead to an exception
+1. A channel should be created on demand, since many fibers will not use it.
+1. The size of the fiber should be configurable, set to 1 by default.
+1. It should be possible to change the size of the channel. If the new size
+   is below the current amount of messages in the channel, it should throw
+   an error.
+1. The channel should not go away when fiber variable goes away.
