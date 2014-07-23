@@ -23,14 +23,14 @@ Each run, in the beggining, `.skipcond` file is executed. In the local env there
 Files: `<name>.test.py`, `<name>.result` and `<name>.skipcond`(optionaly).
 Environment:
 * `sql` - `BoxConnection` class. Convert our subclass of SQL into IProto query and then decode it. Print into `.result` in YAML. Examples:
-    * ```sql("select * from t<space> where k<key>=<string|number>[ limit <number>]")```
-    * ```sql("insert into t<space> values ([<string|number> [, <string|number>]*])")
-    * ```sql("delete from t<space> where k<key>=<string|number>")```
-    * ```sql("call <proc_name>([string|number]*)")```
-    * ```sql("update t<space> set [k<field>=<string|number> [, k<field>=<string|number>]*] where k<key>=<string|number>"")
-    * ```sql("ping")```
+    * `sql("select * from t<space> where k<key>=<string|number>[ limit <number>]")`
+    * `sql("insert into t<space> values ([<string|number> [, <string|number>]*])")`
+    * `sql("delete from t<space> where k<key>=<string|number>")`
+    * `sql("call <proc_name>([string|number]*)")`
+    * `sql("update t<space> set [k<field>=<string|number> [, k<field>=<string|number>]*] where k<key>=<string|number>"")`
+    * `sql("ping")`
 * `admin` - `AdminConnection` - simply send admin query on admin port (LUA), then, receive answer. Examples
-    * ```admin('box.info')```
+    * `admin('box.info')`
 
 **Example:**
 ```python
@@ -62,7 +62,7 @@ replica.cleanup(True)
 con2.disconnect()
 ```
 
-**Result:**:
+**Result:**
 ```yaml
 box.info.lsn
 ---
