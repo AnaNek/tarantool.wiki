@@ -1,153 +1,201 @@
 ## Test Suite
-Набор тестов, которые лежат в одной папке, вместе с suite.ini. В свою очередь suite.ini это обычный ini-файл, состоящий из одной секции [default] и, в ней, набора полей:
+Bunch of tests, that lay down in the subfolder (recursively) with `suite.ini` file. `suite.ini` is basic ini-file, that consists of one section `default`, and a number of fields:
 * `core`
-* `description` - описание test suite
-* `config` - путь и имя к основному cfg-файлу tarantool
-* `init_lua` - путь и имя к файлу init.lua
-* `disabled` - тесты, которые будут пропущены
-* `release_disabled` - тесты, которые будут пропущены в release-сборке
-* `valgrind_disabled` - тесты, которые будут пропущены при тестировании с valgrind
-* `lua_libs` - пути и имена lua файлов, которые будут скопированы в директорию с тестами 
-все файлы, которые перечисляются в последних четырех пунктах должны представлять собой набор строк, разделенных на пробелы, например`lua_libs = lua/1.lua lua/2.lua lua/3.lua`; так что нужно избегать ставить запятые между записями и избегать пробелов в пути/названии файла.
+* `description` - Test Suite description
+* `script` - shebang file to start tarantool with
+* disables:
+    * `disabled` - tests that must be skipped
+    * `release_disabled` - tests that must be skipped when Tarantool has been builded with `Release`
+    * `valgrind_disabled` - tests that must be skipped when Valgrind is enabled
+* `lua_libs` - paths for lua files, that should be copied into the folder, where server is started (delimited with the space, e.g. `lua_libs=lua/1.lua lua/2.lua`)
 
-Параметр `core` может являться: 
-* `tarantool`, тогда test suite представляет собой набор функциональных тестов (тестов, которые требует от запуска Tarantool), которые написаны на Python или Lua. По умолчанию создается сервер, который доступен напрямую из Python и через препроцессор в Lua, как именно - будет описано далее.
-* `unit`, тогда test suite представляeт собой набор юнит-тестов, которые не требуют запуска Tarantool, то есть проверяют работу отдельных компонент, например rope-строк, hash-таблиц, avl-дерева и др.
+Field `core` must be one of:
+* `tarantool` - Test-Suite for Functional Testing
+* `app` - Another functional Test-Suite
+* `unit` - Unit-Testing Test Suite
 
 ## Test
-Каждый тест состоит из файла вида `*.test(.lua|.py)?`, `*.result` и, если есть условие при котором нужно пропустить тест, то `*.skipcond` (обязательно написанный на Python). 
-Test-файл исполняется и записывается в файл с расширением `reject`, сравнивается с `result` файлом и, если есть различие, выбрасывается исключение о том, что файлы отличаются; `reject` файл остается в одной папке с `result` файлом.
-### Python
-Тесты вида `*.test.py`. Самый старый и универсальный вид тестов, позволяет получить доступ к первичному порту и написание `IProto` комманд с помощью подмножества `SQL`, отправку комманд по протоколу `Memcached` и доступ к admin console.
-Все три описанных ниже объекта наследуются от TarantoolConnection и занимаются тем, что получают на вход строку(с помощью метода `__execute__`) каким-то образом обрабатывают ее и отправляют на сервер, получают ответ и, в зависимости от флага `silent`, выводят комманду и ответ сервера.
-* `iproto` - класс `BoxConnection`, изначально объект называется `box` у сервера. BoxConnection занимается конвертацией подмножества SQL кода в комманды бинарного протокола IProto и деконвертацией ответа от сервера.
-* `memcached` - класс `MemcachedConnection`, изначально объект называется `memcached`.
-* `admin` - класс `AdminConnection`, изначально объект называется `admin`.
+Each test consists of files `*.test(.lua|.py)?`, `*.result`, and may have skip condition file `*.skipcond`.
+On first run (without `.result`) `.result` is generated from output.  
+Each run, in the beggining, `.skipcond` file is executed. In the local env there's object `self`, that's `Test` object. If test must be skipped - you must put `self.skip = 1` in this file. Next, `.test(.lua|.py)?` is executed and file `.reject` is created, then `.reject` is compared with `.result`. If something differs, then 15 last string of this diff file are printed and `.reject` file is saving in the folder, where `.result` file is. If not, then `.reject` is deleted.
 
-**Пример:**
+### Python
+Files: `<name>.test.py`, `<name>.result` and `<name>.skipcond`(optionaly).
+Environment:
+* `sql` - `BoxConnection` class. Convert our subclass of SQL into IProto query and then decode it. Print into `.result` in YAML. Examples:
+    * ```sql("select * from t<space> where k<key>=<string|number>[ limit <number>]")```
+    * ```sql("insert into t<space> values ([<string|number> [, <string|number>]*])")
+    * ```sql("delete from t<space> where k<key>=<string|number>")```
+    * ```sql("call <proc_name>([string|number]*)")```
+    * ```sql("update t<space> set [k<field>=<string|number> [, k<field>=<string|number>]*] where k<key>=<string|number>"")
+    * ```sql("ping")```
+* `admin` - `AdminConnection` - simply send admin query on admin port (LUA), then, receive answer. Examples
+    * ```admin('box.info')```
+
+**Example:**
 ```python
 import os
 import time
 
 from lib.admin_connection import AdminConnection
 from lib.tarantool_server import TarantoolServer
+
 master = server
 admin("box.info.lsn") # equivalent to master.admin("box.info.lsn") and server.admin(...)
-memcached("set 1 0 0 5\r\ngood1\r\n", silent=True)
 sql("select * from t0 where k0=1")
 replica = TarantoolServer()
-replica.deploy('temp/replica.cfg',
-                   server.find_exe(self.args.builddir),
-                   os.path.join(self.args.vardir, "replica"))
+replica.script = 'replication/replica.lua'
+replica.vardir = os.path.join(server.vardir, "replica")
+replica.deploy()
 master.admin("box.insert(0, 1, 'hello')")
-time.sleep(1)
+print('sleep_1')
+time.sleep(0.1)
+print('sleep_finished')
+print('sleep_2')
+admin("require('fiber').sleep(0.1)")
+print('sleep_finished')
 replica.admin("box.select(0, 0, 1)")
-con2 = AdminConnection('localhost', server.admin_port)
+con2 = AdminConnection('localhost', server.admin.port)
 con2("box.info.lsn")
 replica.stop()
 replica.cleanup(True)
 con2.disconnect()
 ```
-с таким результатом:
+
+**Result:**:
 ```yaml
 box.info.lsn
 ---
- - 1
+- null
 ...
 select * from t0 where k0=1
-No match
+---
+- error:
+    errcode: ER_NO_SUCH_SPACE
+    errmsg: Space '#0' does not exist
+...
 box.insert(0, 1, 'hello')
 ---
- - 1: {'hello'}
+- error: '[string "return box.insert(0, 1, ''hello'')"]:1: attempt to call field ''insert''
+    (a nil value)'
 ...
+sleep_1
+sleep_finished
+sleep_2
+require('fiber').sleep(0.1)
+---
+...
+sleep_finished
 box.select(0, 0, 1)
 ---
+- error: '[string "return box.select(0, 0, 1)"]:1: attempt to call field ''select''
+    (a nil value)'
 ...
 box.info.lsn
 ---
- - 3
+- null
 ...
 ```
 
 ### Lua
-Тесты вида `*.test.lua`. Эти тесты могут взаимодействовать только с admin console, но поддерживают некоторые опции препроцессора, например `delimiter`. На сервер отправляются строки, разделенные разделителем в конце строки. Изначально разделитель является пустой строкой, поэтому данные отправляются на сервер построчно, например:
+Files: `<name>.test.lua`, `<name>.result` and `<name>.skipcond`(optionaly).
+Tests interact only with `AdminConnection`. Supports some preprocessor functions (eg `delimiter`)
+
+**Delimiter example:**
 ```
-box.insert(0, 1, 'hello')
-box.select(0, 0, 1)
+box.schema.space.create('temp')
+t1 = box.space.temp
+t1:create_index('primary', { type = 'hash', parts = {1, 'num'}, unique = true})
+t1:insert{0, 1, 'hello'}
 --# setopt delimiter ';'
 function test()
-    return 1
+    return {1,2,3}
 end;
-print(test());
+test(
+);
 --# setopt delimiter ''
-print(test())
+test(
+);
+test
+
 ```
-будет исполняться так:
-`box.insert(0, 1, 'hello')` вернет
-```yaml
+
+**Delimiter result:**
+```
+box.schema.space.create('temp')
 ---
-1 : {'hello'}
+- index: []
+  on_replace: 'function: 0x40e4fdf0'
+  temporary: false
+  id: 512
+  engine: memtx
+  enabled: false
+  name: temp
+  field_count: 0
+- created
 ...
-```
-`box.select(0, 0, 1)` вернет
-```yaml
+t1 = box.space.temp
 ---
-1 : {'hello'}
 ...
-```
-`--# setopt delimiter ';'`, который поменяет разделитель на `;\n`
-потом
-```yaml
+t1:create_index('primary', { type = 'hash', parts = {1, 'num'}, unique = true})
+---
+...
+t1:insert{0, 1, 'hello'}
+---
+- [0, 1, 'hello']
+...
+--# setopt delimiter ';' -- !!COMMENTARY - delimiter is changed to ';\n'
 function test()
-    return 1
+    return {1,2,3}
 end;
-```
-возвращающий
-```yaml
 ---
 ...
-```
-`print(test());` вернет
-```yaml
+test(
+);
 ---
-1
+- - 1
+  - 2
+  - 3
+...
+--# setopt delimiter '' -- !!COMMENTARY - delimiter is changed back - to '\n'
+test(
+---
+- error: '[string "test( "]:1: unexpected symbol near ''<eof>'''
+...
+);
+---
+- error: '[string "); "]:1: unexpected symbol near '')'''
+...
+test
+---
+- 'function: 0x40e533b8'
 ...
 ```
-`--# setopt delimiter ''`, который вернет разделителем `\n`
-`print(test())` вернет
-```yaml
----
-1
-...
-```
 
-**Описание препроцессора:** Префикс `--#` означает, что данная строчка-комментарий является директивой препроцессора.
-директивы препроцессора имеют несколько основных категорий:
+#### Preprocessor description
+prefix `--#` means that this line must processed to preprocessor
 
-__Общие директивы:__
-* ` --# setopt delimiter <delimiter> ` - директива установления разделителя строки.
+__Base directives:__
+* `--# setopt delimiter '<delimiter>'` - Sets delimiter to <delimiter>\n
 
-__Серверные директивы:__
-* ` --# create server <name> with [configuration=<tarantool.cfg>[, init=<init.lua>]]` - создать сервер с конфигом в `<tarantool.cfg>` и с `init.lua` в `<init.lua>`. При этом, если `<path>`, `<tarantool.cfg>` или `<init.lua>` - `None`, тогда берутся значения по умолчанию из `suite.ini` (использовать вместо deploy)
-* ` --# start server <name> ` - запустить сервер
-* ` --# stop server <name> ` - остановить сервер
-* ` --# deploy server <name> ` - деплой сервера (не юзабельна, пока)
-* ` --# reconfigure server <name> with [configuration=<tarantool.cfg>[, init=<init.lua>]]`
-* ` --# cleanup server <name> ` - подчищаем за сервером
+__Server directives:__
+* `--# create server <name> with ...` - Create server with name <name>, where `...` may be:
+    * `script = '<path>'` - script to start
+    * `rpl_master = <server>` - replication master server name
+* `--# start server <name>` - Run server <name>
+* `--# stop server <name> ` - Stop server <name> 
+* `--# cleanup server <name> ` - Cleanup (basically after server has been stopped)
 
-В случае, если `reconfigure` зовется с `init=...`, тогда сервер перезапускается, иначе вызывается `box.cfg_reload()`.
-В случае отсутствия `configuration` и `init` в `create server` и `reconfigure server` будет испольняться с `configuration=<base suite cfg file>`
+__Connection directives:__
+* `--# create connection <name-con> to <name-serv>` - create connection named <name-con> to <name-serv> server
+* `--# drop connection <name>` - Turn connection <name> off and delete it
+* `--# set current connection <name>` - Set connection <name> to be main, for next commands
 
-__Директивы соединений:__
-* ` --# create connection <name-con> to <name-serv>` - создать соединение
-* ` --# drop connection <name> ` - отсоединиться от сервера и удалить соединение
-* ` --# set current connection <name> ` - переключиться(и посылать команды) на соединение `name`
+__Filter directives:__
+* `--# push filter '<regexp_from>' to '<regexp_to>'` - e,g, `--# push filter 'listen: .*' to 'listen: <uri>'`
 
-__Директивы фильтров:__
-* ` --# push filter <regexp> to <regexp> ` - добавить фильтр строк
-* ` --# pop filter ` - убрать последний добавленный фильтр
-* ` --# clear filters ` - очистить буффер фильтров строк
-
-`<name>` подходит под паттерн `[a-zA-Z0-9_]`;
-`<tarantool.cfg>`, `<init.lua>` - путь к файлу начинающийся и заканчивающийся кавычками, относительно test-run.py или абсолютный путь(начинается с `\`, но не стоит использовать);
-`<delimiter>`, <regexp> - строка начинающая и заканчивающаяся кавычками
+__Set variables:__
+* `--# set variables '<variable_name>' to '<where>'` - execute `<variable_name> = *<where>` where *<where> is value of where. Where must be
+    * `<server_name>.admin` - admin port of this server
+    * `<server_name>.master` - listen port of master of this replica
+    * `<server_name>.listen` - listen port of this server
