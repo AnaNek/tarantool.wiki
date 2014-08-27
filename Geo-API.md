@@ -66,7 +66,8 @@ To sum up:
 
 Indexing works similarly to other Tarantool indexes: type of object stored
 must match the type of the index, and this is checked at indexing time.
-** Supported iterator types **
+
+##  Supported iterator types 
 
 PostgreSQL supports the following iterator types:
 
@@ -86,7 +87,7 @@ PostgreSQL supports the following iterator types:
 We do not need the full set, but the most popular: contians, overlaps, perhaps some other.
 But more importantly, we need iteration in the order of the nearest neighbor.
 
-**Implementation notes **
+## Implementation notes 
 
 * the index must use our page allocator (slab/matras)
 * optionally, consider supporting compress() callback, which
@@ -96,7 +97,7 @@ there is no version control or locks, so iterators simply
 "become obsolete" on data changes in an index. The new index
 must behave in the same way
 
-** Links **
+## Links 
 
 Supported operators [*](#ref_postgres_geometry_function):
 
