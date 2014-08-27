@@ -66,19 +66,9 @@ To sum up:
 
 Indexing works similarly to other Tarantool indexes: type of object stored
 must match the type of the index, and this is checked at indexing time.
+** Supported iterator types **
 
-================================================================================
-R-Tree Index
-================================================================================
-
-Postgres 8.x
-------------
-
-
-Support for R-Tree index was dropped after 8.1. The documentation suggests to
-use new GiST-based R-Tree.
-
-Supported operators [*](#ref_postgres_geometry_function):
+PostgreSQL supports the following iterator types:
 
 * `<<` - Is strictly left of?  ```circle '((0,0),1)' << circle '((5,0),1)'```
 * `&<` - Does not extend to the right of? ```box '((0,0),(1,1))' &< box '((0,0),(2,2))'```
@@ -92,6 +82,24 @@ Supported operators [*](#ref_postgres_geometry_function):
 * `@` - Contained in or on? ```point '(1,1)' @ circle '((0,0),2)'```
 * `~=` - Same as? ```polygon '((0,0),(1,1))' ~= polygon '((1,1),(0,0))'```
 * `&&` - Overlaps? ```box '((0,0),(1,1))' && box '((0,0),(2,2))'```
+
+We do not need the full set, but the most popular: contians, overlaps, perhaps some other.
+But more importantly, we need iteration in the order of the nearest neighbor.
+
+**Implementation notes **
+
+* the index must use our page allocator (slab/matras)
+* optionally, consider supporting compress() callback, which
+transforms the msgpack into gist-friendly representation
+* iterator support needs special attention. In Tarantool
+there is no version control or locks, so iterators simply 
+"become obsolete" on data changes in an index. The new index
+must behave in the same way
+
+** Links **
+
+Supported operators [*](#ref_postgres_geometry_function):
+
 
 References:
 
@@ -109,11 +117,4 @@ http://postgis.net/
 Manual:
 http://postgis.net/stuff/postgis-2.0.pdf
 
-FAQ section in the manual:
-> Early versions of PostGIS used the PostgreSQL R-Tree indexes. However,
-> PostgreSQL R-Trees have been completely discarded since version 0.6, and
-> spatial indexing is provided with an R-Tree-over-GiST scheme. Our tests have
-> shown search speed for native R-Tree and GiST to be comparable. Native
-> PostgreSQL R-Trees have two limitations which make them undesirable for use
-> with GIS features (note that these limitations are due to the current
-> PostgreSQL native R-Tree implementation, not the R-Tree concept in general):
+
