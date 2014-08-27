@@ -96,6 +96,8 @@ transforms the msgpack into gist-friendly representation
 there is no version control or locks, so iterators simply 
 "become obsolete" on data changes in an index. The new index
 must behave in the same way
+* We, perhaps, need parallel build of the index even
+in the first implementation.
 
 ## Links 
 
