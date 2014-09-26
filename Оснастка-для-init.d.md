@@ -45,7 +45,10 @@ default_cfg = {
     
     -- snap_dir/instance/
     snap_dir    =   "/var/lib/tarantool",
-    
+
+    -- sophia_dir/instance/
+    sophia_dir    =   "/var/lib/tarantool/sophia",    
+
     -- logger/instance .. '.log'
     logger      =   "/var/log/tarantool",
     
@@ -61,8 +64,8 @@ instance_dir = "/etc/tarantool/instances.enabled"
 В данном скрипте определяется положение:
 
 * Каталога с pid-файлами (и управляющими сокетами): `pid_file`;
-* Каталога, где тарантул будет хранить xlog'и (`wal_dir`)
-и снапшоты (`snap_dir`);
+* Каталога, где тарантул будет хранить xlog'и (`wal_dir`),
+снапшоты (`snap_dir`) и репозиторий sophia (`sophia_dir`);
 * Каталог, где будут храниться логи приложения
 * Имя пользователя от имени которого запускать сервер
 
