@@ -46,8 +46,8 @@ default_cfg = {
     -- snap_dir/instance/
     snap_dir    =   "/var/lib/tarantool",
 
-    -- sophia_dir/instance/
-    sophia_dir    =   "/var/lib/tarantool/sophia",    
+    -- sophia_dir/instance/sophia
+    sophia_dir    =   "/var/lib/tarantool",    
 
     -- logger/instance .. '.log'
     logger      =   "/var/log/tarantool",
