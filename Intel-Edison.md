@@ -58,7 +58,14 @@ power management:
 ## Software
 
 The device runs [Yocto Linux](https://www.yoctoproject.org/) distribution.
-Yocto Linux is a constructor like OpenWRT - you selects packages, configure kernel and then get firmware image in a file. Additional packages can be installed using [opkg](http://wiki.openwrt.org/doc/techref/opkg).
+Yocto Linux is a constructor like OpenWRT - you selects packages, configure kernel and then get firmware image in a file. Additional packages can be installed using [opkg](http://wiki.openwrt.org/doc/techref/opkg). 
+
+Unfortunally, there is no x86_64 bit distribution for this device yet. Anyway, x32 (64-bit with 32-bit pointers) should make more sense here for 1GB of RAM.
+
+```
+root@edison:~# uname -a
+Linux edison 3.10.17-poky-edison+ #1 SMP PREEMPT Sun Nov 23 09:51:25 MSK 2014 i686 GNU/Linux
+```
 
 Stock firmware already has nodejs and redis (in some builds) installed by default.
 
@@ -106,6 +113,9 @@ Copy `./src/tarantool` binary to your device via `ssh`.
 Yocto/OpenEmbeddeded recipes are not implemented yet.
 
 ## Known Issues
+
+Primary features (app server, box) work properly.
+However, entire test suite has never been run on the device due to dependency requirements.
 
 * https://github.com/tarantool/tarantool/issues/630
 
