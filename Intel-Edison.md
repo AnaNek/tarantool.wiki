@@ -73,7 +73,7 @@ Stock firmware already has nodejs and redis (in some builds) installed by defaul
 
 * Get official [SDK](https://communities.intel.com/docs/DOC-23242) from Intel web-site.
 You need `Edison SDK Linux 64` or `Edison SDK Linux 32`. OS X wasn't tested.
-Alternative, you can build SDK yourself using Yocto Linux scripts from `edison-src-weekly-68.tgz`.
+Alternative, you can build SDK manually using Yocto Linux scripts from `edison-src-weekly-68.tgz`.
 Please take a look to [Intel® Edison Board Support Package](https://communities.intel.com/servlet/JiveServlet/downloadBody/23159-102-5-27770/edison-bsp_ug_331188-002.pdf) for details.
 
 * Install SDK to proposed folder (`/opt/poky-edison/1.6`).
