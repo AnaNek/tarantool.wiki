@@ -4,12 +4,12 @@ s = box.schema.create_space("test")
 i = s:create_index('primary', { type = 'HASH', parts = {1, 'num'} })
 r = s:create_index('spatial', { type = 'RTREE', unique = false, parts = {2, 'array'} })
 ```
-Corresponding tuple field thus must be an array of 2 or 4 numbers. 2 numbers means a point {x, y}; 4 numbers means a rectangle {x1, y1, x2, y2}, where (x1, y1) and (x2, y2) - diagonal point of the rectangle.
+Corresponding tuple field thus must be an array of 2 or 4 numbers. 2 numbers mean a point {x, y}; 4 numbers mean a rectangle {x1, y1, x2, y2}, where (x1, y1) and (x2, y2) - diagonal point of the rectangle.
 ```
 s:insert{1, {1, 1}}
 s:insert{2, {2, 2, 3, 3}}
 ```
-Selecting depends on iterator. Default EQ iterator searches for exact rectangle (a point is treated as zero width and height rectangle)
+Selection results depend on a chosen iterator. The default EQ iterator searches for an exact rectangle (a point is treated as zero width and height rectangle)
 ```
 r:select{1, 1}
 ---
@@ -28,7 +28,7 @@ r:select{2, 2, 3, 3}
 - - [2, [2, 2, 3, 3]]
 ...
 ```
-Iterator ALL (default when no key specified) selects all tuples in unpredictable order
+Iterator ALL (which is the default when no key is specified) selects all tuples in arbitrary order
 ```
 r:select{}
 ---
@@ -36,14 +36,14 @@ r:select{}
   - [2, [2, 2, 3, 3]]
 ...
 ```
-Iterator LE searches for tuples with their rectangles within a specified rectangle
+Iterator LE (less or equal) searches for tuples with their rectangles within a specified rectangle
 ```
 r:select({1, 1, 2, 2}, {iterator='le'})
 ---
 - - [1, [1, 1]]
 ...
 ```
-Iterator LT searches for tuples with their rectangles strictly within a specified rectangle
+Iterator LT (less than, or strictly less) searches for tuples with their rectangles strictly within a specified rectangle
 ```
 r:select({0, 0, 3, 3}, {iterator='lt'})
 ---
@@ -57,7 +57,7 @@ r:select({1, 1}, {iterator='ge'})
 - - [1, [1, 1]]
 ...
 ```
-Iterator GE searches for tuples with a specified rectangle strictle within their rectangles
+Iterator GT searches for tuples with a specified rectangle strictly within their rectangles
 ```
 r:select({2.1, 2.1, 2.9, 2.9}, {itearator='gt'})
 ---
@@ -72,7 +72,7 @@ r:select({0, 0, 10, 2}, {iterator='overlaps'})
   - [2, [2, 2, 3, 3]]
 ...
 ```
-Iterator NEIGHBOR searches for all tuples and orderes them by distance to specified point
+Iterator NEIGHBOR searches for all tuples and orders them by distance to the specified point
 ```
 for i=1,10 do for j=1,10 do s:insert{i*10+j, {i, j, i+1, j+1}} end end
 ---
