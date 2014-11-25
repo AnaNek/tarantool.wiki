@@ -1,4 +1,4 @@
-R-tree index could not be primary, and could not be unique. The 'parts' of rtree index definition must contain the one and only part with type 'array'.
+R-tree (spatial) index could not be primary, and could not be unique. The 'parts' of rtree index definition must contain the one and only part with type 'array'.
 ```
 s = box.schema.create_space("test")
 i = s:create_index('primary', { type = 'HASH', parts = {1, 'num'} })
