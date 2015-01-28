@@ -329,6 +329,34 @@ ms:close()
 
 ```
 
+## A simple Echo-server (working)
+
+```lua
+local socket = require('socket')
+local fiber = require('fiber')
+
+local ms = socket('PF_INET', 'SOCK_STREAM', 'tcp')
+ms:setsockopt('SOL_SOCKET', 'SO_REUSEADDR', true)
+ms:nonblock(true)
+ms:bind('127.0.0.1', 3000)
+ms:listen(128)
+while ms:readable() do
+  local client = ms:accept()
+  client:nonblock(true)
+  fiber.create(
+    function(client)
+      client:readable()
+      local request = client:recv()
+      client:shutdown('READ')
+      client:write(request)
+      client:close()
+    end,
+    client)
+end
+
+ms:close()
+```
+
 ## A high level TCP connect 
 
 `socket.tcp_connect()`
