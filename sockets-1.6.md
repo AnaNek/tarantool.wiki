@@ -338,7 +338,7 @@ local fiber = require('fiber')
 local ms = socket('PF_INET', 'SOCK_STREAM', 'tcp')
 ms:setsockopt('SOL_SOCKET', 'SO_REUSEADDR', true)
 ms:nonblock(true)
-ms:bind('127.0.0.1', 3000)
+ms:bind('127.0.0.1', 8080)
 ms:listen(128)
 while ms:readable() do
   local client = ms:accept()
