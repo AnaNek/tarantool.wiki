@@ -189,7 +189,7 @@ __Server directives:__
 __Connection directives:__
 * `--# create connection <name-con> to <name-serv>` - create connection named <name-con> to <name-serv> server
 * `--# drop connection <name>` - Turn connection <name> off and delete it
-* `--# set current connection <name>` - Set connection <name> to be main, for next commands
+* `--# set connection <name>` - Set connection <name> to be main, for next commands
 
 __Filter directives:__
 * `--# push filter '<regexp_from>' to '<regexp_to>'` - e,g, `--# push filter 'listen: .*' to 'listen: <uri>'`
