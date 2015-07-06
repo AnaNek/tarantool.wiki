@@ -16,12 +16,12 @@ pulling data from MySQL to a Tarantool space may look like:
 
 ```lua
 
-local dbh = box.net.sql.connect('mysql', 'host', port, user, password, database)
+local dbh = pg.connect('host', port, user, password, database)
 
 local cards = dbh:select('SELECT * FROM cards WHERE time > ?', box.time())
 
 for i, card in pairs(cards) do
-	box.replace(space, card.id, card.name, card.title)
+	box.space.mydata:replace(card.id, card.name, card.title)
 end
 
 ```
