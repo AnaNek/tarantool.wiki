@@ -7,3 +7,5 @@
 * `Network <Recipes-Network>`_
 * `Web <Recipes-Web>`_
 * `Modules <Recipes-Modules>`_
+
+Please use reStructuredText for this section!
