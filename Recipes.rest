@@ -4,6 +4,6 @@
 
 * `General <General-Lua>`_
 * `Lua <Recipes-Lua>`_
-* `Network <Recipes-network>`_
+* `Network <Recipes-Network>`_
 * `Web <Recipes-Web>`_
 * `Modules <Recipes-Modules>`_
