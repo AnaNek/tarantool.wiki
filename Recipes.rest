@@ -1,15 +1,9 @@
 -------------------------------------------------------------------------------
-                              Snipplets
+ Recipes
 -------------------------------------------------------------------------------
 
-* [General](General-Lua)
-* [Lua](Recipes-Lua)
-* [Network](Recipes-network)
-* [Web](Recipes-Web)
-* [Modules](Recipes-Modules)
-
-    general
-    lua
-    network
-    web
-    modules
+* `General <General-Lua>`_
+* `Lua <Recipes-Lua>`_
+* `Network <Recipes-network>`_
+* `Web <Recipes-Web>`_
+* `Modules <Recipes-Modules>`_
