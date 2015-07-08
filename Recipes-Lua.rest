@@ -1,0 +1,29 @@
+-------------------------------------------------------------------------------
+ General
+-------------------------------------------------------------------------------
+
+=============================================
+How I can start my Lua script using Tarantool
+=============================================
+
+Just run it using `tarantool` executable:
+
+.. code-block:: bash
+
+    $ tarantool myscript.lua
+
+For `hash-bang <http://en.wikipedia.org/wiki/Shebang_%28Unix%29>`_  replace
+
+.. code-block:: lua
+
+    #!/usr/bin/lua
+
+    print('lua code')
+
+with
+
+.. code-block:: lua
+
+    #!/usr/bin/env tarantool
+
+    print('lua code')
