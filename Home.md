@@ -7,6 +7,7 @@
 The bits:
 
 * [[FAQ]]
+* [[Recipes]]
 * [[ChangeLog]]
 * [[Developer information]]
 * [[Python example]]
