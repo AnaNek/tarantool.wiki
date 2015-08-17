@@ -7,6 +7,7 @@
   - [Console Client](Interactive console)
   - [box.tuple TODO](Tuples TODO)
   - [[Functional indexes]]
+  - [[Cluster Configuration]]
 
 ## Prototyped
 
