@@ -1,6 +1,9 @@
 ## Proposal
 
-Implement the common configuration for asynchronous replication, bsync and sharding:
+Implement the common configuration and monitoring for asynchronous replication,
+synchronous replication (bsync) and sharding.
+
+## Configuration
 
 ```lua
 box.cfg {
@@ -25,6 +28,29 @@ box.cfg {
 
 ![Cluster Configuration](images/Cluster Configuration.png)
 
+Available keys for `peer`:
+
+* `uri` - remote URI (login:password@host:port)
+* `zone` - sharding zone
+* `replica\_set` - replication set
+
+## Monitoring
+
+```yaml
+> box.info.replication
+---
+- host_1:
+    peer:
+      host: <host>
+      family: <family>
+      port: <port>
+    status: connected
+    idle: <idle>
+    vclock: {1: 4}
+    type: upstream
+```
+
 ## TODO
 
-* default `port`, `login` and `password`
+* default `port`, `login` and `password` options in cfg
+* how to get peer name for connected replicas
