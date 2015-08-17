@@ -1,3 +1,7 @@
+**THIS PAGE is outdated, please consult https://gist.github.com/rtsisyk/aa95cf9ed9bbb538ff80**
+
+
+
 # Tarantool Plugin API
 
 In Tarantool, in addition to Lua stored procedures, it's possible
