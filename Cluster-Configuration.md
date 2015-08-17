@@ -6,9 +6,9 @@ Implement the common configuration for asynchronous replication, bsync and shard
 box.cfg {
     replication = {
         peers = {
-            { uri = 'localhost:33130', zone = '0' };
-            { uri = 'localhost:33131', zone = '1' };
-            { uri = 'localhost:33132', zone = '2' };
+            { uri = 'localhost:33130', zone = 'moscow', replica_set='0' };
+            { uri = 'localhost:33131', zone = 'ny', replica_set='0' };
+            { uri = 'localhost:33132', zone = 'london', replica_set='0' };
         };
         login = "default login if not specified in peers";
         password = "";
@@ -24,4 +24,3 @@ box.cfg {
 ## TODO
 
 * default `port`, `login` and `password`
-* replica set configuration
