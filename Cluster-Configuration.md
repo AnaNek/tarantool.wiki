@@ -7,7 +7,7 @@ synchronous replication (bsync) and sharding.
 
 ```lua
 box.cfg {
-    replication = {
+    cluster = {
         peers = {
             server_1 = { uri = '192.168.0.1', zone = 'mow', replica_set = 0 };
             server_2 = { uri = '192.168.8.1', zone = 'ny', replica_set=1 };
@@ -37,7 +37,7 @@ Available keys for `peer`:
 ## Monitoring
 
 ```yaml
-> box.info.replication
+> box.info.cluster
 ---
 - 1:
     name: server1
