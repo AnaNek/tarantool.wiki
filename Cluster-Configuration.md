@@ -39,15 +39,23 @@ Available keys for `peer`:
 ```yaml
 > box.info.replication
 ---
-- host_1:
-    peer:
+- 1:
+    name: server1
+    uri: '192.178.0.1' # without password
+    zone: mow
+    replica_set: 0
+    lag: 10 # max(uplink.lag, downlink.lag)
+    vclock: { 1: 32 (+3), 2: 33 (-3) }
+    uplink:
+      status: connected
       host: <host>
       family: <family>
       port: <port>
-    status: connected
-    idle: <idle>
-    vclock: {1: 4}
-    type: upstream
+    downlink:
+      status: connected
+      host: <host>
+      family: <family>
+      port: <port>
 ```
 
 ## TODO
