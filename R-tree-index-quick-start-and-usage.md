@@ -4,6 +4,12 @@ s = box.schema.create_space("test")
 i = s:create_index('primary', { type = 'HASH', parts = {1, 'num'} })
 r = s:create_index('spatial', { type = 'RTREE', unique = false, parts = {2, 'array'} })
 ```
+One can set the dimension of R-tree space:
+```
+r2 = s:create_index('spatial', { type = 'RTREE', unique = false, dimension = 8, parts = {3, 'array'} })
+```
+The default dimension of an R-tree index is 2, that is 2D space. Now dimension if R-tree index is limited by 20. The following spec and examples are presented for 2D case unless otherwise stated.
+
 Corresponding tuple field thus must be an array of 2 or 4 numbers. 2 numbers mean a point {x, y}; 4 numbers mean a rectangle {x1, y1, x2, y2}, where (x1, y1) and (x2, y2) - diagonal point of the rectangle.
 ```
 s:insert{1, {1, 1}}
@@ -84,5 +90,40 @@ r:select({1, 1}, {iterator='neighbor', limit=5})
   - [21, [2, 1, 3, 2]]
   - [22, [2, 2, 3, 3]]
   - [31, [3, 1, 4, 2]]
+...
+```
+Warning: Don't forget that select NEIGHBOR iterator without limit extract entire space (in order of increasing distance of cause), and that could be tons of data with corresponding performance. And another my favourite mistake is to specify iterator type without quotes, in such way: r:select(rect, {iterator = LE}), and that leads to silent EQ select, 'cause LE is undefined variable and treated as nil, so iterator is unset and default used. So please don't forget quotes.
+
+3D, 4D and more dimensional R-tree indexes works in the same way as 2D except that user must specify more coordinates in requests. Here's short example of using 4D tree:
+```
+s = box.schema.create_space('test')
+---
+...
+i = s:create_index('primary', { type = 'HASH', parts = {1, 'num'} })
+---
+...
+r = s:create_index('spatial', { type = 'RTREE', unique = false, dimension = 4, parts = {2, 'array'} })
+---
+...
+s:insert{1, {1, 2, 3, 4}} -- insert 4D point
+---
+- [1, [1, 2, 3, 4]]
+...
+s:insert{2, {1, 1, 1, 1, 2, 2, 2, 2}} -- insert 4D box
+---
+- [2, [1, 1, 1, 1, 2, 2, 2, 2]]
+...
+r:select{1, 2, 3, 4} -- find exact point
+---
+- - [1, [1, 2, 3, 4]]
+...
+r:select({0, 0, 0, 0, 3, 3, 3, 3}, {iterator = 'LE'}) -- select from 4D box
+---
+- - [2, [1, 1, 1, 1, 2, 2, 2, 2]]
+...
+r:select({0, 0, 0, 0}, {iterator = 'neighbor'}) -- select neighbours
+---
+- - [2, [1, 1, 1, 1, 2, 2, 2, 2]]
+  - [1, [1, 2, 3, 4]]
 ...
 ```
