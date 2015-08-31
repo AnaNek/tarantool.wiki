@@ -16,20 +16,20 @@ You can set delimiter and quote character:
     opts.quote = '"'
 ```
 Input/output works through readable/writable objects, for example files or sockets.
-Readable object has method read(N), which returns N or less bytes as string.
-Writable object has method write(string), which sends string to output.
+Readable object has method `read(N)`, which returns `N` or less bytes as string.
+Writable object has method `write(string)`, which sends string to output.
 
 ## Functions
 #### iterate
 It's able to iterate over csv file and read line by line.
 ```lua csv.iterate = function(readable[, opts])```
 Parameters:
-`readable` must be string or object with method read(num) returns string
-`opts.chunk_size` (default 4096). Parser will read by chunk_size symbols
-`opts.delimiter` (default ',').
-`opts.quote_char` (default '"'). 
-`opts.skip_head_lines` (default 0). Skip header. 
---@return iter function, iterator state
+* `readable` - must be string or object with method read(num) returns string
+* `opts.chunk_size`  - Parser will read by chunk_size symbols. Default 4096.
+* `opts.delimiter` - Default ','.
+* `opts.quote_char` - Default '"'.
+* `opts.skip_head_lines` - Skip header. Default 0.
+Returns iter function, iterator state
 
 Example:
 ```lua
