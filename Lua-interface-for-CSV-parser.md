@@ -22,14 +22,16 @@ Writable object has method `write(string)`, which sends string to output.
 ## Functions
 #### iterate
 It's able to iterate over csv file and read line by line.
-```lua csv.iterate = function(readable[, opts])```
+```lua 
+csv.iterate = function(readable[, opts])
+```
 Parameters:
 * `readable` - must be string or object with method read(num) returns string
 * `opts.chunk_size`  - Parser will read by chunk_size symbols. Default 4096.
-* `opts.delimiter` - Default ','.
-* `opts.quote_char` - Default '"'.
+* `opts.delimiter` - Default `,`.
+* `opts.quote_char` - Default `"`.
 * `opts.skip_head_lines` - Skip header. Default 0.
-Returns iter function, iterator state
+* Returns iter function, iterator state
 
 Example:
 ```lua
@@ -46,21 +48,27 @@ Output:
     none    ,comma in field and "quote"
 ```
 ## load
+Parse csv and make table.
+```lua
 csv.load = function(readable[, opts])
---@brief parse csv and make table
---@param opts like in iterate
---@return table
-If csv file has a header, it may be skipped, with option skip_head_lines = 1 (if header is just 1 line)
+```
+Parameters such as `iterate`.
+If csv file has a header, it may be skipped, with option `skip_head_lines = 1` (if header is just 1 line)
 
+## dump
+Dump tuple or table as CSV.
+```lua
 csv.dump = function(t[, opts, writable])
---@brief dumps tuple or table as csv
---@param t is tuple or table
---@param writable must be object with method write(string) like file or socket
---@param opts.delimiter (default ',').
---@param opts.quote_char (default '"'). 
---@return there is no writable it returns csv as string
+```
+Parametres:
+* `t` is tuple or table
+* `writable` must be object with method write(string) like file or socket
+* `opts.delimiter` (default ',').
+* `opts.quote_char` (default '"'). 
+* It returns CSV as string, if no writeble.
 
 Example:
+```lua
     f = require("fio").open("dump.csv", { "O_WRONLY", "O_TRUNC" , "O_CREAT"}, 0x1FF)
     multiline_header = {{'csv example'}, {'3 numbers per string:'}}
     csv.dump(multiline_header, f)
@@ -68,7 +76,9 @@ Example:
     t = {i, i + 1, i + 2} 
     s = csv.dump(t, f) 
     end
+```
 dump.csv:
+```
     csv example
     3 numbers per string:
     0,1,2
@@ -76,4 +86,4 @@ dump.csv:
     6,7,8
     9,10,11
     12,13,14
-
+```
