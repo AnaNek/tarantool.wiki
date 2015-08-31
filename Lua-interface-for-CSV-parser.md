@@ -35,7 +35,7 @@ Parameters:
 
 Example:
 ```lua
-    csv = require('csv')
+    csv = require("csv")
     f = require("fio").open("example.txt", { "O_RDONLY"})
     for i, tup in csv.iterate(f) do
         print(tup[1], tup[2], tup[3])
@@ -70,7 +70,7 @@ Parameters:
 
 Example:
 ```lua
-    csv = require('csv')
+    csv = require("csv")
     f = require("fio").open("dump.csv", { "O_WRONLY", "O_TRUNC" , "O_CREAT"}, 0x1FF)
     multiline_header = {{'csv example'}, {'3 numbers per string:'}}
     csv.dump(multiline_header, f)
