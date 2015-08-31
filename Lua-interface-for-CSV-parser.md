@@ -60,7 +60,7 @@ Dump tuple or table as CSV.
 ```lua
 csv.dump = function(t[, opts, writable])
 ```
-Parametres:
+Parameters:
 * `t` is tuple or table
 * `writable` must be object with method write(string) like file or socket
 * `opts.delimiter` (default ',').
