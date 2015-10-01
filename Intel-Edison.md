@@ -5,7 +5,7 @@ The Intel® Edison development platform is the first in a series of low-cost, pr
 ## Hardware
 
 + Board with 70-pin connector, 35.5 × 25.0 × 3.9 mm (1.4 × 1.0 × 0.15 inches) max
-+ 22nm Intel® Intel® Atom™ x86_64 SoC at 500MHz with HyperThreading + 32-bit Intel® Quark™ (nobody 
++ 22nm Intel® Intel® Atom™ x86_64 SoC at 500MHz with HyperThreading + 32-bit Intel® Quark™
 + 1 GB LPDDR3 POP memory (2 channel 32bits @ 800MT/sec)
 + 4 GB EMMC
 + Integrated dual-band Wi-Fi and Bluetooth 4.0 with LE support Broadcom 43340 chip
