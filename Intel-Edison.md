@@ -107,6 +107,9 @@ roman@desktop:~tarantool$ make
 
 Please note that `-DCMAKE_INSTALL_PREFIX` is needed for CMake to find libreadline headers.
 
+Copy `./src/tarantool` binary to your device via `ssh`.
+Yocto/OpenEmbeddeded recipes are not implemented yet.
+
 ## Building Tarantool on Device
 
 You can also build Tarantool directly on the device.
@@ -119,17 +122,22 @@ You can also build Tarantool directly on the device.
 
 Please file a ticket if this build fails.
 
-## Installing Tarantool
+## Running Tarantool
 
-Copy `./src/tarantool` binary to your device via `ssh`.
-Yocto/OpenEmbeddeded recipes are not implemented yet.
+    $ tarantool
+    tarantool> roman@edison:~/tarantool$ ./src/tarantool 
+    Failed to set locale to C.UTF-8
+    ./src/tarantool: version 1.6.6-227-ga126d14
+    type 'help' for interactive help
+    tarantool> box.cfg { slab_alloc_arena = 0.5 }
+
 
 ## Known Issues
 
-Primary features (app server, box) work properly.
-However, entire test suite has never been run on the device due to dependency requirements.
+Primary features (app server, box) work properly. Some tests in test suite fails due to missing locales.
 
-* https://github.com/tarantool/tarantool/issues/630
+* Local-dependent features doesn't work due to missing locales - ignore "Failed to set locale to C.UTF-8)".
+* Default value of 'box.cfg { slab_alloc_arena = xx }` is more than available memore - use smaller value of `slab_alloc_arena` `box.cfg { slab_alloc_arena = 0.5 }`
 
 ## How to Get
 
