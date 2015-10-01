@@ -137,7 +137,7 @@ Please file a ticket if this build fails.
 Primary features (app server, box) work properly. Some tests in test suite fails due to missing locales.
 
 * Local-dependent features doesn't work due to missing locales - ignore "Failed to set locale to C.UTF-8)".
-* Default value of 'box.cfg { slab_alloc_arena = xx }` is great than available memory - use lesser value of `slab_alloc_arena` `box.cfg { slab_alloc_arena = 0.5 }`
+* Default value of `box.cfg { slab_alloc_arena = xx }` is great than available memory - use smaller value, e.g. `box.cfg { slab_alloc_arena = 0.5 }`
 
 ## How to Get
 
