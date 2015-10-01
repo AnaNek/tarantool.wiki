@@ -69,7 +69,7 @@ Linux edison 3.10.17-poky-edison+ #1 SMP PREEMPT Sun Nov 23 09:51:25 MSK 2014 i6
 
 Stock firmware already has nodejs and redis (in some builds) installed by default.
 
-## Building Tarantool
+## Cross-compiling Tarantool 
 
 * Get official [SDK](https://communities.intel.com/docs/DOC-23242) from Intel web-site.
 You need `Edison SDK Linux 64` or `Edison SDK Linux 32`. OS X wasn't tested.
@@ -106,6 +106,18 @@ roman@desktop:~tarantool$ make
 ```
 
 Please note that `-DCMAKE_INSTALL_PREFIX` is needed for CMake to find libreadline headers.
+
+## Building Tarantool on Device
+
+You can also build Tarantool directly on the device.
+
+* Download source tarball from http://tarantool.org/download/
+* Unpack tarball
+* cmake . 
+* make -j2
+* ./src/tarantool
+
+Please file a ticket if this build fails.
 
 ## Installing Tarantool
 
