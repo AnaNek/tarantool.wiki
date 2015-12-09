@@ -12,7 +12,10 @@
 * [LinkedIn Page](https://www.linkedin.com/grp/home?gid=5131662)
 * [Recepies](https://github.com/tarantool/tarantool/wiki/Recipes)
 
+## Local Resources
+
+### Russian
+
 * [Maillist (ru)](https://groups.google.com/forum/#!forum/tarantool-ru) 
 * [Facebook Discussion Group(ru)](https://www.facebook.com/groups/tarantoolru/)
 * [VK Discussion Group (ru)](https://vk.com/tarantooldatabase)
-
