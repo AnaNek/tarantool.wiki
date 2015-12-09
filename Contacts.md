@@ -1,6 +1,7 @@
+## Official Resources
+
 * [Web-Site](http://tarantool.org/)
 * [Issue Tracker](https://github.com/tarantool/tarantool/issues)
-* [Recepies](https://github.com/tarantool/tarantool/wiki/Recipes)
 * [MailList](https://groups.google.com/forum/#!overview) / 
 * [**Quora**](http://www.quora.com/Tarantool)
 * [**Hacker News**](https://hn.algolia.com/?query=tarantool&sort=byPopularity&prefix&page=0&dateRange=all&type=story)
@@ -9,9 +10,8 @@
 * [**YouTube** playlist](http://www.youtube.com/playlist?list=PLcw8FDQoDJqvgxnayUmxKWQ9amjz0dhVf)
 * [**Facebook** Page](https://www.facebook.com/TarantoolDatabase)
 * [**Facebook** Discussion Group](https://www.facebook.com/groups/tarantool)
-* [*LinkedIn**](https://www.linkedin.com/grp/home?gid=5131662)
-
-In the other languages
+* [**LinkedIn**](https://www.linkedin.com/grp/home?gid=5131662)
+* [Recepies](https://github.com/tarantool/tarantool/wiki/Recipes)
 
 ## Russian
 
