@@ -2,7 +2,6 @@
  Recipes
 -------------------------------------------------------------------------------
 
-* `General <Recipes-General>`_
 * `Lua <Recipes-Lua>`_
 * `Network <Recipes-Network>`_
 * `Web <Recipes-Web>`_
