@@ -30,5 +30,14 @@
 * [Важнейшее из искусств: как мы реализовали проигрывание видео в Облаке Mail.Ru](http://habrahabr.ru/company/mailru/blog/272769/).
 * [Как решать проблемы пользователей не за сутки, а за минуты: ускоряем поиск по логам](http://habrahabr.ru/company/mailru/blog/238569/)
 * [Асинхронная работа с Tarantool на Python](http://habrahabr.ru/company/mailru/blog/254727/)
-
-
+* http://habrahabr.ru/company/mailru/blog/272769/
+* http://habrahabr.ru/company/mailru/blog/272141/
+* http://habrahabr.ru/company/mailru/blog/271513/
+* http://habrahabr.ru/company/mailru/blog/264049/
+* http://habrahabr.ru/company/mailru/blog/252065/
+* http://habrahabr.ru/company/mailru/blog/235209/
+* http://habrahabr.ru/company/mailru/blog/231785/
+* http://habrahabr.ru/company/mailru/blog/232981/
+* http://habrahabr.ru/company/mailru/blog/211340/
+* http://habrahabr.ru/company/mailru/blog/192076/
+* http://habrahabr.ru/company/mailru/blog/162625/
