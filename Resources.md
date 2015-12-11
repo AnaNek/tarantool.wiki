@@ -28,3 +28,7 @@
 ### Russian
 
 * [Важнейшее из искусств: как мы реализовали проигрывание видео в Облаке Mail.Ru](http://habrahabr.ru/company/mailru/blog/272769/).
+* [Как решать проблемы пользователей не за сутки, а за минуты: ускоряем поиск по логам](http://habrahabr.ru/company/mailru/blog/238569/)
+* [Асинхронная работа с Tarantool на Python](http://habrahabr.ru/company/mailru/blog/254727/)
+
+
