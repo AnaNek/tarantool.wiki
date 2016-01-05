@@ -28,64 +28,72 @@ An index iterator which wants to create a snapshot will call _matras_create_read
 # Important classes/structures
 
 
-**class space** (represents a user or system Table)
+**Class space** (represents a user or system Table)  
+```
 {  
-  Handler (is a pointer to Engine to be used for table operations)    
+  Handler (is a pointer to Engine to be used for table operations)     
   tuple_format (used in this space)    
   Index list : (dense and sparse)  
   space_def  
   etc  
 }  
+```
+
+**Class Index** : Derived classes are  
+* MemtxIndex : further derived are MemtxTree, MemtxHash, Btree, Bitset  
+* SophiaIndex : further derived indices exist.  See code.  
+* SysviewIndex : further derived indices exist. See code.
 
 
-**class Index** : Derived classes are  
-MemtxIndex : further derived are MemtxTree, MemtxHash, Btree, Bitset  
-
-SophiaIndex : further derived indices exist.  See code.  
-
-SysviewIndex : further derived indices exist. See code.
+**Class Engine** : Derived classes are 
+* MemtxEngine : 
+* SophiaEngine :
+* SysviewEngine.  This is used for schema operations.
 
 
-**class Engine** : Derived classes are MemtxEngine, SophiaEngine and SysviewEngine.  The latter is used for schema operations.
+**Class Handler**: It is a handle to the Engine for doing insert/update/delete operations. Derived classes are MemtxSpace, SophiaSpace, SysviewSpace.
 
 
-**class Handler**: It is a handle to the Engine for doing insert/update/delete operations. Derived classes are MemtxSpace, SophiaSpace, SysviewSpace.
-
-
-**Class txn**  
+**Class txn**
+```  
 {  
-txn_stmt (list of statements in current transaction)   
-Engine pointer  
+  txn_stmt (list of statements in current transaction)  
+  Engine pointer  
 }  
+```
 
 # Process flow for a typical update
 
-lbox_insert (lua function)
-->box_insert/box_replace/box_update()
--->box_process1()
---->process_rw()
-{
----->lookup the schema (space)
----->begin transaction
----->pace->handler->executeReplace/Update/Delete().  (This internally calls commit transaction using txn_commit_stmt)
-}
+```
+lbox_insert (lua function)  
+  box_insert/box_replace/box_update()  
+    box_process1()  
+      process_rw()  
+      {  
+        lookup the schema (space)  
+        begin transaction  
+        space->handler->executeReplace/Update/Delete().  (This internally calls commit transaction using txn_commit_stmt)  
+      }  
+```
 
 Each engine implements the executeReplace/Update/Delete methods mentioned above. For example, this is what Memtx update does
 
-**Memtx::executeUpdate()**
-{
--> tuple_update
----> tuple_update_execute: this creates a “rope” (a short-lived tree which orders field updates before replacing the tuple)
--> tuple_bless
-}
-
+```
+**Memtx::executeUpdate()**  
+{  
+  tuple_update  
+    tuple_update_execute: this creates a “rope” (a short-lived tree which orders field updates before replacing the tuple)  
+  tuple_bless  
+}  
+```
 
 And this is how upsert works
 
-**Memtx::executeUpsert()**
-{
-->tuple_upsert
----> tuple_upsert_execute
-->tuple_bless
-}
-
+```
+**Memtx::executeUpsert()**  
+{  
+  tuple_upsert  
+    tuple_upsert_execute  
+  tuple_bless  
+}  
+```
