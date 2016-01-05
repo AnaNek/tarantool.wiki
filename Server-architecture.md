@@ -79,7 +79,7 @@ lbox_insert (lua function)
 Each engine implements the executeReplace/Update/Delete methods mentioned above. For example, this is what Memtx update does
 
 ```
-**Memtx::executeUpdate()**  
+MemtxSpace::executeUpdate()  
 {  
   tuple_update  
     tuple_update_execute: this creates a “rope” (a short-lived tree which orders field updates before replacing the tuple)  
@@ -90,7 +90,7 @@ Each engine implements the executeReplace/Update/Delete methods mentioned above.
 And this is how upsert works
 
 ```
-**Memtx::executeUpsert()**  
+MemtxSpace::executeUpsert()
 {  
   tuple_upsert  
     tuple_upsert_execute  
