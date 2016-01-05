@@ -4,8 +4,8 @@ Three threads run in the Tarantool process (see calls to _cord_costart_)
 
 1. Main transaction thread    
 2. WAL (write-ahead log) thread (_wal_writer_f_)    
-3. Networking (_net_cord_f_)
-( Also replication ? )
+3. Networking (_net_cord_f_)  
+4. Replication ?
 
 Any two threads communicate using the internal _cbus_ API.  A _cbus_ consists of 2 one-way cpipes.  Two threads can create and send _cmsg_ to each other.  Various types of _cmsg_ have been defined such as _wal_request_, _iproto_msg_, _iproto_set_listen_msg_.
 
@@ -30,18 +30,18 @@ An index iterator which wants to create a snapshot will call _matras_create_read
 
 **class space** (represents a user or system Table)
 `{
-  Handler (is a pointer to Engine to be used for table operations)
-  tuple_format (used in this space)
-  Index list : (dense and sparse)
-  space_def
-  ... etc...
+  Handler (is a pointer to Engine to be used for table operations)  
+  tuple_format (used in this space)  
+  Index list : (dense and sparse)  
+  space_def  
+  etc  
 }`
 
 
-**class Index** : Derived classes are
-MemtxIndex : further derived are MemtxTree, MemtxHash, Btree, Bitset
-SophiaIndex : further derived (see code)
-SysviewIndex : further derived (see code)
+**class Index** : Derived classes are  
+MemtxIndex : further derived are MemtxTree, MemtxHash, Btree, Bitset  
+SophiaIndex : further derived (see code)  
+SysviewIndex : further derived (see code)  
 
 
 **class Engine** : Derived classes are MemtxEngine, SophiaEngine and SysviewEngine (schema operations)
@@ -50,11 +50,11 @@ SysviewIndex : further derived (see code)
 **class Handler**: It is a handle to the Engine for doing insert/update/delete operations. Derived classes are MemtxSpace, SophiaSpace, SysviewSpace.
 
 
-**Class txn**
-{
-  txn_stmt (list of statements in current transaction)
-  Engine pointer
-}
+**Class txn**  
+`{  
+  txn_stmt (list of statements in current transaction)  
+  Engine pointer  
+`}  
 
 
 
