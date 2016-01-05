@@ -76,7 +76,7 @@ lbox_insert (lua function)
       }  
 ```
 
-Each engine implements the executeReplace/Update/Delete methods mentioned above. For example, this is what Memtx update does
+Each engine implements the executeReplace/Update/Delete methods seen in the pseudo-code above. For example, this is what Memtx update does
 
 ```
 MemtxSpace::executeUpdate()  
