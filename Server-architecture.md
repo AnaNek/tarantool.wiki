@@ -1,11 +1,20 @@
 # Threads and inter-thread communication
 
-Three threads run in the Tarantool process (see calls to _cord_costart_)  
+Three main threads run in the Tarantool process (see calls to _cord_costart_)  
 
 1. Main transaction thread    
 2. WAL (write-ahead log) thread (_wal_writer_f_)    
 3. Networking (_net_cord_f_)  
-4. Replication ?
+
+There are also helper, less important threads:
+
+1. For replication relays, i.e. asynchronous replication, a separate thread is created 
+for each connected client. The thread's job is to watch the server binary log
+and feed it to the client, following the client's position in the log. Since each client may point at
+a different position in the log, and can run at different speed, this is done in a dedicated thread per
+client. 
+2. There is a thread pool for ad-hoc asynchronous tasks, such as DNS resolver or fsync(), see etp_init()
+3. There are openmp internal threads which we use for parallel sorting. See #pragma openmp
 
 Any two threads communicate using the internal _cbus_ API.  A _cbus_ consists of 2 one-way _cpipes_.  Two threads can create and send _cmsg_ to each other.  Various types of _cmsg_ have been defined such as _wal_request_, _iproto_msg_, _iproto_set_listen_msg_.
 
@@ -17,13 +26,15 @@ The _cpipe_ mechanism is internally implemented as a 3-stage pipeline to reduce 
 
 LIGHT (_light.h_) stands for Linear Hash Table. It uses an extensible hashing scheme using a variable bitmask over the hash value to amortize the cost of index growth during tuple inserts.
 
+BPS (b+*) stands for in-memory b+* tree.
+
 ## Index and Matras  
 
 Each index structure has a _struct matras_ allocator as a data member to allocate index entries. Matras IDs that are returned by the allocator are 32-bit. Hence each index can contain maximum 2 billion entries.
 
 An index which wants to point the Matras ID to a new location will call _matras_touch_() (see calls in _bps_tree_touch_block_ and _light.h_).
 
-An index iterator which wants to create a snapshot will call _matras_create_read_view_(). This function is not called for primary keys, since they dont need view stability.
+An index iterator which wants to create a snapshot will call _matras_create_read_view_(). This function is not called for secondary keys, since they don't need view stability.
 
 # Important classes/structures
 
@@ -72,8 +83,9 @@ lbox_insert (lua function)
       {  
         lookup the schema (space)  
         begin transaction  
-        space->handler->executeReplace/Update/Delete().  (This internally calls commit transaction using txn_commit_stmt)  
-      }  
+        space->handler->executeReplace/Update/Delete().  
+        commit transaction using txn_commit_stmt     
+      } 
 ```
 
 Each engine implements the executeReplace/Update/Delete methods seen in the pseudo-code above. For example, this is what Memtx update does
