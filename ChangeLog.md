@@ -154,8 +154,7 @@ https://github.com/tarantool/tarantool/issues?q=milestone%3A1.6.8+is%3Aclosed
   [#1222](https://github.com/tarantool/tarantool/issues/1222)
 * Ubuntu Vivid, Fedora 20, Fedora 21 were deprecated due to EOL.
 * i686 packages were deprecated. Please use our RPM and DEB specs to build these on your infrastructure.
-* Official repositories at [tarantool.org](http://tarantool.org) were moved to a cloud hosting.
-  Please upgrade your `yum.repos.d` and apt `source.list.d` according to instructions at http://tarantool.org/download.html
+* Please update your `yum.repos.d` and/or apt `sources.list.d` according to instructions at http://tarantool.org/download.html
 
 About Tarantool. Tarantool is a general purpose database with MsgPack/JSON
 data format, ACID transactions, secondary indexes, master-master replication,
