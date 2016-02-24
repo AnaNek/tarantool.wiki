@@ -6,7 +6,8 @@
 
 * Tarantool 1.6.8 fully supports ARMv7 processors. Now it possible to use Tarantool on the wide range of consumer devices, starting from popular Raspberry PI 2 to coin-size embedded boards and noname mini-micro-nano-PCs.
   [#1153](https://github.com/tarantool/tarantool/issues/1153)
-* Sophia was upgraded to [v2.1](https://github.com/pmwkaa/sophia/releases/tag/version_2.1):
+
+* Sophia was upgraded to [v2.1](https://github.com/pmwkaa/sophia/releases/tag/version_2.1) (please see [Incompatible changes](#sophia-incompatible) below):
   - Serializable Snapshot Isolation (SSI)
   - RAM Storage Mode
   - Anti-Cache Storage Mode
@@ -17,8 +18,6 @@
   - Snapshot implementation for Faster Recovery
   - Upsert reorganizations and fixes
   - New Performance metrics
-
-  Please see [Incompatible changes](#sophia-incompatible) below.
 * The number of supported indexes per space increased to 128
   [#1311](https://github.com/tarantool/tarantool/issues/1311)
 * Support for random time intervals for snapshot daemon
@@ -33,7 +32,7 @@
   [#1169](https://github.com/tarantool/tarantool/issues/1169)
 * Comparators optimization for multi-part indexes - up 30% performance boost for some cases
   [#969](https://github.com/tarantool/tarantool/issues/969)
-* Allocators optimizations - up to 10% performance boost
+* Allocators optimizations - up to 15% performance boost
   [#1298](https://github.com/tarantool/tarantool/issues/1298)
 * New native `systemd` configuration with support of multi-instance management
   and daemon supervision (CentOS 7 and Fedora 22+ only).
@@ -44,8 +43,9 @@
   Fedora 22/23 and EPEL (CentOS/RHEL) packages are coming soon.
 * Tarantool formula was accepted to official Homebrew repository
   [#580](https://github.com/tarantool/tarantool/issues/580)
-* Full support for FreeBSD 10 without needs to GCC
-* Add support for musl libc
+* Add support for clang on FreeBSD
+  [#786](https://github.com/tarantool/tarantool/issues/786)
+* Add support for musl libc which is used by Alpine Linux and Docker images.
   [#1249](https://github.com/tarantool/tarantool/issues/1249)
 * Add support for GCC 6.0
 
