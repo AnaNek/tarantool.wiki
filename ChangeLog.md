@@ -4,7 +4,7 @@
 
 ## Functionality added or changed:
 
-* Tarantool 1.6.8 now fully supports ARMv7 processors.
+* Tarantool 1.6.8 now fully supports ARMv7 (armhf) processors.
   https://github.com/tarantool/tarantool/issues/1153
   https://www.facebook.com/TarantoolDatabase/posts/878894492229452
 * Sophia was upgraded to v2.1:
