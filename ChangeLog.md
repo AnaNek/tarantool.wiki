@@ -8,6 +8,12 @@ Release tag is `1.6.8-524-gec0269c`
 
 * Tarantool 1.6.8 fully supports ARMv7<sup>[*](#footnote1)</sup> processors. Now it possible to use Tarantool on the wide range of consumer devices, starting from popular Raspberry PI 2 to coin-size embedded boards and noname mini-micro-nano-PCs.
   [#1153](https://github.com/tarantool/tarantool/issues/1153)
+* Allow to remove servers with non-zero LSN from _cluster space
+  [#1219](https://github.com/tarantool/tarantool/issues/1219)
+* Support for random time intervals for snapshot daemon
+  [#732](https://github.com/tarantool/tarantool/issues/732)
+* net.box now automatically reloads space and index definitions
+  [#1183](https://github.com/tarantool/tarantool/issues/1183)
 * Sophia was upgraded to [v2.1](https://github.com/pmwkaa/sophia/releases/tag/version_2.1) (please note [incompatible changes](#sophia-incompatible) below):
   - Serializable Snapshot Isolation (SSI)
   - RAM Storage Mode
@@ -21,12 +27,6 @@ Release tag is `1.6.8-524-gec0269c`
   - New Performance metrics
 * The number of supported indexes per space was increased to 128
   [#1311](https://github.com/tarantool/tarantool/issues/1311)
-* Support for random time intervals for snapshot daemon
-  [#732](https://github.com/tarantool/tarantool/issues/732)
-* Allow to remove servers with non-zero LSN from _cluster space
-  [#1219](https://github.com/tarantool/tarantool/issues/1219)
-* net.box now automatically reloads space and index definitions
-  [#1183](https://github.com/tarantool/tarantool/issues/1183)
 * box.info.cluster.uuid contains server UUID
   [#1117](https://github.com/tarantool/tarantool/issues/1117)
 * `fiber.storage()` API is now documented
