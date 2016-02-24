@@ -25,8 +25,18 @@ Release tag is `1.6.8-524-gec0269c`
   - Snapshot implementation for Faster Recovery
   - Upsert reorganizations and fixes
   - New Performance metrics
+* Comparators optimization for multi-part indexes - up 30% performance boost for some cases
+  [#969](https://github.com/tarantool/tarantool/issues/969)
+* Allocators optimizations - up to 15% performance boost
+  [#1298](https://github.com/tarantool/tarantool/issues/1298)
+* Speed up replication relay by avoiding unnecessary directory scans
+  [#1150](https://github.com/tarantool/tarantool/issues/1150)
 * The number of supported indexes per space was increased to 128
   [#1311](https://github.com/tarantool/tarantool/issues/1311)
+* New native `systemd` configuration with support of multi-instance management
+  and daemon supervision (CentOS 7 and Fedora 22+ only).
+  Please note [Incompatible changes](#systemd-incompatible) below).
+  [#1264](https://github.com/tarantool/tarantool/issues/1264)
 * box.info.cluster.uuid contains server UUID
   [#1117](https://github.com/tarantool/tarantool/issues/1117)
 * `fiber.storage()` API is now documented
@@ -34,16 +44,6 @@ Release tag is `1.6.8-524-gec0269c`
 * `clock` module is now documented
   http://tarantool.org/doc/reference/clock.html
   [#1170](https://github.com/tarantool/tarantool/issues/1170)
-* Comparators optimization for multi-part indexes - up 30% performance boost for some cases
-  [#969](https://github.com/tarantool/tarantool/issues/969)
-* Allocators optimizations - up to 15% performance boost
-  [#1298](https://github.com/tarantool/tarantool/issues/1298)
-* Speed up replication relay by avoiding unnecessary directory scans
-  [#1150](https://github.com/tarantool/tarantool/issues/1150)
-* New native `systemd` configuration with support of multi-instance management
-  and daemon supervision (CentOS 7 and Fedora 22+ only).
-  Please note [Incompatible changes](#systemd-incompatible) below).
-  [#1264](https://github.com/tarantool/tarantool/issues/1264)
 * Tarantool package was accepted to the official [Fedora repositories]
   (https://apps.fedoraproject.org/packages/tarantool). EPEL (CentOS/RHEL) packages are coming soon.
 * Tarantool brew formula (OS X) was accepted to the official Homebrew repository
@@ -147,10 +147,10 @@ https://github.com/tarantool/tarantool/issues?q=milestone%3A1.6.8+is%3Aclosed
 * <a name="sophia-incompatible"></a>Sophia was upgraded to v2.1 to fix upsert, memory corruption and other bugs.
   Sophia v2.1 doesn't support old v1.1 data format due to incompatible changes
   in Sophia upstream. Please consider to use Tarantool replication to upgrade.
-  Sorry for that. Tarantool Team managed to synchornize release cycles of
+  Tarantool Team managed to synchornize release cycles of
   Sophia and Tarantool. Sophia development now goes together hand in hand with
-  Tarantool: 1.6.x series will receive all bugfixes and backware-compatibility
-  features. All other changes will go to 1.7.x series.
+  Tarantool: 1.6.x series will receive all bugfixes.
+  All features will go to 1.7.x series.
   [#1222](https://github.com/tarantool/tarantool/issues/1222)
 * Ubuntu Vivid, Fedora 20, Fedora 21 were deprecated due to EOL.
 * i686 packages were deprecated. Please use our RPM and DEB specs to build these on your infrastructure.
