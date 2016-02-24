@@ -4,7 +4,7 @@
 
 ## Functionality added or changed
 
-* Tarantool 1.6.8 now fully supports ARMv7 (armhf) processors. ARM port bring support for the wide range of consumer devices, starting from popular Raspberry PI 2 to coin-size embedded boards and noname mini-micro-nano-PCs. Let's try Tarantool everywhere!
+* Tarantool 1.6.8 fully supports ARMv7 processors. Now it possible to use Tarantool on the wide range of consumer devices, starting from popular Raspberry PI 2 to coin-size embedded boards and noname mini-micro-nano-PCs.
   [#1153](https://github.com/tarantool/tarantool/issues/1153)
 * Sophia was upgraded to [v2.1](https://github.com/pmwkaa/sophia/releases/tag/version_2.1):
   - Serializable Snapshot Isolation (SSI)
@@ -19,35 +19,35 @@
   - New Performance metrics
 
   Please see [Incompatible changes](#sophia-incompatible) below.
+* The number of supported indexes per space increased to 128
+  [#1311](https://github.com/tarantool/tarantool/issues/1311)
 * Support for random time intervals for snapshot daemon
   [#732](https://github.com/tarantool/tarantool/issues/732)
 * Allow to remove servers with non-zero LSN from _cluster space
   [#1219](https://github.com/tarantool/tarantool/issues/1219)
-* The number of supported indexes per space increased to 128
-  [#1311](https://github.com/tarantool/tarantool/issues/1311)
-* net.box now automatically reloads data schema (space and index definitions)
+* net.box now automatically reloads space and index definitions on change
   [#1183](https://github.com/tarantool/tarantool/issues/1183)
 * box.info.cluster.uuid contains server UUID
   [#1117](https://github.com/tarantool/tarantool/issues/1117)
 * fiber.storage() API is now documented
   [#1169](https://github.com/tarantool/tarantool/issues/1169)
-* Performance optimization for multi-part indexes - up 30% boost in some cases
+* Comparators optimization for multi-part indexes - up 30% performance boost for some cases
   [#969](https://github.com/tarantool/tarantool/issues/969)
-* Performance optimizations in allocators - up to 10% boost
+* Allocators optimizations - up to 10% performance boost
   [#1298](https://github.com/tarantool/tarantool/issues/1298)
-* New native systemd configuration with support of multi-instance management
-  and daemon supervision for CentOS 7 and Fedora 22+.
+* New native `systemd` configuration with support of multi-instance management
+  and daemon supervision (CentOS 7 and Fedora 22+ only).
   [#1264](https://github.com/tarantool/tarantool/issues/1264)
-  Please see 'Incompatile changes' below).
-* Tarantool was accepted to official Fedora repositories:
-  https://apps.fedoraproject.org/packages/tarantool
-  Fedora 22/23 and EPEL6/7 packages are cooming soon.
-* Tarantool was acceped to official Homebrew repository
+  Please see [Incompatible changes](#systemd-incompatible) below).
+* Tarantool package was accepted to the official [Fedora repositories]
+  (https://apps.fedoraproject.org/packages/tarantool).
+  Fedora 22/23 and EPEL (CentOS/RHEL) packages are coming soon.
+* Tarantool formula was accepted to official Homebrew repository
   [#580](https://github.com/tarantool/tarantool/issues/580)
-* Full support for FreeBSD 10 without need to GCC
+* Full support for FreeBSD 10 without needs to GCC
 * Add support for musl libc
   [#1249](https://github.com/tarantool/tarantool/issues/1249)
-* Add support for GCC 6.0 on all platforms
+* Add support for GCC 6.0
 
 ## Bugs fixed:
 
@@ -114,7 +114,7 @@ https://github.com/tarantool/tarantool/issues?q=milestone%3A1.6.8+is%3Aclosed
 
 ## Incompatible changes and possible caveats
 
-* RPM packages for CentOS 7 / RHEL 7 and Fedora 22+ now use native systemd
+* <a name="systemd-incompatible"></a>RPM packages for CentOS 7 / RHEL 7 and Fedora 22+ now use native systemd
   configuration without legacy sysvinit shell scripts. Systemd provides it own
   facilities for multi-instance management. To upgrade please perform the
   following steps:
@@ -128,7 +128,7 @@ https://github.com/tarantool/tarantool/issues?q=milestone%3A1.6.8+is%3Aclosed
      systemd-enabled platforms.
   Refer to http://tarantool.org/doc/book/administration.html for additional
   information.
-* <a name="sophia-incompatible"></a> Sophia was upgraded to v2.1 to fix upsert, memory corruption and other bugs.
+* <a name="sophia-incompatible"></a>Sophia was upgraded to v2.1 to fix upsert, memory corruption and other bugs.
   Sophia v2.1 doesn't support old v1.1 data format due to incompatible changes
   in Sophia upstream. Please consider to use Tarantool replication to upgrade.
   Sorry for that. Tarantool Team managed to synchornize release cycles of
