@@ -33,6 +33,8 @@
   [#969](https://github.com/tarantool/tarantool/issues/969)
 * Allocators optimizations - up to 15% performance boost
   [#1298](https://github.com/tarantool/tarantool/issues/1298)
+* Speed up replication relay by avoiding unnecessary directory scans
+  [#1150](https://github.com/tarantool/tarantool/issues/1150)
 * New native `systemd` configuration with support of multi-instance management
   and daemon supervision (CentOS 7 and Fedora 22+ only).
   Please note [Incompatible changes](#systemd-incompatible) below).
@@ -50,7 +52,7 @@
 
 <a name="footnote1">* <b>aarch64</b> may work as well, but we don't real hardware to check.
 
-## Bugs fixed:
+## Bugs fixed
 
 * IPROTO: call returns wrong tuple
   [#291](https://github.com/tarantool/tarantool/issues/291)
@@ -60,9 +62,12 @@
   [#1239](https://github.com/tarantool/tarantool/issues/1239)
 * Fix UPSERT with Sophia
   [#1162](https://github.com/tarantool/tarantool/issues/1162)
+* Fix stack overflow in Sophia on FreeBSD and/or OS X
+  [#1217](https://github.com/tarantool/tarantool/issues/1217)
+  [#1337](https://github.com/tarantool/tarantool/issues/1337)
 * Box.once should wait before the server enters RW mode
   [#1075](https://github.com/tarantool/tarantool/issues/1075)
-* Fix crash in Crash in matras_touch() on TREE index
+* Crash in matras_touch() on TREE index
   [#1185](https://github.com/tarantool/tarantool/issues/1185)
 * index:count() is not O(1)
   [#1323](https://github.com/tarantool/tarantool/issues/1323)
@@ -80,13 +85,8 @@
   [#1230](https://github.com/tarantool/tarantool/issues/1230)
 * Fix global variables in snapshot_daemon
   [#1218](https://github.com/tarantool/tarantool/issues/1218)
-* Fix stack overflow in Sophia on FreeBSD and/or OS X
-  [#1217](https://github.com/tarantool/tarantool/issues/1217)
-  [#1337](https://github.com/tarantool/tarantool/issues/1337)
 * Crash tarantool on load CSV
   [#1208](https://github.com/tarantool/tarantool/issues/1208)
-* Speed up replication relay by avoiding unnecessary directory scans
-  [#1150](https://github.com/tarantool/tarantool/issues/1150)
 * Release allocated memory after OutOfMemory error
   [#1145](https://github.com/tarantool/tarantool/issues/1145)
 * Address family not supported by protocol if localhost in uri
