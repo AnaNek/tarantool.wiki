@@ -2,7 +2,7 @@
 
 1.6.8 is a maintenance release in 1.6.x series.
 
-## Functionality added or changed:
+## Functionality added or changed
 
 * Tarantool 1.6.8 now fully supports ARMv7 (armhf) processors.
   https://github.com/tarantool/tarantool/issues/1153
@@ -113,7 +113,7 @@
 A full list of fixed bugs is available at
 https://github.com/tarantool/tarantool/issues?q=milestone%3A1.6.8+is%3Aclosed
 
-## Incompatible changes and possible caveats:
+## Incompatible changes and possible caveats
 
 * RPM packages for CentOS 7 / RHEL 7 and Fedora 22+ now use native systemd
   configuration without legacy sysvinit shell scripts. Systemd provides it own
@@ -138,12 +138,13 @@ https://github.com/tarantool/tarantool/issues?q=milestone%3A1.6.8+is%3Aclosed
   features. All other changes will go to 1.7.x series.
   https://github.com/tarantool/tarantool/issues/1222
 
-## New rocks and packages:
+## New rocks and packages
 
 * A new Docker-based buildbot is now used to produce packages for
   Tarantool, all modules and connectors.
 * RPM/DEB repositories aws moved to AWS cloud hosting.
   Thanks packagecloud.io for the great service.
+* Ubuntu Wily, Ubuntu Xenial, Fedora 22, Fedora 23, Fedora 24 now added to the list of supported distributions.
 * 'clock' module is now documented
   http://tarantool.org/doc/reference/clock.html
   https://github.com/tarantool/tarantool/issues/1170
