@@ -27,8 +27,11 @@
   [#1183](https://github.com/tarantool/tarantool/issues/1183)
 * box.info.cluster.uuid contains server UUID
   [#1117](https://github.com/tarantool/tarantool/issues/1117)
-* fiber.storage() API is now documented
+* `fiber.storage()` API is now documented
   [#1169](https://github.com/tarantool/tarantool/issues/1169)
+* `clock` module is now documented
+  http://tarantool.org/doc/reference/clock.html
+  [#1170](https://github.com/tarantool/tarantool/issues/1170)
 * Comparators optimization for multi-part indexes - up 30% performance boost for some cases
   [#969](https://github.com/tarantool/tarantool/issues/969)
 * Allocators optimizations - up to 15% performance boost
@@ -142,17 +145,14 @@ https://github.com/tarantool/tarantool/issues?q=milestone%3A1.6.8+is%3Aclosed
 
 ## New rocks and packages
 
-* Tarantool project switched to a new Docker-based buildbot.
-  The new buildbot significally decrease commit-to-package time and now it possible to install Tarantool, any rock module and connector from official repositories on [tarantool.org](http://tarantool.org).
-* RPM/DEB repositories moved to http://packagecloud.io cloud hosting (backed by Amazon AWS).
-  Thanks packagecloud.io for the great service.
-* `memcached` - turn your tarantool into persistent memcached with replication:
-  https://github.com/tarantool/memcached
+* Tarantool Project switched to a new Docker-based cloud [buildbot](http://github.com/tarantool/build).
+  The new buildbot significantly decreased the commit-to-package time.
+  Official repositories at [tarantool.org](http://tarantool.org) now contains the latest version of tarantool, 
+  all rock module and connectors. 
+* Repositories at [tarantool.org](http://tarantool.org) were moved to http://packagecloud.io cloud hosting (backed by Amazon AWS). Thanks packagecloud.io for the great service.
+* `[memcached](https://github.com/tarantool/memcached)` - turn your Tarantool into persistent memcached with replication
 * `cqueue` now supports Tarantool
   [#1097](https://github.com/tarantool/tarantool/issues/1097)
-* 'clock' module is documented
-  http://tarantool.org/doc/reference/clock.html
-  [#1170](https://github.com/tarantool/tarantool/issues/1170)
 
 About Tarantool. Tarantool is a general purpose database with MsgPack/JSON
 data format, ACID transactions, secondary indexes, master-master replication,
