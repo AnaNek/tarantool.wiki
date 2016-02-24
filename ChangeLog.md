@@ -118,6 +118,16 @@ Release tag is `1.6.8-524-gec0269c`
 A full list of fixed bugs is available at
 https://github.com/tarantool/tarantool/issues?q=milestone%3A1.6.8+is%3Aclosed
 
+## New rocks and packages
+
+* Tarantool Project switched to a new Docker-based cloud [buildbot](http://github.com/tarantool/build).
+  The new buildbot significantly decreased the commit-to-package time.
+  Official repositories at [tarantool.org](http://tarantool.org) now contains the latest version of tarantool, 
+  all rock module and connectors. 
+* Repositories at [tarantool.org](http://tarantool.org) were moved to http://packagecloud.io cloud hosting (backed by Amazon AWS). Thanks packagecloud.io for the great service.
+* [`memcached`](https://github.com/tarantool/memcached) - turn your Tarantool into persistent memcached with replication
+* [`cqueues`](https://github.com/tarantool/tarantool/issues/1097) - embeddable asynchronous networking, threading, and notification framework for Lua (contributed by community).
+
 ## Incompatible changes and possible caveats
 
 * <a name="systemd-incompatible"></a>RPM packages for CentOS 7 / RHEL 7 and Fedora 22+ now use native systemd
@@ -144,16 +154,8 @@ https://github.com/tarantool/tarantool/issues?q=milestone%3A1.6.8+is%3Aclosed
   [#1222](https://github.com/tarantool/tarantool/issues/1222)
 * Ubuntu Vivid, Fedora 20, Fedora 21 were deprecated due to EOL.
 * i686 packages were deprecated. Please use our RPM and DEB specs to build these on your infrastructure.
-
-## New rocks and packages
-
-* Tarantool Project switched to a new Docker-based cloud [buildbot](http://github.com/tarantool/build).
-  The new buildbot significantly decreased the commit-to-package time.
-  Official repositories at [tarantool.org](http://tarantool.org) now contains the latest version of tarantool, 
-  all rock module and connectors. 
-* Repositories at [tarantool.org](http://tarantool.org) were moved to http://packagecloud.io cloud hosting (backed by Amazon AWS). Thanks packagecloud.io for the great service.
-* [`memcached`](https://github.com/tarantool/memcached) - turn your Tarantool into persistent memcached with replication
-* [`cqueues`](https://github.com/tarantool/tarantool/issues/1097) - embeddable asynchronous networking, threading, and notification framework for Lua (contributed by community).
+* Official repositories at [tarantool.org](http://tarantool.org) were moved to a cloud hosting.
+  Please upgrade your `yum.repos.d` and apt `source.list.d` according to instructions at http://tarantool.org/download.html
 
 About Tarantool. Tarantool is a general purpose database with MsgPack/JSON
 data format, ACID transactions, secondary indexes, master-master replication,
