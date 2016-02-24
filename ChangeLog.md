@@ -48,6 +48,8 @@
 * Add support for musl libc which is used by Alpine Linux and Docker images.
   [#1249](https://github.com/tarantool/tarantool/issues/1249)
 * Add support for GCC 6.0
+* Ubuntu Wily, Ubuntu Xenial, Fedora 22, Fedora 23, Fedora 24 added to the list of supported distributions.
+* Ubuntu Vivid, Fedora 20, Fedora 21 are obsolete (EOL).
 
 ## Bugs fixed:
 
@@ -139,18 +141,17 @@ https://github.com/tarantool/tarantool/issues?q=milestone%3A1.6.8+is%3Aclosed
 
 ## New rocks and packages
 
-* A new Docker-based buildbot is now used to produce packages for
-  Tarantool, all modules and connectors.
-* RPM/DEB repositories aws moved to AWS cloud hosting.
+* Tarantool project switched to a new Docker-based buildbot.
+  The new buildbot significally decrease commit-to-package time and now it possible to install Tarantool, any rock module and connector from official repositories on [tarantool.org](http://tarantool.org).
+* RPM/DEB repositories moved to http://packagecloud.io cloud hosting (backed by Amazon AWS).
   Thanks packagecloud.io for the great service.
-* Ubuntu Wily, Ubuntu Xenial, Fedora 22, Fedora 23, Fedora 24 now added to the list of supported distributions.
-* 'clock' module is now documented
-  http://tarantool.org/doc/reference/clock.html
-  [#1170](https://github.com/tarantool/tarantool/issues/1170)
 * `memcached` - turn your tarantool into persistent memcached with replication:
   https://github.com/tarantool/memcached
-* `cqueue` integration
+* `cqueue` now supports Tarantool
   [#1097](https://github.com/tarantool/tarantool/issues/1097)
+* 'clock' module is documented
+  http://tarantool.org/doc/reference/clock.html
+  [#1170](https://github.com/tarantool/tarantool/issues/1170)
 
 About Tarantool. Tarantool is a general purpose database with MsgPack/JSON
 data format, ACID transactions, secondary indexes, master-master replication,
