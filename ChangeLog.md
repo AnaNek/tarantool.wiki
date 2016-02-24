@@ -55,7 +55,7 @@ Release tag is `1.6.8-524-gec0269c`
 * Support for GCC 6.0
 * Ubuntu Wily, Ubuntu Xenial, Fedora 22, Fedora 23, Fedora 24 were added to the list of supported distributions.
 
-<a name="footnote1">* <b>aarch64</b> may work as well, but we don't real hardware to check.
+<a name="footnote1">* <b>aarch64</b> may work as well, but we don't have real hardware to check.
 
 ## Bugs fixed
 
@@ -120,7 +120,7 @@ https://github.com/tarantool/tarantool/issues?q=milestone%3A1.6.8+is%3Aclosed
 
 ## New rocks and packages
 
-* Tarantool Project switched to a new Docker-based cloud [buildbot](http://github.com/tarantool/build).
+* Tarantool Project switched to a new Docker-based cloud [build infrastructure](http://github.com/tarantool/build).
   The new buildbot significantly decreased the commit-to-package time.
   Official repositories at [tarantool.org](http://tarantool.org) now contains the latest version of tarantool, 
   all rock module and connectors. 
