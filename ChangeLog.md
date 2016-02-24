@@ -46,8 +46,7 @@
 * Support for musl libc which is used by Alpine Linux and Docker images.
   [#1249](https://github.com/tarantool/tarantool/issues/1249)
 * Support for GCC 6.0
-* Ubuntu Wily, Ubuntu Xenial, Fedora 22, Fedora 23, Fedora 24 added to the list of supported distributions.
-* Ubuntu Vivid, Fedora 20, Fedora 21 are obsolete (EOL).
+* Ubuntu Wily, Ubuntu Xenial, Fedora 22, Fedora 23, Fedora 24 were added to the list of supported distributions.
 
 <a name="footnote1">* <b>aarch64</b> may work as well, but we don't real hardware to check.
 
@@ -138,6 +137,8 @@ https://github.com/tarantool/tarantool/issues?q=milestone%3A1.6.8+is%3Aclosed
   Tarantool: 1.6.x series will receive all bugfixes and backware-compatibility
   features. All other changes will go to 1.7.x series.
   [#1222](https://github.com/tarantool/tarantool/issues/1222)
+* Ubuntu Vivid, Fedora 20, Fedora 21 were deprecated due to EOL.
+* i686 packages were deprecated. Please use our RPM and DEB specs to build these on your infrastructure.
 
 ## New rocks and packages
 
