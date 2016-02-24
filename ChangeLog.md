@@ -151,8 +151,7 @@ https://github.com/tarantool/tarantool/issues?q=milestone%3A1.6.8+is%3Aclosed
   all rock module and connectors. 
 * Repositories at [tarantool.org](http://tarantool.org) were moved to http://packagecloud.io cloud hosting (backed by Amazon AWS). Thanks packagecloud.io for the great service.
 * [`memcached`](https://github.com/tarantool/memcached) - turn your Tarantool into persistent memcached with replication
-* `cqueue` now supports Tarantool
-  [#1097](https://github.com/tarantool/tarantool/issues/1097)
+* [`cqueues`](https://github.com/tarantool/tarantool/issues/1097) - embeddable asynchronous networking, threading, and notification framework for Lua (contributed by community).
 
 About Tarantool. Tarantool is a general purpose database with MsgPack/JSON
 data format, ACID transactions, secondary indexes, master-master replication,
