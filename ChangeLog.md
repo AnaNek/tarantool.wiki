@@ -6,7 +6,7 @@
 
 * Tarantool 1.6.8 fully supports ARMv7<sup>[*](#footnote1)</sup> processors. Now it possible to use Tarantool on the wide range of consumer devices, starting from popular Raspberry PI 2 to coin-size embedded boards and noname mini-micro-nano-PCs.
   [#1153](https://github.com/tarantool/tarantool/issues/1153)
-* Sophia was upgraded to [v2.1](https://github.com/pmwkaa/sophia/releases/tag/version_2.1) (please see [Incompatible changes](#sophia-incompatible) below):
+* Sophia was upgraded to [v2.1](https://github.com/pmwkaa/sophia/releases/tag/version_2.1) (please note [incompatible changes](#sophia-incompatible) below):
   - Serializable Snapshot Isolation (SSI)
   - RAM Storage Mode
   - Anti-Cache Storage Mode
@@ -17,13 +17,13 @@
   - Snapshot implementation for Faster Recovery
   - Upsert reorganizations and fixes
   - New Performance metrics
-* The number of supported indexes per space increased to 128
+* The number of supported indexes per space was increased to 128
   [#1311](https://github.com/tarantool/tarantool/issues/1311)
 * Support for random time intervals for snapshot daemon
   [#732](https://github.com/tarantool/tarantool/issues/732)
 * Allow to remove servers with non-zero LSN from _cluster space
   [#1219](https://github.com/tarantool/tarantool/issues/1219)
-* net.box now automatically reloads space and index definitions on change
+* net.box now automatically reloads space and index definitions
   [#1183](https://github.com/tarantool/tarantool/issues/1183)
 * box.info.cluster.uuid contains server UUID
   [#1117](https://github.com/tarantool/tarantool/issues/1117)
@@ -35,18 +35,17 @@
   [#1298](https://github.com/tarantool/tarantool/issues/1298)
 * New native `systemd` configuration with support of multi-instance management
   and daemon supervision (CentOS 7 and Fedora 22+ only).
+  Please note [Incompatible changes](#systemd-incompatible) below).
   [#1264](https://github.com/tarantool/tarantool/issues/1264)
-  Please see [Incompatible changes](#systemd-incompatible) below).
 * Tarantool package was accepted to the official [Fedora repositories]
-  (https://apps.fedoraproject.org/packages/tarantool).
-  Fedora 22/23 and EPEL (CentOS/RHEL) packages are coming soon.
-* Tarantool formula was accepted to official Homebrew repository
+  (https://apps.fedoraproject.org/packages/tarantool). EPEL (CentOS/RHEL) packages are coming soon.
+* Tarantool brew formula (OS X) was accepted to the official Homebrew repository
   [#580](https://github.com/tarantool/tarantool/issues/580)
-* Add support for clang on FreeBSD
+* Support for clang on FreeBSD
   [#786](https://github.com/tarantool/tarantool/issues/786)
-* Add support for musl libc which is used by Alpine Linux and Docker images.
+* Support for musl libc which is used by Alpine Linux and Docker images.
   [#1249](https://github.com/tarantool/tarantool/issues/1249)
-* Add support for GCC 6.0
+* Support for GCC 6.0
 * Ubuntu Wily, Ubuntu Xenial, Fedora 22, Fedora 23, Fedora 24 added to the list of supported distributions.
 * Ubuntu Vivid, Fedora 20, Fedora 21 are obsolete (EOL).
 
