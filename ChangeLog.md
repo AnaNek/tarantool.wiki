@@ -4,9 +4,8 @@
 
 ## Functionality added or changed
 
-* Tarantool 1.6.8 fully supports ARMv7 processors. Now it possible to use Tarantool on the wide range of consumer devices, starting from popular Raspberry PI 2 to coin-size embedded boards and noname mini-micro-nano-PCs.
+* Tarantool 1.6.8 fully supports ARMv7<sup>[*](#footnote1)</sup> processors. Now it possible to use Tarantool on the wide range of consumer devices, starting from popular Raspberry PI 2 to coin-size embedded boards and noname mini-micro-nano-PCs.
   [#1153](https://github.com/tarantool/tarantool/issues/1153)
-
 * Sophia was upgraded to [v2.1](https://github.com/pmwkaa/sophia/releases/tag/version_2.1) (please see [Incompatible changes](#sophia-incompatible) below):
   - Serializable Snapshot Isolation (SSI)
   - RAM Storage Mode
@@ -50,6 +49,8 @@
 * Add support for GCC 6.0
 * Ubuntu Wily, Ubuntu Xenial, Fedora 22, Fedora 23, Fedora 24 added to the list of supported distributions.
 * Ubuntu Vivid, Fedora 20, Fedora 21 are obsolete (EOL).
+
+<a name="footnote1">* <b>aarch64</b> may work as well, but we don't real hardware to check.
 
 ## Bugs fixed:
 
