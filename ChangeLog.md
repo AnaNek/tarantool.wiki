@@ -6,7 +6,7 @@ Release tag is `1.6.8-524-gec0269c`
 
 ## Functionality added or changed
 
-* Tarantool 1.6.8 fully supports ARMv7 and ARMv8 (aarch64) <sup>[*](#footnote1)</sup> processors. Now it possible to use Tarantool on the wide range of consumer devices, starting from popular Raspberry PI 2 to coin-size embedded boards and noname mini-micro-nano-PCs.
+* Tarantool 1.6.8 fully supports ARMv7 and ARMv8 (aarch64)<sup>[*](#footnote1)</sup> processors. Now it possible to use Tarantool on the wide range of consumer devices, starting from popular Raspberry PI 2 to coin-size embedded boards and noname mini-micro-nano-PCs.
   [#1153](https://github.com/tarantool/tarantool/issues/1153)
 * Allow to remove servers with non-zero LSN from _cluster space
   [#1219](https://github.com/tarantool/tarantool/issues/1219)
@@ -55,7 +55,7 @@ Release tag is `1.6.8-524-gec0269c`
 * Support for GCC 6.0
 * Ubuntu Wily, Ubuntu Xenial, Fedora 22, Fedora 23, Fedora 24 were added to the list of supported distributions.
 
-<a name="footnote1">* <b>aarch64</b> may work as well, but we don't have real hardware to check.
+<a name="footnote1">* <b>aarch64</b> qemu works well, but we don't have real hardware to check.
 
 ## Bugs fixed
 
