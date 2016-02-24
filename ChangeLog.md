@@ -2,6 +2,8 @@
 
 1.6.8 is a maintenance release in 1.6.x series.
 
+Release tag is `1.6.8-524-gec0269c`
+
 ## Functionality added or changed
 
 * Tarantool 1.6.8 fully supports ARMv7<sup>[*](#footnote1)</sup> processors. Now it possible to use Tarantool on the wide range of consumer devices, starting from popular Raspberry PI 2 to coin-size embedded boards and noname mini-micro-nano-PCs.
