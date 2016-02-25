@@ -95,6 +95,10 @@ Release tag is `1.6.8-524-gec0269c`
   [#1145](https://github.com/tarantool/tarantool/issues/1145)
 * Address family not supported by protocol if localhost in uri
   [#531](https://github.com/tarantool/tarantool/issues/531)
+* Error message for display of a net.box result
+  [#1177](https://github.com/tarantool/tarantool/issues/1177)
+* segmentation fault with bsize
+  [#1189](https://github.com/tarantool/tarantool/issues/1189)
 * Permission denied on `tarantoolctl enter`
   [#1293](https://github.com/tarantool/tarantool/issues/1293)
 * tarantoolctl fails to create /var/lib/tarantool/<instance> directory on Debian
@@ -107,12 +111,13 @@ Release tag is `1.6.8-524-gec0269c`
   [#883](https://github.com/tarantool/tarantool/issues/883)
   [#354](https://github.com/tarantool/tarantool/issues/354)
   [#1226](https://github.com/tarantool/tarantool/issues/1226)
+* Fix language normalization in box.schema.func.create
+  [#1090](https://github.com/tarantool/tarantool/issues/1090)
 * Fix misleading error messages
   [#1042](https://github.com/tarantool/tarantool/issues/1042)
   [#1342](https://github.com/tarantool/tarantool/issues/1342)
   [#1240](https://github.com/tarantool/tarantool/issues/1240)
-* Fix language normalization in box.schema.func.create
-  [#1090](https://github.com/tarantool/tarantool/issues/1090)
+
 
 A full list of fixed bugs is available at
 https://github.com/tarantool/tarantool/issues?q=milestone%3A1.6.8+is%3Aclosed
