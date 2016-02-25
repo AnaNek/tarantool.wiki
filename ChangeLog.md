@@ -8,12 +8,14 @@ Release tag is `1.6.8-524-gec0269c`
 
 * Tarantool 1.6.8 fully supports ARMv7 and ARMv8 (aarch64)<sup>[*](#footnote1)</sup> processors. Now it possible to use Tarantool on the wide range of consumer devices, starting from popular Raspberry PI 2 to coin-size embedded boards and noname mini-micro-nano-PCs.
   [#1153](https://github.com/tarantool/tarantool/issues/1153)
-* Allow to remove servers with non-zero LSN from _cluster space
-  [#1219](https://github.com/tarantool/tarantool/issues/1219)
+* Comparators optimization for multi-part indexes - up 30% performance boost for some cases
+  [#969](https://github.com/tarantool/tarantool/issues/969)
+* Allocators optimizations - up to 15% performance boost
+  [#1298](https://github.com/tarantool/tarantool/issues/1298)
+* Speed up replication relay by avoiding unnecessary directory scans
+  [#1150](https://github.com/tarantool/tarantool/issues/1150)
 * Support for random time intervals for snapshot daemon
   [#732](https://github.com/tarantool/tarantool/issues/732)
-* net.box now automatically reloads space and index definitions
-  [#1183](https://github.com/tarantool/tarantool/issues/1183)
 * Sophia was upgraded to [v2.1](https://github.com/pmwkaa/sophia/releases/tag/version_2.1) (please note [incompatible changes](#sophia-incompatible) below):
   - Serializable Snapshot Isolation (SSI)
   - RAM Storage Mode
@@ -25,12 +27,10 @@ Release tag is `1.6.8-524-gec0269c`
   - Snapshot implementation for Faster Recovery
   - Upsert reorganizations and fixes
   - New Performance metrics
-* Comparators optimization for multi-part indexes - up 30% performance boost for some cases
-  [#969](https://github.com/tarantool/tarantool/issues/969)
-* Allocators optimizations - up to 15% performance boost
-  [#1298](https://github.com/tarantool/tarantool/issues/1298)
-* Speed up replication relay by avoiding unnecessary directory scans
-  [#1150](https://github.com/tarantool/tarantool/issues/1150)
+* Allow to remove servers with non-zero LSN from _cluster space
+  [#1219](https://github.com/tarantool/tarantool/issues/1219)
+* net.box now automatically reloads space and index definitions
+  [#1183](https://github.com/tarantool/tarantool/issues/1183)
 * The number of supported indexes per space was increased to 128
   [#1311](https://github.com/tarantool/tarantool/issues/1311)
 * New native `systemd` configuration with support of multi-instance management
@@ -125,7 +125,9 @@ https://github.com/tarantool/tarantool/issues?q=milestone%3A1.6.8+is%3Aclosed
   Official repositories at [tarantool.org](http://tarantool.org) now contains the latest version of tarantool, 
   all rock module and connectors. 
 * Repositories at [tarantool.org](http://tarantool.org) were moved to http://packagecloud.io cloud hosting (backed by Amazon AWS). Thanks packagecloud.io for the great service.
-* [`memcached`](https://github.com/tarantool/memcached) - turn your Tarantool into persistent memcached with replication
+* [`memcached`](https://github.com/tarantool/memcached) - memcached protocol for Tarantool. Turns Tarantool into a persistent memcached with master-master replication.
+* [`migrate`](https://github.com/bigbes/migrate) - a Tarantool rock for a migration from Tarantool 1.5 to 1.6
+
 * [`cqueues`](https://github.com/tarantool/tarantool/issues/1097) - embeddable asynchronous networking, threading, and notification framework for Lua (contributed by community).
 
 ## Incompatible changes and possible caveats
