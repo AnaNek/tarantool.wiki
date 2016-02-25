@@ -37,13 +37,6 @@ Release tag is `1.6.8-524-gec0269c`
   and daemon supervision (CentOS 7 and Fedora 22+ only).
   Please note [Incompatible changes](#systemd-incompatible) below).
   [#1264](https://github.com/tarantool/tarantool/issues/1264)
-* box.info.cluster.uuid contains server UUID
-  [#1117](https://github.com/tarantool/tarantool/issues/1117)
-* `fiber.storage()` API is now documented
-  [#1169](https://github.com/tarantool/tarantool/issues/1169)
-* `clock` module is now documented
-  http://tarantool.org/doc/reference/clock.html
-  [#1170](https://github.com/tarantool/tarantool/issues/1170)
 * Tarantool package was accepted to the official [Fedora repositories]
   (https://apps.fedoraproject.org/packages/tarantool). EPEL (CentOS/RHEL) packages are coming soon.
 * Tarantool brew formula (OS X) was accepted to the official Homebrew repository
@@ -54,6 +47,13 @@ Release tag is `1.6.8-524-gec0269c`
   [#1249](https://github.com/tarantool/tarantool/issues/1249)
 * Support for GCC 6.0
 * Ubuntu Wily, Ubuntu Xenial, Fedora 22, Fedora 23, Fedora 24 were added to the list of supported distributions.
+* box.info.cluster.uuid contains server UUID
+  [#1117](https://github.com/tarantool/tarantool/issues/1117)
+* `fiber.storage()` API is now documented
+  [#1169](https://github.com/tarantool/tarantool/issues/1169)
+* `clock` module is now documented
+  http://tarantool.org/doc/reference/clock.html
+  [#1170](https://github.com/tarantool/tarantool/issues/1170)
 
 <a name="footnote1">* <b>aarch64</b> qemu works well, but we don't have real hardware to check.
 
