@@ -2,7 +2,7 @@
 
 1.6.8 is a maintenance release in 1.6.x series.
 
-Release tag is `1.6.8-524-gec0269c`
+Release tag is `1.6.8-524-g3fa321f`
 
 ## Functionality added or changed
 
