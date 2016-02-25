@@ -78,7 +78,7 @@ Release tag is `1.6.8-524-gec0269c`
   [#1323](https://github.com/tarantool/tarantool/issues/1323)
 * box.tuple.new() segmentation fault on out of memory
   [#1345](https://github.com/tarantool/tarantool/issues/1345)
-* Sophia segfault
+* Sophia segfault if key is NULL
   [#1280](https://github.com/tarantool/tarantool/issues/1280)
 * tostring() is buggy for numbers
   [#1279](https://github.com/tarantool/tarantool/issues/1279)
