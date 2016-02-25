@@ -9,6 +9,8 @@ http://rocks.tarantool.org) based on Tarantool plugin API.
 
 # Tarantool 1.6.8
 
+Date released: 2016-02-25
+
 1.6.8 is a maintenance release in 1.6.x series.
 
 Release tag is `1.6.8-524-g3fa321f`
@@ -163,4 +165,49 @@ https://github.com/tarantool/tarantool/issues?q=milestone%3A1.6.8+is%3Aclosed
 * Ubuntu Vivid, Fedora 20, Fedora 21 were deprecated due to EOL.
 * i686 packages were deprecated. Please use our RPM and DEB specs to build these on your infrastructure.
 * Please update your `yum.repos.d` and/or apt `sources.list.d` according to instructions at http://tarantool.org/download.html
+
+# Tarantool 1.6.7
+
+Date released: 2016-02-25
+
+Status of the release: This is a maintenance release in 1.6 series.
+
+## Incompatible changes
+
+* the syntax of 'upsert' command has been changed
+  and an extra "key" argument was removed from it.  The primary
+  key for look up is now always taken from the tuple, which is the
+  second argument of upsert.  "upsert()" was added fairly late at
+  a release cycle and the design had an obvious bug which we had
+  to fix. Sorry for this.
+
+* fiber.channel.broadcast() was removed since it wasn't used by
+  anyone and didn't work properly.
+
+* tarantoolctl "reload" command renamed to "eval"
+
+## Functionality added or changed
+
+* logger option now accepts a syntax for syslog output. Use uri-style
+  syntax for file, pipe or syslog log destination
+* replication_source now accepts an array of URIs,
+  so each replica can have up to 30 peers
+* RTREE index now accept two type of "distance" functions:
+  "euclid" and "manhattan"
+* fio.abspath() - a new function in 'fio' rock to convert
+  a relative path to absolute
+* the process title now can be set with an on-board "title" rock
+* this release uses LuaJIT 2.1
+
+## New rocks
+* "memcached" rock; Use "memcached" rock to make
+  Tarantool understand Memcached binary protocol. Text
+  protocol support is in progress and will be added to the rock
+  itself, without changes to the server core.
+
+## Bugs fixed
+A full list of fixed bugs is available at
+https://github.com/tarantool/tarantool/issues?q=milestone%3A1.6.7+is%3Aclosed
+
+
 
