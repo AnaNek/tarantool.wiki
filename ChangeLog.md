@@ -6,53 +6,43 @@ Release tag is `1.6.8-524-g3fa321f`
 
 ## Functionality added or changed
 
-* Tarantool 1.6.8 fully supports ARMv7 and ARMv8 (aarch64)<sup>[*](#footnote1)</sup> processors. Now it possible to use Tarantool on the wide range of consumer devices, starting from popular Raspberry PI 2 to coin-size embedded boards and noname mini-micro-nano-PCs.
-  [#1153](https://github.com/tarantool/tarantool/issues/1153)
-* Comparators optimization for multi-part indexes - up 30% performance boost for some cases
-  [#969](https://github.com/tarantool/tarantool/issues/969)
-* Allocators optimizations - up to 15% performance boost
-  [#1298](https://github.com/tarantool/tarantool/issues/1298)
-* Speed up replication relay by avoiding unnecessary directory scans
-  [#1150](https://github.com/tarantool/tarantool/issues/1150)
-* Support for random time intervals for snapshot daemon
-  [#732](https://github.com/tarantool/tarantool/issues/732)
-* Sophia was upgraded to [v2.1](https://github.com/pmwkaa/sophia/releases/tag/version_2.1) (please note [incompatible changes](#sophia-incompatible) below):
-  - Serializable Snapshot Isolation (SSI)
-  - RAM Storage Mode
-  - Anti-Cache Storage Mode
-  - Persistent Caching Storage Mode
-  - Implemented AMQ Filter
-  - LRU Mode
-  - Separate Compression for Hot and Cold data
-  - Snapshot implementation for Faster Recovery
-  - Upsert reorganizations and fixes
-  - New Performance metrics
-* Allow to remove servers with non-zero LSN from _cluster space
-  [#1219](https://github.com/tarantool/tarantool/issues/1219)
-* net.box now automatically reloads space and index definitions
-  [#1183](https://github.com/tarantool/tarantool/issues/1183)
-* The number of supported indexes per space was increased to 128
-  [#1311](https://github.com/tarantool/tarantool/issues/1311)
-* New native `systemd` configuration with support of multi-instance management
+* Tarantool 1.6.8 fully supports ARMv7 and ARMv8 (aarch64)<sup>[*](#footnote1)</sup> processors. Now it is possible to use Tarantool on a wide range of consumer devices, starting from popular Raspberry PI 2 to coin-size embedded boards and no-name mini-micro-nano-PCs, [#1153](https://github.com/tarantool/tarantool/issues/1153).
+* Tuple comparator functions were optimized, providing up to 30% performance boost when an index key consists of 2, 3 or more parts, [#969](https://github.com/tarantool/tarantool/issues/969).
+* Tuple allocator changes give another 15% performance improvement, [#1298](https://github.com/tarantool/tarantool/issues/1298).
+* Replication relay performance was improved by reducing the amount of data directory re-scans, [#1150](https://github.com/tarantool/tarantool/issues/1150).
+* A random delay was introduced into snapshot daemon, reducing the chance that multiple instances take a snapshot at the same time, [#732](https://github.com/tarantool/tarantool/issues/732).
+* Sophia storage engine was upgraded to [v2.1](https://github.com/pmwkaa/sophia/releases/tag/version_2.1) (please note [incompatible changes](#sophia-incompatible) below):
+  - serializable Snapshot Isolation (SSI),
+  - RAM storage mode,
+  - anti-cache storage mode,
+  - persistent caching storage mode,
+  - implemented AMQ Filter,
+  - LRU mode,
+  - separate compression for hot and cold data,
+  - snapshot implementation for Faster Recovery,
+  - upsert reorganizations and fixes,
+  - new performance metrics.
+* [#1219](https://github.com/tarantool/tarantool/issues/1219)
+  Allow to remove servers with non-zero LSN from _cluster space.
+* [#1183](https://github.com/tarantool/tarantool/issues/1183)
+   net.box now automatically reloads space and index definitions.
+* [#1311](https://github.com/tarantool/tarantool/issues/1311)
+  The maximal number of indexes in space was increased to 128.
+* [#1264](https://github.com/tarantool/tarantool/issues/1264)
+  New native `systemd` configuration with support of instance management
   and daemon supervision (CentOS 7 and Fedora 22+ only).
   Please note [Incompatible changes](#systemd-incompatible) below).
-  [#1264](https://github.com/tarantool/tarantool/issues/1264)
 * Tarantool package was accepted to the official [Fedora repositories]
   (https://apps.fedoraproject.org/packages/tarantool). EPEL (CentOS/RHEL) packages are coming soon.
-* Tarantool brew formula (OS X) was accepted to the official Homebrew repository
-  [#580](https://github.com/tarantool/tarantool/issues/580)
-* Support for clang on FreeBSD
-  [#786](https://github.com/tarantool/tarantool/issues/786)
-* Support for musl libc which is used by Alpine Linux and Docker images.
-  [#1249](https://github.com/tarantool/tarantool/issues/1249)
-* Support for GCC 6.0
-* Ubuntu Wily, Ubuntu Xenial, Fedora 22, Fedora 23, Fedora 24 were added to the list of supported distributions.
-* box.info.cluster.uuid contains server UUID
+* Tarantool brew formula (OS X) was accepted to the official [Homebrew repository](http://brewformulas.org/tarantool)
+* [#786](https://github.com/tarantool/tarantool/issues/786)
+  Clang compiler support was added on FreeBSD
+* [#1249](https://github.com/tarantool/tarantool/issues/1249)
+  Support for musl libc, used by Alpine Linux and Docker images, was added.
+* Added support for GCC 6.0.
+* Ubuntu Wily, Xenial and Fedora 22, 23 and 24 are now supported distributions for which we build official packages.
+* box.info.cluster.uuid can be used to retrieve cluster UUID
   [#1117](https://github.com/tarantool/tarantool/issues/1117)
-* `fiber.storage()` API is now documented
-  [#1169](https://github.com/tarantool/tarantool/issues/1169)
-* `clock` module is now documented
-  [#1170](https://github.com/tarantool/tarantool/issues/1170)
 
 <a name="footnote1">* <b>aarch64</b> qemu works well, but we don't have real hardware to check.
 
