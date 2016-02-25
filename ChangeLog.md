@@ -13,7 +13,7 @@ Date released: 2016-02-25
 
 1.6.8 is a maintenance release in 1.6.x series.
 
-Release tag is `1.6.8-524-g3fa321f`
+Release tag is `1.6.8-525-ga571ac0`
 
 ## Functionality added or changed
 
