@@ -52,7 +52,6 @@ Release tag is `1.6.8-524-gec0269c`
 * `fiber.storage()` API is now documented
   [#1169](https://github.com/tarantool/tarantool/issues/1169)
 * `clock` module is now documented
-  http://tarantool.org/doc/reference/clock.html
   [#1170](https://github.com/tarantool/tarantool/issues/1170)
 
 <a name="footnote1">* <b>aarch64</b> qemu works well, but we don't have real hardware to check.
