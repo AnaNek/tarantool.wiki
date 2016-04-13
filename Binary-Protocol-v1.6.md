@@ -1,3 +1,5 @@
+# Documentation moved to http://tarantool.org/doc/dev_guide/box-protocol.html
+
 ### This is a draft specification and it is now obsolete!
 
 Please see https://github.com/tarantool/tarantool/blob/master/doc/box-protocol.txt
