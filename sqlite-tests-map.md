@@ -9,5 +9,7 @@ Okay | Must be okay | Can't be okay
 3. create table as select is not supported. Need to edit parser for allowing to set primary key at the end of create table as select.
 4. view yet is not supported.
 5. segfault on very long "select union select union select union ..." in function sqlite3Select.
+6. sometimes segfault on finish_test.
+
 
 
