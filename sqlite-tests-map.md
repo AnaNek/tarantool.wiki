@@ -1,7 +1,7 @@
 # SQLite Test Map
 Okay | Must be okay | Can't be okay
 -----|--------------|-----------------
- 360 |      21      |       3
+ 444 |      21      |       3
 
 ## Found errors
 1. incorrect blob interpretation. Need to rewrite sqlite tables initialization.
