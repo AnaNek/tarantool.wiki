@@ -1,4 +1,4 @@
-# Documentation moved to http://tarantool.org/doc/dev_guide/box-protocol.html
+# Documentation moved to [site](http://tarantool.org/doc/dev_guide/box-protocol.html)
 
 ### This is a draft specification and it is now obsolete!
 
