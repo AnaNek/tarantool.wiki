@@ -1,7 +1,7 @@
 # SQLite Test Map
  Okay  | Must be okay | Can't be okay
 -------|--------------|-----------------
- 37162 |      58      |       5
+ 37182 |      259     |       5
 
 ## Found errors
 1. incorrect blob interpretation. Need to rewrite sqlite tables initialization.
@@ -12,6 +12,7 @@
 6. sometimes segfault on finish_test.
 7. views don't work.
 8. in some tests in 'select order by' is not choosing index that can help with order by.
+9. tarantool can't save COLLATE NOCASE 
 
 
 
