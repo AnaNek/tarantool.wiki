@@ -1,7 +1,7 @@
 # SQLite Test Map
-Okay | Must be okay | Can't be okay
------|--------------|-----------------
- 460 |      30      |       5
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+ 37162 |      58      |       5
 
 ## Found errors
 1. incorrect blob interpretation. Need to rewrite sqlite tables initialization.
@@ -10,6 +10,8 @@ Okay | Must be okay | Can't be okay
 4. view yet is not supported.
 5. segfault on very long "select union select union select union ..." in function sqlite3Select.
 6. sometimes segfault on finish_test.
+7. views don't work.
+8. in some tests in 'select order by' is not choosing index that can help with order by.
 
 
 
