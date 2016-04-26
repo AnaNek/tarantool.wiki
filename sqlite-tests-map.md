@@ -1,4 +1,8 @@
 # SQLite Test Map
+
+select1.sqlite.test - select9.sqlite.test,
+selectA.sqlite.test - selectG.sqlite.test
+
  Okay  | Must be okay | Can't be okay
 -------|--------------|-----------------
  37381 |      272     |      44
