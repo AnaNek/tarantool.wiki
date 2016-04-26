@@ -7,6 +7,12 @@ selectA.sqlite.test - selectG.sqlite.test
 -------|--------------|-----------------
  37381 |      272     |      44
 
+where.sqlite.test
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+  179  |      37       |      31
+
 ## Found errors
 1. incorrect blob interpretation. Need to rewrite sqlite tables initialization.
 2. double type is not supported. Solution same as in 1.
@@ -19,6 +25,7 @@ selectA.sqlite.test - selectG.sqlite.test
 9. tarantool can't save COLLATE NOCASE.
 10. TRIGGERs while are not supported.
 11. NOT NULL, CONSTRAINT, PRIMARY KEY (..., ...) - error with one of this statements.
+12. "select ... where ... = .... order by ... DESC" is not working.
 
 
 
