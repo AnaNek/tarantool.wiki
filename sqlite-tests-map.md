@@ -11,7 +11,14 @@ where.sqlite.test
 
  Okay  | Must be okay | Can't be okay
 -------|--------------|-----------------
-  179  |      37       |      31
+  179  |      37      |       31
+
+view.sqlite.test
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+  44   |      37      |       10
+
 
 ## Found errors
 1. incorrect blob interpretation. Need to rewrite sqlite tables initialization.
@@ -26,6 +33,13 @@ where.sqlite.test
 10. TRIGGERs while are not supported.
 11. NOT NULL, CONSTRAINT, PRIMARY KEY (..., ...) - error with one of this statements.
 12. "select ... where ... = .... order by ... DESC" is not working.
+13. Incorrect view column names  (view-3.3.3)
+14. Check count of column on select (view-3.3.6)
+15. No query solution on select (view 3.4)
+16. Not full data in select result (vew-8.1)
+17. Nocase don't (view-11.1)
+18. Do not work temp views (view-14.1)
+19. Smth do not clear with DROP TABLE and DROP VIEW (view-18.1)
 
 
 
