@@ -11,7 +11,7 @@ where.sqlite.test
 
  Okay  | Must be okay | Can't be okay
 -------|--------------|-----------------
-  179  |      37      |       31
+  190  |      16      |       31
 
 view.sqlite.test
 
