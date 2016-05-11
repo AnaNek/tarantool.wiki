@@ -40,6 +40,7 @@ view.sqlite.test
 17. Nocase don't (view-11.1)
 18. Do not work temp views (view-14.1)
 19. Smth do not clear with DROP TABLE and DROP VIEW (view-18.1)
+20. Inserting in tables with names 'tbooking' and 'parent1' sometimes fails and only not in lldb.
 
 
 
