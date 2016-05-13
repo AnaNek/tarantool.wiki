@@ -7,11 +7,11 @@ selectA.sqlite.test - selectG.sqlite.test
 -------|--------------|-----------------
  37381 |      272     |      44
 
-where.sqlite.test, where2.sqlite.test
+where.sqlite.test, where2.sqlite.test - where6.sqlite.test
 
  Okay  | Must be okay | Can't be okay
 -------|--------------|-----------------
-  268  |      18      |       38
+  452  |      19      |       69
 
 view.sqlite.test
 
@@ -41,6 +41,7 @@ view.sqlite.test
 18. Do not work temp views (view-14.1)
 19. Smth do not clear with DROP TABLE and DROP VIEW (view-18.1)
 20. Inserting in tables with names 'tbooking' and 'parent1' sometimes fails and only not in lldb.
+21. Error with inserting negative numbers as numbers. But working, if inserting as blob.
 
 
 
