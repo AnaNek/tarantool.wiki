@@ -42,6 +42,7 @@ view.sqlite.test
 19. Smth do not clear with DROP TABLE and DROP VIEW (view-18.1)
 20. Inserting in tables with names 'tbooking' and 'parent1' sometimes fails and only not in lldb.
 21. Error with inserting negative numbers as numbers. But working, if inserting as blob.
+22. OR optimization is not applied for 'WHERE ..=.. OR ..=..' where all columns are indexed.
 
 
 
