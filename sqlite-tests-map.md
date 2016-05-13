@@ -7,11 +7,11 @@ selectA.sqlite.test - selectG.sqlite.test
 -------|--------------|-----------------
  37381 |      272     |      44
 
-where.sqlite.test, where2.sqlite.test - where6.sqlite.test
+where.sqlite.test, where2.sqlite.test - where7.sqlite.test
 
  Okay  | Must be okay | Can't be okay
 -------|--------------|-----------------
-  452  |      19      |       69
+  2469 |      367     |       70
 
 view.sqlite.test
 
