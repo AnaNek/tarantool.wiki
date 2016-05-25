@@ -40,6 +40,7 @@ view.sqlite.test
 17. Inserting in tables with names 'tbooking' and 'parent1' sometimes fails and only not in lldb.
 18. Error with inserting negative numbers as numbers. But working, if inserting as blob.
 19. OR optimization is not applied for 'WHERE ..=.. OR ..=..' where all columns are indexed.
+20. Very strange error in whereB.sqlite.test - segfault on third CREATE INDEX t2b .... Debug shows that its SIndex->pTable is corrupted.
 
 
 
