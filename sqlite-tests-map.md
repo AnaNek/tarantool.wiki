@@ -1,5 +1,37 @@
 # SQLite Test Map
 
+## How to run tests
+1. Build sqlite: cd TARANTOOL_HOME/third_party/sqlite/ && make && make testfixture
+2. Build tarantool with sqlite: cd TARANTOOL_HOME/ && make
+3. Prepare to run tests: cd TARANTOOL_HOME/test <br>
+Then edit tcl/tclselect1.test.lua by writing here:<br>
+local arg1 = ffi.cast('char *', "./select1.test")<br>
+test file that you want to run. Example:<br>
+local arg1 = ffi.cast('char *', "./select1.sqlite.test") or<br>
+local arg1 = ffi.cast('char *', "./where.sqlite.test")
+4. Run this test file: python test-run.py tclselect1.test.lua.
+
+For running another test file you must edit tclselect1.test.lua again.
+
+## How to work from console
+1. same
+2. same
+3. run TARANTOOL_HOME/src/tarantool
+4. In console:<br>
+box.cfg{log_level=7}<br>
+r = require('sql')<br>
+c = r.connect('my_table') //here you can write any name<br>
+c:execute('create table t1(a int primary key, b int, c int, d int);')<br>
+c:execute('INSERT INTO t1 VALUES(1,2,3,4);')<br>
+c:execute('INSERT INTO t1 VALUES(2,3,4,5);')<br>
+c:execute('INSERT INTO t1 VALUES(3,4,5,6);')<br>
+c:execute('INSERT INTO t1 VALUES(4,5,6,7);')<br>
+c:execute('INSERT INTO t1 VALUES(5,6,7,8);')<br>
+c:execute('CREATE INDEX t1b ON t1(b); CREATE INDEX t1c ON t1(c);')<br>
+c:execute('SELECT a FROM t1 WHERE b=3 OR c=6')<br>
+
+## Tests coverage
+
 select1.sqlite.test - select9.sqlite.test,
 selectA.sqlite.test - selectG.sqlite.test
 
