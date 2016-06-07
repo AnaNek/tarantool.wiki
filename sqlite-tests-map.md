@@ -1,26 +1,28 @@
 # SQLite Test Map
 
-## How to run tests
-1. Build sqlite: cd TARANTOOL_HOME/third_party/sqlite/ && make && make testfixture
-2. Build tarantool with sqlite: cd TARANTOOL_HOME/ && make
-3. Prepare to run tests: cd TARANTOOL_HOME/test <br>
-Then edit tcl/tclselect1.test.lua by writing here:<br>
-local arg1 = ffi.cast('char *', "./select1.test")<br>
-test file that you want to run. Example:<br>
-local arg1 = ffi.cast('char *', "./select1.sqlite.test") or<br>
-local arg1 = ffi.cast('char *', "./where.sqlite.test")
-4. Run this test file: python test-run.py tclselect1.test.lua.
+1. Use branch 'sql'
+2. Build tarantool by<br>
+cmake .<br>
+make<br>
 
-For running another test file you must edit tclselect1.test.lua again.
+## How to run tests
+1. Choose any test file in test/tcl, those name is like "*.sqlite.test"
+2. Prepare to run this test:<br>
+2.1. Edit tcl/tcltestrunner.test.lua by writing here:<br>
+local arg1 = ffi.cast('char *', "./select1.sqlite.test")<br>
+test file that you want to run. Example:<br>
+local arg1 = ffi.cast('char *', "./select4.sqlite.test") or<br>
+local arg1 = ffi.cast('char *', "./where.sqlite.test") ...
+4. Run this test file: python test-run.py tcltestrunner.test.lua.
+
+For running another test file you must edit tcltestrunner.test.lua again.
 
 ## How to work from console
-1. same
-2. same
-3. run TARANTOOL_HOME/src/tarantool
-4. In console:<br>
-box.cfg{log_level=7}<br>
+1. Run TARANTOOL_HOME/src/tarantool
+2. In console:<br>
+box.cfg{log_level=7}<br> //or any log level that you want
 r = require('sql')<br>
-c = r.connect('my_table') //here you can write any name<br>
+c = r.connect('my_table') //here you can write any name, it is not using now<br>
 c:execute('create table t1(a int primary key, b int, c int, d int);')<br>
 c:execute('INSERT INTO t1 VALUES(1,2,3,4);')<br>
 c:execute('INSERT INTO t1 VALUES(2,3,4,5);')<br>
@@ -29,6 +31,14 @@ c:execute('INSERT INTO t1 VALUES(4,5,6,7);')<br>
 c:execute('INSERT INTO t1 VALUES(5,6,7,8);')<br>
 c:execute('CREATE INDEX t1b ON t1(b); CREATE INDEX t1c ON t1(c);')<br>
 c:execute('SELECT a FROM t1 WHERE b=3 OR c=6')<br>
+
+That is in c:execute(...) method you can execute sql queries.<br>
+For explicit access to any index in sql query (for example in 'indexed by' expression) you must use name in following format:<br>
+<space_id>_<index_id>_<index_name><br>
+For example:<br>
+c:execute('create table t1 (a primary key, b)')<br>
+c:execute('create index idx1 on t1(b)')<br>
+c:execute('drop index "527_1_idx1"') //it is working if id of space 't1' is 527 and id of index 'idx1' is one. You can check this in spaces _space and _index.
 
 ## Tests coverage
 
