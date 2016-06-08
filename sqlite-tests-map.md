@@ -6,16 +6,9 @@ cmake .<br>
 make<br>
 
 ## How to run tests
-1. Choose any test file in test/tcl, those name is like "*.sqlite.test"
-2. Prepare to run this test:<br>
-2.1. Edit tcl/tcltestrunner.test.lua by writing here:<br>
-local arg1 = ffi.cast('char *', "./select1.sqlite.test")<br>
-test file that you want to run. Example:<br>
-local arg1 = ffi.cast('char *', "./select4.sqlite.test") or<br>
-local arg1 = ffi.cast('char *', "./where.sqlite.test") ...
-4. Run this test file: python test-run.py tcltestrunner.test.lua.
-
-For running another test file you must edit tcltestrunner.test.lua again.
+python test-run.py tcl/select1 //run select1.test.lua
+python test-run.py select1 select3 where3 //run select1.test.lua, select3.test.lua, where3.test.lua
+python test-run.py tcl/select* //run all tcl/select tests
 
 ## How to work from console
 1. Run TARANTOOL_HOME/src/tarantool
