@@ -35,24 +35,23 @@ c:execute('drop index "527_1_idx1"') //it is working if id of space 't1' is 527 
 
 ## Tests coverage
 
-select1.sqlite.test - select9.sqlite.test,
-selectA.sqlite.test - selectG.sqlite.test
+select1.test.lua - selectG.test.lua
 
  Okay  | Must be okay | Can't be okay
 -------|--------------|-----------------
- 37381 |      272     |      44
+ 37505 |      180     |      14
 
-where.sqlite.test, where2.sqlite.test - where7.sqlite.test
+where.test.lua - whereK.test.lua, wherelimit.test.lua
 
  Okay  | Must be okay | Can't be okay
 -------|--------------|-----------------
-  2469 |      367     |       70
+  4531 |      140     |       121
 
 view.sqlite.test
 
  Okay  | Must be okay | Can't be okay
 -------|--------------|-----------------
-  44   |      37      |       10
+  50   |      39      |      4
 
 
 ## Found errors
