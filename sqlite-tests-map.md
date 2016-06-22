@@ -6,9 +6,9 @@ cmake .<br>
 make<br>
 
 ## How to run tests
-python test-run.py tcl/select1 //run select1.test.lua
-python test-run.py select1 select3 where3 //run select1.test.lua, select3.test.lua, where3.test.lua
-python test-run.py tcl/select* //run all tcl/select tests
+python test-run.py tcl/select1 //run select1.test.lua<br>
+python test-run.py select1 select3 where3 //run select1.test.lua, select3.test.lua, where3.test.lua<br>
+python test-run.py tcl/select* //run all tcl/select tests<br>
 
 ## How to work from console
 1. Run TARANTOOL_HOME/src/tarantool
@@ -53,28 +53,28 @@ view.sqlite.test
 -------|--------------|-----------------
   50   |      39      |      4
 
+join.sqlite.test - join6.sqlite.test
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+  262  |      6       |      9
 
 ## Found errors
-1. incorrect blob interpretation. Need to rewrite sqlite tables initialization.
-2. double type is not supported. Solution same as in 1.
-3. create table as select is not supported. Need to edit parser for allowing to set primary key at the end of create table as select.
-4. view yet is not supported.
-5. segfault on very long "select union select union select union ..." in function sqlite3Select.
-6. in some tests in 'select order by' is not choosing index that can help with order by.
-7. tarantool can't save COLLATE NOCASE.
-8. TRIGGERs while are not supported.
-9. NOT NULL, CONSTRAINT, PRIMARY KEY (..., ...) - error with one of this statements.
-10. Incorrect view column names  (view-3.3.3)
-11. Check count of column on select (view-3.3.6)
-12. No query solution on select (view 3.4)
-13. Not full data in select result (vew-8.1)
-14. Nocase don't (view-11.1)
-15. Do not work temp views (view-14.1)
-16. Smth do not clear with DROP TABLE and DROP VIEW (view-18.1)
-17. Inserting in tables with names 'tbooking' and 'parent1' sometimes fails and only not in lldb.
-18. Error with inserting negative numbers as numbers. But working, if inserting as blob.
-19. OR optimization is not applied for 'WHERE ..=.. OR ..=..' where all columns are indexed.
-20. Very strange error in whereB.sqlite.test - segfault on third CREATE INDEX t2b .... Debug shows that its SIndex->pTable is corrupted.
+1. create table as select is not supported. Need to edit parser for allowing to set primary key at the end of create table as select.
+2. view yet is not supported.
+3. segfault on very long "select union select union select union ..." in function sqlite3Select.
+4. tarantool can't save COLLATE NOCASE.
+5. TRIGGERs while are not supported.
+6. CONSTRAINT not supported
+7. Incorrect view column names  (view-3.3.3)
+8. Check count of column on select (view-3.3.6)
+9. No query solution on select (view 3.4)
+10. Nocase don't (view-11.1)
+11. Do not work temp views (view-14.1)
+12. Smth do not clear with DROP TABLE and DROP VIEW (view-18.1)
+13. Inserting in tables with names 'tbooking' and 'parent1' sometimes fails and only not in lldb.
+14. OR optimization is not applied for 'WHERE ..=.. OR ..=..' where all columns are indexed.
+15. Very strange error in whereB.sqlite.test - segfault on third CREATE INDEX t2b .... Debug shows that its SIndex->pTable is corrupted.
 
 
 
