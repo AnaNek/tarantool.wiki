@@ -1,5 +1,5 @@
 * **[[Server architecture]]**
-* [Vinyl Storage Engine Architecture](../Vinyl Architecture)
+* [Vinyl Storage Engine Architecture](Vinyl Architecture)
 * **[[Feature specifications]]**
 * [[What's in a good specification]]
 * [[Code review procedure guidelines - checklist]] 
