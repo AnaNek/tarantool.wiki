@@ -30,7 +30,7 @@ Before getting added to the in-memory Key Index, modifications are first written
 to the Write-Ahead Log.
 
 <center>
-<img src="v12.png"></img>
+<img src="images/Vinyl-Architecture.png"></img>
 </center>
 
 Lifecycle
