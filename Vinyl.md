@@ -1,1 +1,1 @@
-[Vinyl Architecture](Vinyl/Architecture)
+[Vinyl Architecture](Vinyl Architecture)
