@@ -127,6 +127,18 @@ Disk Layout
   {struct sdindexamqf; amqf blob;}
 ]
 
+compress_key = 1:
+[struct sdseal;
+  [struct sdpageheader;
+    [struct sdv];
+    [uint32_t field_offset[field_count]]
+    [unique fields]
+  struct sdindexheader;
+  [struct sdindexpage]; -- for each sdpageheader
+  [page min key; page max key;]
+  {struct sdindexamqf; amqf blob;}
+]
+
 struct PACKED sdseal {
 	uint32_t  crc;
 	struct srversion version;
