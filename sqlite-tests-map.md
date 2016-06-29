@@ -47,17 +47,25 @@ where.test.lua - whereK.test.lua, wherelimit.test.lua
 -------|--------------|-----------------
   4531 |      140     |       121
 
-view.sqlite.test
+view.test.lua
 
  Okay  | Must be okay | Can't be okay
 -------|--------------|-----------------
   50   |      39      |      4
 
-join.sqlite.test - join6.sqlite.test
+join.test.lua - join6.test.lua
 
  Okay  | Must be okay | Can't be okay
 -------|--------------|-----------------
   262  |      6       |      9
+
+
+fuzz1.test.lua - fuzz3.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+  64   |      10      |      5009
+5000 - it is one test with 5000 various parameters
 
 ## Found errors
 1. create table as select is not supported. Need to edit parser for allowing to set primary key at the end of create table as select.
@@ -75,6 +83,7 @@ join.sqlite.test - join6.sqlite.test
 13. Inserting in tables with names 'tbooking' and 'parent1' sometimes fails and only not in lldb.
 14. OR optimization is not applied for 'WHERE ..=.. OR ..=..' where all columns are indexed.
 15. Very strange error in whereB.sqlite.test - segfault on third CREATE INDEX t2b .... Debug shows that its SIndex->pTable is corrupted.
-
+16. integrity_check - segfaults
+17. BEGIN, COMMIT, ROLLBACK sometimes fails
 
 
