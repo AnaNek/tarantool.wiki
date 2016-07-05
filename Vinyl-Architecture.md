@@ -3,7 +3,7 @@ Vinyl is a new disk engine for Tarantool 1.7.
 Design
 ------
 
-Sophia's main storage unit is a Node.
+Vinyl's main storage unit is a Node.
 
 Each Node represents a single file with associated in-memory region index and two
 in-memory key indexes. Node file consists of Branches.
@@ -74,21 +74,20 @@ During the search, only branch regions that have min >= key <= max are examined.
 In the same time, it is unable to maintain memory limits without branching,
 because compaction times are greater than possible rate of incoming data.
 
-Sophia is designed to be read optimized. There is a high possibility that latest created Branches
+Vinyl is designed to be read optimized. There is a high possibility that latest created Branches
 (hot data) are stored in the file system cache. Scheduler is aware about nodes which have
 largest in-memory Key Index and biggest number of Branches. These are processed first.
 
 Additionally all operations are planned taking current system state in account, like
 memory usage statistics, current load profiler (redzone), operations priorities, checkpoint, backup, etc.
 
-Sophia compaction is multi-threaded. Each worker (thread) requests scheduler for a new task.
+Vinyl compaction is multi-threaded. Each worker (thread) requests scheduler for a new task.
 Basic unit of a background task is an operation on a single Node.
 
 Sophia is designed to efficiently utilize available memory.
 If there is more memory available, then branch/compaction operations become more infrequent and
 system becomes more disk-efficient. Best performance can be obtained with no memory limit set. 
-Sophia is Hard-Drive (and Flash) friendly, since all operations are delayed and
-executed in large sequential reads and writes, without overwrite.
+All operations are delayed and executed in large sequential reads and writes, without overwrite.
 
 Garbage Collection
 ------------------
@@ -101,7 +100,7 @@ percentage of transactional versions (duplicates) stored per node.
 Algorithmic Complexity
 ----------------------
 
-Sophia has following algorithmic complexity (in terms of disk access):
+Vinyl has following algorithmic complexity (in terms of disk access):
 
 **set** worst case is O(1) write-ahead-log append-only key write  + in-memory node index search + in-memory index insert
 
