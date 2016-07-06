@@ -90,7 +90,7 @@ atof1.test.lua
 
  Okay    | Must be okay | Can't be okay
 ---------|--------------|-----------------
-400000   |      0       |      0
+    2    |      0       |      0
 
 attach1.test.lua - attach4.test.lua, attachmalloc.test.lua
 
@@ -380,9 +380,7 @@ fuzz1.test.lua - fuzz3.test.lua
 
  Okay  | Must be okay | Can't be okay
 -------|--------------|-----------------
-  64   |      10      |      5009
-5000 - it is one test with 5000 various parameters
-
+  0    |      74      |      0
 
 join.test.lua - join6.test.lua
 
@@ -395,13 +393,13 @@ select1.test.lua - selectG.test.lua
 
  Okay  | Must be okay | Can't be okay
 -------|--------------|-----------------
- 37505 |      180     |      14
+   822 |      180     |      14
 
 where.test.lua - whereK.test.lua, wherelimit.test.lua
 
  Okay  | Must be okay | Can't be okay
 -------|--------------|-----------------
-  4531 |      140     |       121
+  2543 |      140     |       121
 
 view.test.lua
 
