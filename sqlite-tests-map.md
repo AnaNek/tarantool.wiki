@@ -10,6 +10,11 @@ python test-run.py tcl/select1 //run select1.test.lua<br>
 python test-run.py select1 select3 where3 //run select1.test.lua, select3.test.lua, where3.test.lua<br>
 python test-run.py tcl/select* //run all tcl/select tests<br>
 
+## How to add tests
+Create file "my_test.test.lua"<br>
+Run "./prepare_tcltest my_test"<br>
+Run your test: python test-run.py tcl/my_test
+
 ## How to work from console
 1. Run TARANTOOL_HOME/src/tarantool
 2. In console:<br>
@@ -37,9 +42,9 @@ c:execute('drop index "527_1_idx1"') //it is working if id of space 't1' is 527 
 
 ### 15589 from 37706 unique tests
 
-Must be okay at all: 2281
-Okay at all: 11363
-Useful coverage: 83%
+Must be okay at all: 2281<br>
+Okay at all: 11363<br>
+Useful coverage: 83%<br>
 
 8_3_names.test.lua
 
