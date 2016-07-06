@@ -35,7 +35,7 @@ c:execute('drop index "527_1_idx1"') //it is working if id of space 't1' is 527 
 
 ## Tests coverage
 
-### 13257 from 37706 unique tests
+### 15589 from 37706 unique tests
 
 8_3_names.test.lua
 
@@ -220,6 +220,162 @@ cast.test.lua
 -------|--------------|-----------------
    93  |      0       |      0
 
+check.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      71      |      0
+
+close.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   11  |      0       |      0
+
+closure01.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      18
+
+coalesce.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   10  |      0       |      0
+
+collate1.test.lua - collateA.test.lua, colmeta.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      506     |      0
+
+colname.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   26  |      12      |     14
+
+conflict.test.lua, conflict2.test.lua, conflict3.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      190     |      0
+
+contrib01.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   4   |      0       |      0
+
+corrupt.test.lua, corrupt2.test.lua - corruptJ.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      244
+
+cost.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      12
+
+count.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   21  |      0       |      10
+
+coveridxscan.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   3   |      0       |      10
+
+crash.test.lua, crash2.test.lua - crash8.test.lua, crashM.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      97
+
+createtab.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+    0  |      0       |      19
+
+cse.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+  119  |      0       |      0
+
+ctime.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+    0  |      0       |      28
+
+date.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   291 |      0       |      0
+
+dbstatus.test.lua, dbstatus2.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+    0  |      0       |      30
+
+default.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+    0  |      13      |      0
+
+delete.test.lua, delete2.test.lua - delete4.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   15  |      3       |      64
+
+descidx1.test.lua - descidx3.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+    0  |      93       |      0
+
+diskfull.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+    0  |      0       |      5
+
+distinct.test.lua, distinctagg.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   29  |      36      |      2
+
+e_blobbytes.test.lua, e_blobclose.test.lua, e_blobopen.test.lua, e_blobwrite.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+    0  |      0       |      138
+
+e_changes.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      27      |      0
+
+e_createtable.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   25  |      63      |      73
+
 fuzz1.test.lua - fuzz3.test.lua
 
  Okay  | Must be okay | Can't be okay
@@ -271,7 +427,9 @@ view.test.lua
 14. OR optimization is not applied for 'WHERE ..=.. OR ..=..' where all columns are indexed.
 15. Very strange error in whereB.sqlite.test - segfault on third CREATE INDEX t2b .... Debug shows that its SIndex->pTable is corrupted.
 16. integrity_check - segfaults
-17. BEGIN, COMMIT, ROLLBACK sometimes fails
+17. BEGIN, COMMIT, ROLLBACK are not supported
 18. ALTER is not supported
 19. DEFAULT values is not supported
+20. CHECK is not supported
+21. INSERT OR IGNORE/REPLACE/FAIL/ABORT/ROLLBACK/BEGIN/COMMIT are not supported
 
