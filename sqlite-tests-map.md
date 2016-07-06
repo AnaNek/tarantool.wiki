@@ -37,6 +37,10 @@ c:execute('drop index "527_1_idx1"') //it is working if id of space 't1' is 527 
 
 ### 15589 from 37706 unique tests
 
+Must be okay at all: 2281
+Okay at all: 11363
+Useful coverage: 83%
+
 8_3_names.test.lua
 
  Okay  | Must be okay | Can't be okay
