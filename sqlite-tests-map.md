@@ -40,11 +40,11 @@ c:execute('drop index "527_1_idx1"') //it is working if id of space 't1' is 527 
 
 ## Tests coverage
 
-### 15589 from 37706 unique tests
+### ~20656 from 37706 unique tests (~54%)
 
-Must be okay at all: 2281<br>
-Okay at all: 11363<br>
-Useful coverage: 83%<br>
+Must be okay at all: ~2281<br>
+Okay at all: ~11363<br>
+Useful coverage: ~83%<br>
 
 8_3_names.test.lua
 
@@ -385,6 +385,186 @@ e_createtable.test.lua
 -------|--------------|-----------------
    25  |      63      |      73
 
+e_delete.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   6   |      13      |      7
+
+e_droptrigger.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      12      |      0
+
+e_dropview.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      38      |      0
+
+e_expr.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+ 406   |      1       |      0
+
+e_fkey.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |     359      |      0
+
+e_fts3.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      188
+
+e_insert.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      23      |      0
+
+e_reindex.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      113
+
+e_resolve.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      29
+
+e_select1, e_select2.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+ 163   |      18      |      4
+
+e_totalchanges.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      28      |      0
+
+e_update.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      39
+
+e_uri.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      18
+
+e_vacuum.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      40
+
+e_wal, e_walauto, e_walckpt, e_walhook.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      122
+
+enc1 - enc4.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   41  |      3       |      63
+
+eqp.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   51  |      26      |      1
+
+errmsg.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   8   |      4       |      0
+
+eval.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   4   |      5       |      0
+
+exclusive, exclusive2.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      80
+
+exec.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   3   |      0       |      1
+
+exists.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      18      |      0
+
+expr.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      536     |      0
+
+extension01.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      1
+
+extraquick.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      0
+
+fallocate.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      16
+
+filectrl, filefmt.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      32
+
+fkey1 - fkey8, fkeymalloc.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |    515       |      7
+
+format4.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      3
+
+fts*.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      1922
+
 fuzz1.test.lua - fuzz3.test.lua
 
  Okay  | Must be okay | Can't be okay
@@ -439,4 +619,5 @@ view.test.lua
 19. DEFAULT values is not supported
 20. CHECK is not supported
 21. INSERT OR IGNORE/REPLACE/FAIL/ABORT/ROLLBACK/BEGIN/COMMIT are not supported
+22. sqlite3_changes not working
 
