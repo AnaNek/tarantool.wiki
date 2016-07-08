@@ -40,10 +40,10 @@ c:execute('drop index "527_1_idx1"') //it is working if id of space 't1' is 527 
 
 ## Tests coverage
 
-### ~20656 from 37706 unique tests (~54%)
+### ~22391 from 37706 unique tests (~59%)
 
-Must be okay at all: ~3880<br>
-Okay at all: ~12045<br>
+Must be okay at all: ~4051<br>
+Okay at all: ~13001<br>
 Useful coverage: ~76%<br>
 
 8_3_names.test.lua
