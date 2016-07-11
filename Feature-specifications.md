@@ -1,6 +1,5 @@
 ## Proposals and Ideas
 
-  - [GEO Indexes](GEO API)
   - [[Brokers]]
   - [Fiber JOIN and mailboxes](New fiber API)
   - [[Source Modularization 1.6]]
