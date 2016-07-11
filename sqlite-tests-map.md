@@ -40,11 +40,11 @@ c:execute('drop index "527_1_idx1"') //it is working if id of space 't1' is 527 
 
 ## Tests coverage
 
-### ~22391 from 37706 unique tests (~59%)
+### ~31604 from 37706 unique tests (~83%)
 
-Must be okay at all: ~4051<br>
-Okay at all: ~13001<br>
-Useful coverage: ~76%<br>
+Must be okay at all: ~4826<br>
+Okay at all: ~18240<br>
+Useful coverage: ~79%<br>
 
 8_3_names.test.lua
 
@@ -565,11 +565,107 @@ fts*.test.lua
 -------|--------------|-----------------
    0   |      0       |      1922
 
-fuzz1.test.lua - fuzz3.test.lua
+full.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      0
+
+func.test.lua - func5.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+  562  |      45      |      6
+
+fuzz1.test.lua - fuzz3.test.lua, fuzz-oss1.test.lua, fuzzer1.test.lua, fuzzerfault.test.lua
 
  Okay  | Must be okay | Can't be okay
 -------|--------------|-----------------
-  0    |      74      |      0
+  0    |      76      |      83
+
+hexlit.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   5   |      0       |      0
+
+hook.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |     32
+
+icu.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |     10       |      0
+
+in1.test.lua - in5.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+ 194   |      18      |      11
+
+incrblob.test.lua - incrblob4.test.lua, incrblob_err,fault,vacuum_ioerr,corrupt,vacuum,vacuum2,vacuum3
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      339
+
+index1.test.lua - index7.test.lua, indexedby.test.lua, indexexpr.test.lua, indexfault.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+  169  |      77      |      126
+
+init.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      9
+
+insert1.test.lua - insert5.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   38  |      112     |      10
+
+instr.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+  66   |      0       |      0
+
+intarray.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      9
+
+interrupt.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      16
+
+intpkey.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   48  |     21       |      24
+
+io.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      52
+
+ioerr.test.lua - ioerr6.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      49
 
 join.test.lua - join6.test.lua
 
@@ -577,6 +673,431 @@ join.test.lua - join6.test.lua
 -------|--------------|-----------------
   262  |      6       |      9
 
+journal1.test.lua - journal3.test.lua, jrnlmode.test.lua - jrnl3.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      149
+
+json101.test.lua, json102.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      102
+
+keyword1.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+ 117   |      0       |      0
+
+lastinsert.test.lua, laststmtchanges.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      61
+
+like.test.lua - like3.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+  354  |     76       |      0
+
+limit.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+ 101   |      3       |      18
+
+loadext.test.lua - loadext2.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      42
+
+lock.test.lua - lock7.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      127
+
+lookaside.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      20
+
+main.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      98
+
+malloc.test.lua, malloc3.test.lua - mallocL.test.lua, mallocAll.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      217
+
+manydb.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      3
+
+mem5.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      4
+
+memdb.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      33
+
+memleak.test.lua, memsubsys1.test.lua, memsubsys2.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      59
+
+minmax.test.lua - minmax4.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+ 181   |      25      |      27
+
+misc.test.lua - misc8.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+ 126   |      67      |      84
+
+misuse.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      24
+
+mmap1.test.lua - mmap3.test.lua, mmapfault.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      37
+
+multiplex.test.lua - multiplex4.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      153
+
+mutex1.test.lua, mutex2.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      34
+
+nan.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+  43   |      0       |      4
+
+nolock.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      18
+
+notify1.test.lua - notify3.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      89
+
+notnull.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      69      |      0
+
+null.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   36  |      2       |      3
+
+numcast.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   3   |      0       |      0
+
+offset1.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+  23   |      0       |      0
+
+openv2.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      6
+
+oserror.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      8
+
+ovfl.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      2
+
+pager1.test.lua - pager4.test.lua, pagerfault.test.lua - pagerfault3.test.lua, pageropt, pagesize
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      439
+
+parser1.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      7
+
+pcache.test.lua, pcache2.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      20
+
+percentile.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      24
+
+permutations.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      0
+
+pragma.test.lua - pragma3.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      257
+
+printf.test.lua, printf2.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+ 1216  |      0       |      0
+
+progress.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      11
+
+ptrchng.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+  30   |      0       |      0
+
+queryonly.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      15
+
+quick.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      0
+
+quota-glob.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   2   |      0       |      0
+
+quota.test.lua, quota2.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      142
+
+quote.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      13      |      0
+
+randexpr1.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+ 2601  |      0       |      0
+
+rbu.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      0
+
+rdonly.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      2
+
+regexp.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   45  |      0       |      0
+
+reindex.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      19
+
+resolver01.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+  26   |      1       |      0
+
+rollback.test.lua, rollback2.test.lua, rollbackfault.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |     21       |      0
+
+rowalloc.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      6
+
+rowhash.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      7
+
+rowid.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      128
+
+rtree.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      0
+
+savepoint.test.lua - savepoint7.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      151     |      3
+
+scanstatus.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |     63       |      0
+
+schema.test.lua - schema5.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      121
+
+securedel.test.lua, securedel2.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      19
+
+server1.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      18
+
+shared.test.lua - shared4.test.lua, shared6.test.lua - sharedB.test.lua, shared_err.test.lua, sharedlock.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      265
+
+shell1.test.lua - shell5.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      247
+
+shortread1.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      4
+
+shrink.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      3
+
+sidedelete.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      5       |      0
+
+skipscan1.test.lua - skipscan3.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |     77       |      0
+
+soak.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      0
+
+softheap1.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |      0       |      7
+
+sort.test.lua - sort5.test.lua, sortfault.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   67  |     35       |      0
+
+speed1.test.lua, speed2.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |     63       |      2
 
 select1.test.lua - selectG.test.lua
 
@@ -620,4 +1141,7 @@ view.test.lua
 20. CHECK is not supported
 21. INSERT OR IGNORE/REPLACE/FAIL/ABORT/ROLLBACK/BEGIN/COMMIT are not supported
 22. sqlite3_changes not working
+23. "PRAGMA threads" is not supported
+24. NULL in PRIMARY KEY
+25. REPLACE is not supported
 
