@@ -40,11 +40,11 @@ c:execute('drop index "527_1_idx1"') //it is working if id of space 't1' is 527 
 
 ## Tests coverage
 
-### ~31604 from 37706 unique tests (~83%)
+### ~32686 from 37706 unique tests (~86%)
 
-Must be okay at all: ~4826<br>
-Okay at all: ~18240<br>
-Useful coverage: ~79%<br>
+Must be okay at all: ~4942<br>
+Okay at all: ~18578<br>
+Useful coverage: ~80%<br>
 
 8_3_names.test.lua
 
@@ -1033,6 +1033,12 @@ Okay   | Must be okay | Can't be okay
 -------|--------------|-----------------
    0   |      0       |      19
 
+select1.test.lua - selectG.test.lua
+
+ Okay  | Must be okay | Can't be okay
+-------|--------------|-----------------
+   822 |      180     |      14
+
 server1.test.lua
 
 Okay   | Must be okay | Can't be okay
@@ -1093,17 +1099,143 @@ Okay   | Must be okay | Can't be okay
 -------|--------------|-----------------
    67  |     35       |      0
 
-speed1.test.lua, speed2.test.lua
+speed1.test.lua - speed4.test.lua, speed4p.test.lua, speed4pexplain.test.lua
 
 Okay   | Must be okay | Can't be okay
 -------|--------------|-----------------
-   0   |     63       |      2
+   0   |     114      |      2
 
-select1.test.lua - selectG.test.lua
+spellfix.test.lua, spellfix2.test.lua
 
- Okay  | Must be okay | Can't be okay
+Okay   | Must be okay | Can't be okay
 -------|--------------|-----------------
-   822 |      180     |      14
+   0   |     0        |      55
+
+sqldiff1.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |     0        |      2
+
+sqllimits1.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |     0        |      125
+
+stat.test.lua, statfault.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |     0        |      16
+
+stmt.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |     0        |      10
+
+subquery.test.lua, subquery2.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+  82   |     0        |      0
+
+subselect.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+  27   |     0        |      0
+
+substr.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+  53   |     5        |      0
+
+subtype1.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   4   |     0        |      0
+
+superlock.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |     0        |      56
+
+sync.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |     0        |      4
+
+syscall.test.lua, sysfault.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |     0        |      34
+
+tabfunc01.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |     0        |      20
+
+table.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+  43   |     16       |      37
+
+tableapi.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+  27   |     0        |      2
+
+tableopts.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |     0        |      10
+
+tclsqlite.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |     0        |      93
+
+tempdb.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |     0        |      5
+
+temptable.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |     0        |      65
+
+temptrigger.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |     28       |      0
+
+thread001.test.lua - thread005.test.lua, thread1.test.lua, thread2.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+   0   |     0        |      75
+
+tkt*.test.lua
+
+Okay   | Must be okay | Can't be okay
+-------|--------------|-----------------
+ 102   |     16       |      19
 
 where.test.lua - whereK.test.lua, wherelimit.test.lua
 
