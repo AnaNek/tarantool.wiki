@@ -1419,4 +1419,5 @@ view
 23. REPLACE is not supported
 24. 'no query solution' on some views
 25. NULL op NULL must be always NULL
+26. FOREIGN KEY is not supported
 
