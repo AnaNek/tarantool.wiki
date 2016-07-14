@@ -41,8 +41,8 @@ c:execute('drop index "527_1_idx1"') //it is working if id of space 't1' is 527 
 
 ### ~36504 from 37706 unique tests (~97%) <b>(finished)</b>
 
-Must be okay at all: ~5517<br>
-Okay at all: ~19633<br>
+Must be okay at all: ~5357<br>
+Okay at all: ~19762<br>
 Useful coverage: ~78%<br>
 
 8_3_names
@@ -1270,7 +1270,7 @@ trigger1 - triggerE
 
 Okay   | Must be okay | Can't be okay
 -------|--------------|-----------------
-   0   |    341       |      0
+  129  |    282       |      46
 
 types - types3
 
