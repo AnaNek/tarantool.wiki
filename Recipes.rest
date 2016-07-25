@@ -2,8 +2,10 @@
  Recipes
 -------------------------------------------------------------------------------
 
+* `General <Recipes-General>`_
 * `Lua <Recipes-Lua>`_
-* `Network <Recipes-Network>`_
+* `Fibers <Recipes-Fibers>`_
+* `I/O <Recipes-IO>`_
 * `Web <Recipes-Web>`_
 * `Modules <Recipes-Modules>`_
 

@@ -2,11 +2,60 @@
  Modules
 -------------------------------------------------------------------------------
 
-======================================
-How to create Lua module for Tarantool
-======================================
+================
+Install a module
+================
 
-Create a file `mymodule.lua` in the current directory:
+Use `LuaRocks <http://rocks.tarantool.org>`_ - a Lua package manager.
+
+Install LuaRocks:
+
+.. code-block:: bash
+
+    sudo apt-get install luarocks
+
+Add **Tarantool** repository to your config:
+
+.. code-block:: bash
+
+    mkdir ~/.luarocks
+    echo "rocks_servers = {[[http://rocks.tarantool.org/]]}" >> ~/.luarocks/config.lua
+
+Search modules:
+
+.. code-block:: bash
+
+    luarocks search http
+
+Install module:
+
+.. code-block:: bash
+
+    luarocks install http --local # install to home dir
+
+Use module:
+
+.. code-block:: bash
+
+    roman@work:~$ tarantool
+    localhost> client = require('http.client')
+    ---
+    ...
+    localhost> client
+    ---
+    - request: 'function: 0x4107cfa0'
+      post: 'function: 0x4107d090'
+      get: 'function: 0x4107d050'
+    ...
+
+See `tarantool/rocks <https://github.com/tarantool/rocks>`_ for additional
+information.
+
+==========
+Lua module
+==========
+
+Create a file ``mymodule.lua`` in the current directory:
 
 .. code-block:: lua
 
@@ -36,13 +85,13 @@ Load the new module into Tarantool (restart is not required):
     ---
     ...
 
-====================================
-How to create C module for Tarantool
-====================================
+============
+C/C++ module
+============
 
-**You need `tarantool-dev` package installed for this example**.
+**You need ``tarantool-dev`` package installed for this example**.
 
-Create a file `myсmodule.с` in the current directory:
+Create a file ``myсmodule.с`` in the current directory:
 
 .. code-block:: c
 
@@ -87,7 +136,7 @@ Compile code to shared library (without "lib" prefix):
     -rwxr-xr-x 1 roman roman 7272 Jun  3 16:51 mycmodule.so
 
 We recommend to use our `CMake scripts <https://github.com/tarantool/http>`_
-which do all the magic automatically.
+which will do all the magic automatically.
 
 Load the new module into Tarantool (restart is not required):
 
@@ -109,19 +158,19 @@ Load the new module into Tarantool (restart is not required):
 
 Of course, you can use C++ too, but please don't throw exceptions.
 
-==================================
-How to create mixed Lua + C module
-==================================
+==================
+Mixed Lua/C module
+==================
 
 * Create a Lua module, say `myfunmodule`.
 * Create C module and name it `myfunmodule.internal` or something like
-  that (submodule of `myfunmodule`).
+  that (submodule).
 * Load C module from Lua code using `require('myfunmodule.internal')` and then
   wrap or use it.
 
-==============================================
-How to reload module from disk without restart
-==============================================
+==============================
+Forced reload module from disk
+==============================
 
 Lua caches all loaded modules in :code:`package.loaded` table.
 To reload a module from disk just set key to `nil`:
@@ -130,11 +179,11 @@ To reload a module from disk just set key to `nil`:
 
     package.loaded['modulename'] = nil
 
-================================
-How to change module search path
-================================
+=========================
+Custom module search path
+=========================
 
-Take a look on `package.path` for `.lua` modules and `package.cpath` for
+Take a look on ``package.path`` for ``.lua`` modules and ``package.cpath`` for
 binary modules.
 
 .. code-block:: bash
@@ -152,9 +201,9 @@ binary modules.
 Question mark substited with :code:`modulename` when you call
 :code:`require('modulename')`.
 
-========================================
-How to have some state inside Lua module
-========================================
+============================
+Internal state in Lua module
+============================
 
 Create a local variable inside scope of file:
 
@@ -177,5 +226,5 @@ Don't use global variables because they pollute global namespace.
 References
 ==========
 
-- `Lua Modules Tutorial <http://lua-users.org/wiki/ModulesTutorial>`_.
-- `A sample Lua + C module <https://github.com/tarantool/tarantool>`_.
+- `Lua Modules Tutorial <http://lua-users.org/wiki/ModulesTutorial>`_
+- `A sample Lua + C module <https://github.com/tarantool/http>`_
