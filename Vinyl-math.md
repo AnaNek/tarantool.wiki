@@ -36,7 +36,9 @@ So
 ```
 Wamp = R / (Mm * R / D) / (k - 1) = D / Mm / (k - 1)
 ```
-That means that if we constantly limit the memory of vinyl and the number of runs in range, the write amplification will grow with the amount of data stored in vinyl. To make it constant we must rise memory quota or/and increase average number or runs in range (increasing Ramp proportionally)
+That means that if we constantly limit the memory of vinyl and the number of runs in range, the write amplification will grow with the amount of data stored in vinyl. And the time needed to fill up a database of size D will be proportional to D^2
+
+To make Wamp constant we must provide more memory for engine or/and increase average number or runs in range (increasing Ramp proportionally) when database size increases.
 
 That also means that actual R limit does not affect any complexity of read / write.
 
@@ -49,16 +51,26 @@ Mp = 2 * np * A = 2 * D * A / P = 2 * D / p
 ```
 Goal 1: We want that every select reads a constant amount of data from disk.
 
-This is simply achieved by fixing P in engine settings. But in this case amount if memory needed for page indexes will be proportional to average tuple size. I.e. for every byte of data on disk we'll need such an amount of memory for page indexes:
+This is simply achieved by fixing desires size if page X in engine settings. But in this case amount if memory needed for page indexes will be proportional to average tuple size. I.e. for every byte of data on disk we'll need such an amount of memory for page indexes:
 ```
-Mp / D = 2 * A / P
+Mp / D = 2 * A / P = 2 * A / X
 ```
-Goal 2: We want to limit the amount of memory needed for page to make it at least proportional to D. So we set Mp / D = X = constant in engine settings, for example X = 0.05 = 5%.
+Goal 2: We want to limit the amount of memory needed for page to make it at least proportional to D. So we set Mp / D = Y = constant in engine settings, for example Y = 0.05 = 5%.
 
-In this case we just set constant p = 2 / X. But average read size from disk will depend on average tuple size:
+In this case we just set p = 2 / Y. But average read size from disk will depend on average tuple size:
 ```
-P = p * A = 2 * A / X
+P = p * A = 2 * A / Y
 ```
 Goal 3: We want some average behaviour between goal 1 and goal 2
 
-Still thinking
+We could let user set both X and Y options and try to make both as true as possible.
+```
+P = z * X
+Mp / D = 2 * A / P = z * Y
+P / X = 2 * A / P / Y
+P^2 = 2 * A * X / Y
+P = (2 * A * X / Y) ^ 0.5
+p = P / A = (2 * X / A / Y) ^ 0.5
+P * p = 2 * X / Y
+```
+So we could stop writing page and start another when (number of bytes written) * (number of tuples written) reaches threshold 2 * X / Y
