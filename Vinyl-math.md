@@ -38,6 +38,8 @@ Wamp = R / (Mm * R / D) / (k - 1) = D / Mm / (k - 1)
 ```
 That means that if we constantly limit the memory of vinyl and the number of runs in range, the write amplification will grow with the amount of data stored in vinyl. To make it constant we must rise memory quota or/and increase average number or runs in range (increasing Ramp proportionally)
 
+That also means that actual R limit does not affect any complexity of read / write.
+
 ### Run/Page sizes
 When a run is written to disk it is split into pages. For every page minimal and maximal keys are stored in page index, that is stored in memory. During search in run normal case is when we read one and only page from disk.
 
