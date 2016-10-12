@@ -1,4 +1,4 @@
-# Protocol guide moved to [Documentation](http://tarantool.org/doc/dev_guide/box-protocol.html)
+# Protocol guide moved to [Documentation](https://tarantool.org/doc/dev_guide/internals_index.html#tarantool-s-binary-protocol)
 
 ### This is a draft specification and it is now obsolete!
 
