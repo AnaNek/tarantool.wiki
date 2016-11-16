@@ -1,4 +1,4 @@
-Address Sanitiser is a modern faster alternative to Valgrind. It's based on compiler instrumentation.
+Address Sanitizer is a modern faster alternative to Valgrind. It's based on compiler instrumentation.
 
 In order to enable ASAN during Tarantool build, pass the following options to cmake:
 
