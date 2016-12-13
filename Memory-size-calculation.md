@@ -36,7 +36,7 @@ Indexes stores pointers to tuples in shared tuple arena and thus memory cost dep
 Note that the both indexes reserve 48kB during first insert, but asymptotically that is negligible.
 
 ### Other costs:
-During a snapshot process Tarantool does not delete tuples needed for snapshot read view. One can calculate the number of replaces/updates/etc that could be done during the snapshot process and calculate tuple/index cost for that amount.
+During a snapshot process Tarantool does not delete tuples needed for a snapshot read view. One can calculate the number of replaces/updates/etc that could be done during the snapshot process and calculate tuple/index cost for that amount.
 
 ### Overall example:
 We store about 500 000 000 records in Tarantool that consist of tuples like {ID, email}, where ID usually fits to uint32 and email is a string with 20 characters on average.
