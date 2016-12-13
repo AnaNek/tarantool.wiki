@@ -1,4 +1,4 @@
-Frequently asked question is that how much memory Tarantool will use with a specified data set. In this page I'll try to give a small guide about memory usage.
+There is a frequently asked question about how much memory Tarantool will use with a specified data set. In this page I'll try to give a small guide about memory usage.
 
 Data memory consists of two parts - a tuple arena and index data. Tuple arena stores tuples that shared between all indexes of the same space.
 
