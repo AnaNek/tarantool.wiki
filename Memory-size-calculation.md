@@ -7,7 +7,7 @@ Data memory consists of two parts - a tuple arena and index data. Tuple arena st
 First of all, Tarantool stores given data in msgpack arrays (http://msgpack.org/). Here are some examples of memory cost for some values:
 * 42 - 1 byte (prefixless optimization for short integers)
 * 100000 - 5 bytes (1 byte prefix + uint32)
-* 10000000000 - 9 bytes (1 byte prefix + uint64, the largest size msgpacked integers)
+* 10000000000 - 9 bytes (1 byte prefix + uint64, the largest size of msgpacked integer)
 * "abc" - 4 bytes (1 byte prefix + 3 symbols string)
 * {42} - 2 bytes (1 byte array prefix + 1 byte 42)
 
