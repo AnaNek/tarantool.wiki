@@ -24,3 +24,4 @@ More details:
 * Use `const` for parameters, if possible;
 * Remove trailing spaces;
 * Need to check `NULL` return value from functions, that returns pointer.
+* Function must accept same parameters that were specified in the function comment `@param` tags;
