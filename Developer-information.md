@@ -4,5 +4,5 @@
 * [[What's in a good specification]]
 * [[Code review procedure guidelines - checklist]] 
 * [[How to debug core dump of stripped tarantool]]
-* [[How to build tarantool with AddressSanitizer (ASan)]]
+* [Address Sanitizer](How to use Address Sanitizer)
 * [[Automatic-RPM-DEB-Packages-module-building]]
