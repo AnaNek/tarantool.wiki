@@ -22,9 +22,13 @@ sudo ln -s llvm-symbolizer-3.9 /usr/bin/llvm-symbolizer
 
 ### macOS
 
-Please upgrade to the latest version of XCode.
+XCode 8.2.1 or newer is recommended. Run the following command to make sure that `clang` bundled with XCode is at least `3.9`:
+```
+$ clang --version
+clang version 3.9.1-svn281634-1~exp1 (branches/release_39)
+```
 
-[WIP]
+Symbolication /mapping PC to function name/ works out of the box.
 
 ### Usage
 
