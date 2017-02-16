@@ -1,4 +1,4 @@
-# .index
+# INDEX FILE
 
 ## run_info
 
@@ -61,7 +61,7 @@ Proposed format:
    - **VY_PAGE_DATA_SIZE**: unsigned
    - **VY_PAGE_ROW_INDEX_OFFSET**: unsigned
 
-# .run
+# RUN FILE
 
 ## stmt
 
