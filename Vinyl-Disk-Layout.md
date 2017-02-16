@@ -1,6 +1,6 @@
 # INDEX FILE
 
-* xlog header: text
+* INDEX 0.13 text header
 * fixheader
   - row_info
 * fixheader
@@ -72,7 +72,7 @@ Proposed format:
 
 # RUN FILE
 
-* xlog header
+* RUN 0.13 text header
 * fixheader
    - stmt
    - ...
@@ -126,7 +126,18 @@ Proposed format:
 - xrow body: raw = row index in big endian
 
 
-## META FILE
+# META FILE
+
+* VYMETA 0.13 text header
+* fixheader
+  - log_record
+* fixheader
+  - log_record
+* fixheader
+  - log_record
+* ...
+
+# log_record
 
 Current format:
 
