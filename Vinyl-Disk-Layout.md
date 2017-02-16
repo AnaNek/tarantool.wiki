@@ -2,11 +2,11 @@
 
 * xlog header: text
 * fixheader
-  - 0: row_info
+  - row_info
 * fixheader
-  - 0: row_info
+  - row_info
 * fixheader
-  - 0: row_info
+  - row_info
 * ...
 
 ## run_info
@@ -74,11 +74,15 @@ Proposed format:
 
 * xlog header
 * fixheader
-   - 0: stmt
-   - 1: row_header
+   - stmt
+   - ...
+   - stmt
+   - row_header
 * fixheader
-   - 0: stmt
-   - 1: row_header
+   - stmt
+   - ...
+   - stmt
+   - row_header
 * ...
 
 ## stmt
