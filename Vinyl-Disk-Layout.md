@@ -79,9 +79,9 @@ Server: 39887eac-7447-4d74-bd54-485484b9887a
 
 Changes:
 
- * `Version: 1.7.4` instead of `v13`;
- * `VClock:` was removed;
- * `<run_info>` moved into a separate `<FIXHEADER>`.
+ * Add `Version: 1.7.4`  instead of `v13`;
+ * Remove `VClock:`;
+ * Move `<run_info>` into a separate `<FIXHEADER>`.
 
 ### run_info
 
@@ -117,7 +117,12 @@ Proposed format:
         1: unsigned = bloom->hash_count
         2: raw = raw bloom filter table in bigindian format
 
-The new format  removes `map in a map in an array in a map` over-engineering.
+
+Changes:
+
+ * Remove `a map in a map in an array in a map` overengineering;
+ * Re-enumerate xrow body keys;
+ * Convert **VY_RUN_BLOOM** into an array.
 
 ### page_info
 
@@ -149,6 +154,12 @@ Proposed format:
    - **VY_PAGE_MIN_KEY**: array
    - **VY_PAGE_DATA_SIZE**: unsigned
    - **VY_PAGE_INDEX_OFFSET**: unsigned <!-- an offset to row index, see below
+
+Changes:
+
+ * Remove `a map in a map in an array in a map` overengineering;
+ * Re-enumerate xrow body keys;
+ * Rename **VY_PAGE_ROW_INDEX_OFFSET** into **VY_PAGE_INDEX_OFFSET**.
 
 ## The .run file
 
@@ -195,6 +206,11 @@ Server: 39887eac-7447-4d74-bd54-485484b9887a
 <EOF>
 ```
 
+Changes:
+
+ * Add `Version: 1.7.4`  instead of `v13`;
+ * Remove `VClock: {}`.
+
 ### stmt
 
 **stmt** is a xrow which contains a single database operation in the format similar to WAL.
@@ -219,7 +235,10 @@ Proposed format:
   - **IPROTO_KEY**: array -- for DELETE only
   - **IPROTO_OPS**: array -- for UPSERT only
 
-The new format removes space_id and index_id to reduce the overhead.
+
+Changes:
+
+ * Remove **IPROTO_SPACE_ID** and **IPROTO_INDEX_ID** to save space.
 
 ### row_index
 
@@ -238,6 +257,10 @@ Proposed format:
 - xrow header: map
   - **IPROTO_REQUEST_TYPE**: **VY_PAGE_ROW_INDEX**
 - xrow body: raw = row index in big endian
+
+Changes:
+
+ * Remove `a raw in an array in a map` overengineering.
 
 ## The .mlog file
 
@@ -271,6 +294,12 @@ Server: 39887eac-7447-4d74-bd54-485484b9887a
 <EOF>
 ```
 
+Changes:
+
+ * Add `Version: 1.7.4`  instead of `v13`;
+ * Remove `VClock: {}`;
+ * Rename VYMETA to MLOG.
+
 ### log_record
 
 Current format:
@@ -300,6 +329,10 @@ Proposed format:
   - **VY_MLOG_RANGE_ID**: unsigned = record->range_id
   - **VY_MLOG_RANGE_BEGIN**: array
   - **VY_MLOG_RANGE_END**: array
+
+ * Remove `a map in an array in a map` overengineering;
+ * Re-enumerate xrow body keys;
+ * Rename **VY_LOG_KEY** to **VY_MLOG**.
 
 ## The .msnap file
 
