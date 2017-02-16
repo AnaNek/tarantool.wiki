@@ -336,3 +336,12 @@ Proposed format:
 ## The .msnap file
 
 Similar to `.mlog` file, but replace "MLOG" with "MSNAP" in the text header.
+
+## TODO
+
+* Assign numbers for all VY_XXX keys:
+  - Can VY_XXX keys intersect with IPROTO_XXX keys?
+* Think how to use .mlog for Memtx and WAL;
+* Think how to re-design or remove **page_index**;
+* Patch **xlog** module to support **RUN**, **INDEX**, **MLOG**, **MSNAP** files;
+* Add a test case in the same way as `xlog/upgrade.test.lua`.
