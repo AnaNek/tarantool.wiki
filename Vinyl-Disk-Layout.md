@@ -1,4 +1,47 @@
-# INDEX FILE
+Tarantool 1.7.4 has the following disk layout:
+
+```
+├─── <wal_dir>
+|    ├── 00000000000000000000.xlog
+|    ├── 00000000000000000047.xlog
+|    ├── 00000000000000000050.xlog
+|    └── <wal_lsn>.xlog
+├── <memtx_dir>
+│   ├── 00000000000000000000.snap
+│   ├── 00000000000000000050.snap
+│   └── <checkpoint_lsn>.snap
+├── <vinyl_dir>
+│   ├── 00000000000000000000.vymeta
+│   ├── 00000000000000000000.vysnap
+│   ├── 00000000000000000050.vymeta
+│   ├── 00000000000000000050.vysnap
+│   ├── <checkpoint_lsn>.vymeta
+│   ├── <checkpoint_lsn>.vysnap
+│   └── 512 <!-- space_id
+│       ├── 0 <!-- primary key
+│       |    ├── 00000000000000000000.index
+│       |    ├── 00000000000000000000.run
+│       |    ├── 00000000000000000055.index
+│       |    ├── 00000000000000000055.run
+│       |    ├── <dump_lsn>.index
+│       |    └── <dump_lsn>.run
+│       ├── 1 <!-- secondary index
+|       |    ├── 00000000000000000000.index
+│       |    ├── 00000000000000000000.run
+│       |    ├── 00000000000000000032.index
+│       |    ├── 00000000000000000032.run
+│       |    ├── <dump_lsn>.index
+│       |    └── <dump_lsn>.run
+```
+
+* `.xlog` - write-ahead-log, which is common for all storage engines.
+* `.snap` - a snapshot file of all Memtx spaces.
+* `.run` - a snapshot file of a Vinyl range, like SST in LevelDB terminology. Contains tuples ordered by the key definition and grouped by pages; 
+* `.index` - contains general information about corresponding `.run` file and the index of all pages.
+* `.vymeta` - contains journal of all operations with `.run` files.
+* `.vysnap` - contains a snapshot of `.vymeta` journal.
+
+## The .index file
 
 * INDEX 0.13 text header
 * fixheader
@@ -9,7 +52,7 @@
   - row_info
 * ...
 
-## run_info
+### run_info
 
 Current format:
 
@@ -41,7 +84,7 @@ Proposed format:
     - **VY_RUN_BLOOM_VERSION**: unsinged
     - **VY_RUN_BLOOM_TABLE**: raw
 
-## page_info
+### page_info
 
 Current format:
 
@@ -70,7 +113,7 @@ Proposed format:
    - **VY_PAGE_DATA_SIZE**: unsigned
    - **VY_PAGE_ROW_INDEX_OFFSET**: unsigned
 
-# RUN FILE
+## The .run file
 
 * RUN 0.13 text header
 * fixheader
@@ -85,7 +128,7 @@ Proposed format:
    - row_header
 * ...
 
-## stmt
+### stmt
 
 Current format:
 
@@ -109,7 +152,7 @@ Proposed format:
 
 (remove space_id and index_id to save space)
 
-## row_index
+### row_index
 
 Current format:
 
@@ -125,7 +168,7 @@ Proposed format:
   - **IPROTO_REQUEST_TYPE**: **VY_PAGE_ROW_INDEX**
 - xrow body: raw = row index in big endian
 
-# VYMETA FILE
+## .vymeta file
 
 * VYMETA 0.13 text header
 * fixheader
@@ -136,7 +179,7 @@ Proposed format:
   - log_record
 * ...
 
-# log_record
+### log_record
 
 Current format:
 
@@ -163,3 +206,8 @@ Proposed format:
   - **VY_META_RUN_ID**: unsigned = record->run_id
   - **VY_META_RANGE_BEGIN**: tuple
   - **VY_META_RANGE_END**: tuple
+
+
+## .vysnap file
+
+Similar to `.vymeta` file.
