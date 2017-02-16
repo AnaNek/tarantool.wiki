@@ -239,7 +239,7 @@ Changes:
 
  * Remove **IPROTO_SPACE_ID** and **IPROTO_INDEX_ID** to save space.
 
-### row_index
+### page_index
 
 **page_index** - page index is a xrow which contains offsets for the current Vinyl page.
 
