@@ -1,9 +1,12 @@
 # INDEX FILE
 
 * xlog header: text
-* fixheader: request = row_info
-* fixheader: request = row_info
-* fixheader: request = row_info
+* fixheader
+  - 0: row_info
+* fixheader
+  - 0: row_info
+* fixheader
+  - 0: row_info
 * ...
 
 ## run_info
@@ -71,11 +74,11 @@ Proposed format:
 
 * xlog header
 * fixheader
-   - 0: request = stmt
-   - 1: request: row_header
+   - 0: stmt
+   - 1: row_header
 * fixheader
-   - 0: request = stmt
-   - 2: request = row_header
+   - 0: stmt
+   - 1: row_header
 * ...
 
 ## stmt
