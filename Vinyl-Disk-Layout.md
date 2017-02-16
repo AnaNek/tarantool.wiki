@@ -126,7 +126,7 @@ Proposed format:
 - xrow body: raw = row index in big endian
 
 
-# META FILE
+# VYMETA FILE
 
 * VYMETA 0.13 text header
 * fixheader
