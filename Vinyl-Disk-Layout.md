@@ -329,6 +329,8 @@ Proposed format:
   - **VY_MLOG_RANGE_BEGIN**: array
   - **VY_MLOG_RANGE_END**: array
 
+Changes:
+
  * Remove `a map in an array in a map` overengineering;
  * Re-enumerate xrow body keys;
  * Rename **VY_LOG_KEY** to **VY_MLOG**.
