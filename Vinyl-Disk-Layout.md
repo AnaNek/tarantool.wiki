@@ -1,45 +1,3 @@
-# .run
-
-## stmt
-
-Current format:
-
-- xrow header: map
-  - **IPROTO_REQUEST_TYPE**: **IPROTO_REPLACE|IPROTO_UPSERT|IPROTO_DELETE**
-- xrow body: map
-     - **IPROTO_SPACE_ID**: unsigned = key_def->space_id;
-     - **IPROTO_INDEX_ID**: unsigned = key_def->id;
-     - **IPROTO_TUPLE**: array -- for REPLACE or UPSERT
-     - **IPROTO_KEY**: array -- for DELETE only
-     - **IPROTO_OPS**: array -- for UPSERT only
-
-Proposed format:
-
-- xrow header: map
-    - **IPROTO_REQUEST_TYPE**: **IPROTO_REPLACE|UPSERT|DELETE**
-- xrow body: map
-    - **IPROTO_TUPLE**: array -- for REPLACE or UPSERT
-    - **IPROTO_KEY**: array -- for DELETE only
-    - **IPROTO_OPS**: array -- for UPSERT only
-
-(remove space_id and index_id to save space)
-
-## row_index
-
-Current format:
-
-- xrow header: map
-  - **IPROTO_REQUEST_TYPE**: **IPROTO_REPLACE**
-- xrow body: map
-    - **IPROTO_TUPLE**: array
-    - 0: raw = <row index in binendian> 
-
-Proposed format:
-
-- xrow header: map
-  - **IPROTO_REQUEST_TYPE**: **VY_ROW_INDEX**
-- xrow body: raw = <row index in binendian> 
-
 # .index
 
 ## run_info
@@ -103,3 +61,44 @@ Proposed format:
    - **VY_PAGE_DATA_SIZE**: unsigned
    - **VY_PAGE_ROW_INDEX_OFFSET**: unsigned
 
+# .run
+
+## stmt
+
+Current format:
+
+- xrow header: map
+  - **IPROTO_REQUEST_TYPE**: **IPROTO_REPLACE|IPROTO_UPSERT|IPROTO_DELETE**
+- xrow body: map
+     - **IPROTO_SPACE_ID**: unsigned = key_def->space_id;
+     - **IPROTO_INDEX_ID**: unsigned = key_def->id;
+     - **IPROTO_TUPLE**: array -- for REPLACE or UPSERT
+     - **IPROTO_KEY**: array -- for DELETE only
+     - **IPROTO_OPS**: array -- for UPSERT only
+
+Proposed format:
+
+- xrow header: map
+    - **IPROTO_REQUEST_TYPE**: **IPROTO_REPLACE|UPSERT|DELETE**
+- xrow body: map
+    - **IPROTO_TUPLE**: array -- for REPLACE or UPSERT
+    - **IPROTO_KEY**: array -- for DELETE only
+    - **IPROTO_OPS**: array -- for UPSERT only
+
+(remove space_id and index_id to save space)
+
+## row_index
+
+Current format:
+
+- xrow header: map
+  - **IPROTO_REQUEST_TYPE**: **IPROTO_REPLACE**
+- xrow body: map
+    - **IPROTO_TUPLE**: array
+    - 0: raw = <row index in binendian> 
+
+Proposed format:
+
+- xrow header: map
+  - **IPROTO_REQUEST_TYPE**: **VY_ROW_INDEX**
+- xrow body: raw = <row index in binendian> 
