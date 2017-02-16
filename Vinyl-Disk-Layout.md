@@ -53,7 +53,6 @@ INDEX
 Server: 39887eac-7447-4d74-bd54-485484b9887a
 VClock: {}
 
-<!-- end of the text header -->
 <FIXHEADER>
 <row_info>
 <FIXHEADER>
@@ -71,7 +70,6 @@ INDEX
 Version: 1.7.4
 Server: 39887eac-7447-4d74-bd54-485484b9887a
 
-<!-- end of the text header -->
 <FIXHEADER>
 <run_info>
 <FIXHEADER>
