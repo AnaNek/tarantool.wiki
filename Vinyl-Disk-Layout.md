@@ -31,7 +31,7 @@ Current format:
 Proposed format:
 
 - xrow: header
-  - **IPROTO_REQUEST_TYPE**:  **VY_RUN**
+  - **IPROTO_REQUEST_TYPE**:  **VY_RUN_INFO**
 - xrow body: map
     - **VY_RUN_MIN_LSN**: unsigned = run_info->min_lsn
     - **VY_RUN_MAX_LSN**: unsinged = run_info->max_lsn
@@ -60,7 +60,7 @@ Current format:
 Proposed format:
 
 - xrow header: map
-  - **IPROTO_REQUEST_TYPE**: **VY_PAGE**
+  - **IPROTO_REQUEST_TYPE**: **VY_PAGE_INFO**
 - xrow body: map
    - **VY_PAGE_OFFSET**: unsigned =  page_info->offset;
    - **VY_PAGE_SIZE**: unsigned =  page_info->size;
@@ -122,7 +122,7 @@ Current format:
 Proposed format:
 
 - xrow header: map
-  - **IPROTO_REQUEST_TYPE**: **VY_ROW_INDEX**
+  - **IPROTO_REQUEST_TYPE**: **VY_PAGE_ROW_INDEX**
 - xrow body: raw = row index in big endian
 
 # VYMETA FILE
