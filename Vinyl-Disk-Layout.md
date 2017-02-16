@@ -2,36 +2,38 @@ Tarantool 1.7.4 has the following disk layout:
 
 ```
 ├─── <wal_dir>
-|    ├── 00000000000000000000.xlog
-|    ├── 00000000000000000047.xlog
-|    ├── 00000000000000000050.xlog
-|    └── <wal_lsn>.xlog
+     ├── 00000000000000000000.xlog
+     ├── 00000000000000000047.xlog
+     ├── 00000000000000000050.xlog
+     └── <wal_lsn>.xlog
+
 ├── <memtx_dir>
-│   ├── 00000000000000000000.snap
-│   ├── 00000000000000000050.snap
-│   └── <checkpoint_lsn>.snap
+    ├── 00000000000000000000.snap
+    ├── 00000000000000000050.snap
+    └── <checkpoint_lsn>.snap
+
 ├── <vinyl_dir>
-│   ├── 00000000000000000000.vymeta
-│   ├── 00000000000000000000.vysnap
-│   ├── 00000000000000000050.vymeta
-│   ├── 00000000000000000050.vysnap
-│   ├── <checkpoint_lsn>.vymeta
-│   ├── <checkpoint_lsn>.vysnap
-│   └── 512 <!-- space_id
-│       ├── 0 <!-- primary key
-│       |    ├── 00000000000000000000.index
-│       |    ├── 00000000000000000000.run
-│       |    ├── 00000000000000000055.index
-│       |    ├── 00000000000000000055.run
-│       |    ├── <dump_lsn>.index
-│       |    └── <dump_lsn>.run
-│       ├── 1 <!-- secondary index
-|       |    ├── 00000000000000000000.index
-│       |    ├── 00000000000000000000.run
-│       |    ├── 00000000000000000032.index
-│       |    ├── 00000000000000000032.run
-│       |    ├── <dump_lsn>.index
-│       |    └── <dump_lsn>.run
+    ├── 00000000000000000000.vymeta
+    ├── 00000000000000000000.vysnap
+    ├── 00000000000000000050.vymeta
+    ├── 00000000000000000050.vysnap
+    ├── <checkpoint_lsn>.vymeta
+    ├── <checkpoint_lsn>.vysnap
+    └── 512 <!-- space_id
+        ├── 0 <!-- primary key
+        |    ├── 00000000000000000000.index
+        |    ├── 00000000000000000000.run
+        |    ├── 00000000000000000055.index
+        |    ├── 00000000000000000055.run
+        |    ├── <dump_lsn>.index
+        |    └── <dump_lsn>.run
+        ├── 1 <!-- secondary index
+        |    ├── 00000000000000000000.index
+        |    ├── 00000000000000000000.run
+        |    ├── 00000000000000000032.index
+        |    ├── 00000000000000000032.run
+        |    ├── <dump_lsn>.index
+        |    └── <dump_lsn>.run
 ```
 
 * `.xlog` - write-ahead-log, which is common for all storage engines.
