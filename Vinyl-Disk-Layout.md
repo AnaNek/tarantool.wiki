@@ -55,10 +55,8 @@ VClock: {}
 
 <FIXHEADER>
 <row_info>
-<FIXHEADER>
 <page_info>
 ...
-<FIXHEADER>
 <page_info>
 <EOF>
 ```
@@ -75,12 +73,11 @@ Server: 39887eac-7447-4d74-bd54-485484b9887a
 <FIXHEADER>
 <page_info>
 ...
-<FIXHEADER>
 <page_info>
 <EOF>
 ```
 
-The new versions adds `Version: 1.7.4` field into the text header instead of `v13`. The new version also removes empty doesn't store empty `VClock:` key.
+The new format adds `Version: 1.7.4` field into the text header instead of `v13`. The new version also removes empty doesn't store empty `VClock:` key. The new format also moves `<run_info>` into a separate `<FIXHEADER>`.
 
 ### run_info
 
