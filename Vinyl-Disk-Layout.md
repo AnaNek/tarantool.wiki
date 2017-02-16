@@ -16,13 +16,29 @@ Current format:
 Proposed format:
 
 - xrow header: map
-  - **IPROTO_REQUEST_TYPE**: **IPROTO_REPLACE|UPSERT|DELETE**
+    - **IPROTO_REQUEST_TYPE**: **IPROTO_REPLACE|UPSERT|DELETE**
 - xrow body: map
-     - **IPROTO_TUPLE**: array -- for REPLACE or UPSERT
-     - **IPROTO_KEY**: array -- for DELETE only
-     - **IPROTO_OPS**: array -- for UPSERT only
+    - **IPROTO_TUPLE**: array -- for REPLACE or UPSERT
+    - **IPROTO_KEY**: array -- for DELETE only
+    - **IPROTO_OPS**: array -- for UPSERT only
 
 (remove space_id and index_id to save space)
+
+## row_index
+
+Current format:
+
+- xrow header: map
+  - **IPROTO_REQUEST_TYPE**: **IPROTO_REPLACE**
+- xrow body: map
+    - **IPROTO_TUPLE**: array
+    - 0: raw = <row index in binendian> 
+
+Proposed format:
+
+- xrow header: map
+  - **IPROTO_REQUEST_TYPE**: **VY_ROW_INDEX**
+- xrow body: raw = <row index in binendian> 
 
 # .index
 
