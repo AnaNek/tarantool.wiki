@@ -113,10 +113,9 @@ Proposed format:
     - **VY_RUN_MAX_LSN**: unsinged = run_info->max_lsn
     - **VY_RUN_PAGE_COUNT**: unsinged = run_info->count
     - **VY_RUN_BLOOM**: array
-        0: unsigned = bloom->table_size
-        1: unsigned = bloom->hash_count
-        2: raw = raw bloom filter table in bigindian format
-
+       - 0: unsigned = bloom->table_size
+       - 1: unsigned = bloom->hash_count
+       - 2: raw = raw bloom filter table in bigindian format
 
 Changes:
 
