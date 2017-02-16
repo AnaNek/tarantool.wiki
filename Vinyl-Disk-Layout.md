@@ -77,7 +77,11 @@ Server: 39887eac-7447-4d74-bd54-485484b9887a
 <EOF>
 ```
 
-The new format adds `Version: 1.7.4` field into the text header instead of `v13`. The new version also removes empty doesn't store empty `VClock:` key. The new format also moves `<run_info>` into a separate `<FIXHEADER>`.
+Changes:
+
+ * `Version: 1.7.4` instead of `v13`;
+ * `VClock:` was removed;
+ * `<run_info>` moved into a separate `<FIXHEADER>`.
 
 ### run_info
 
