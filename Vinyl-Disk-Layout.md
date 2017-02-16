@@ -1,5 +1,11 @@
 # INDEX FILE
 
+* xlog header: text
+* fixheader: request = row_info
+* fixheader: request = row_info
+* fixheader: request = row_info
+* ...
+
 ## run_info
 
 Current format:
@@ -62,6 +68,15 @@ Proposed format:
    - **VY_PAGE_ROW_INDEX_OFFSET**: unsigned
 
 # RUN FILE
+
+* xlog header
+* fixheader
+   - 0: request = stmt
+   - 1: request: row_header
+* fixheader
+   - 0: request = stmt
+   - 2: request = row_header
+* ...
 
 ## stmt
 
