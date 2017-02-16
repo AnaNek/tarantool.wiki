@@ -102,3 +102,32 @@ Proposed format:
 - xrow header: map
   - **IPROTO_REQUEST_TYPE**: **VY_ROW_INDEX**
 - xrow body: raw = row index in big endian
+
+
+## META FILE
+
+Current format:
+
+- xrow header: map
+  - **IPROTO_REQUEST_TYPE**: **IPROTO_INSERT**
+- xrow body: map
+     - **IPROTO_TUPLE**: array
+       - 0: unsigned = record->type;
+       - 1: map:
+         - **VY_LOG_KEY_INDEX_ID**: unsigned = record->index_id
+         - **VY_LOG_KEY_RANGE_ID**: unsigned = record->range_id
+         - **VY_LOG_KEY_RUN_ID**: unsigned = record->run_id
+         - **VY_LOG_KEY_RANGE_BEGIN**: tuple
+         - **VY_LOG_KEY_RANGE_END**: tuple
+
+Proposed format:
+
+- xrow header: map
+  - **IPROTO_REQUEST_TYPE**: **VY_META**
+  - **VY_META_EVENT**: record->type;
+- xrow body: map
+  - **VY_META_INDEX_ID**: unsigned = record->index_id
+  - **VY_META_RANGE_ID**: unsigned = record->range_id
+  - **VY_META_RUN_ID**: unsigned = record->run_id
+  - **VY_META_RANGE_BEGIN**: tuple
+  - **VY_META_RANGE_END**: tuple
