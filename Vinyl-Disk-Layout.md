@@ -90,7 +90,7 @@ Changes:
 Current format:
 
 - xrow header: map
-  - **IPROTO_REQUEST_TYPE**: **IPROTO_REPLACE**
+  - **IPROTO_REQUEST_TYPE**: unsigned = **IPROTO_REPLACE**
   - **IPROTO_LSN**: unsigned = run_info->min_lsn
 - xrow body: map
      - **IPROTO_TUPLE**: array
@@ -107,7 +107,7 @@ Current format:
 Proposed format:
 
 - xrow header: map
-  - **IPROTO_REQUEST_TYPE**:  **VY_RUN_INFO**
+  - **IPROTO_REQUEST_TYPE**: unsigned = **VY_RUN_INFO**
 - xrow body: map
     - **VY_RUN_MIN_LSN**: unsigned = run_info->min_lsn
     - **VY_RUN_MAX_LSN**: unsinged = run_info->max_lsn
@@ -131,7 +131,7 @@ Changes:
 Current format:
 
 - xrow header: map
-  - **IPROTO_REQUEST_TYPE**: **IPROTO_REPLACE**
+  - **IPROTO_REQUEST_TYPE**: unsigned = **IPROTO_REPLACE**
 - xrow body: map
      - **IPROTO_TUPLE**: array
        - 0: unsigned = page_info->offset;
@@ -145,7 +145,7 @@ Current format:
 Proposed format:
 
 - xrow header: map
-  - **IPROTO_REQUEST_TYPE**: **VY_PAGE_INFO**
+  - **IPROTO_REQUEST_TYPE**: unsigned = **VY_PAGE_INFO**
 - xrow body: map
    - **VY_PAGE_OFFSET**: unsigned =  page_info->offset;
    - **VY_PAGE_SIZE**: unsigned =  page_info->size;
@@ -218,7 +218,7 @@ Changes:
 Current format:
 
 - xrow header: map
-  - **IPROTO_REQUEST_TYPE**: **IPROTO_REPLACE|IPROTO_UPSERT|IPROTO_DELETE**
+  - **IPROTO_REQUEST_TYPE**: unsigned = **IPROTO_REPLACE|IPROTO_UPSERT|IPROTO_DELETE**
 - xrow body: map
   - **IPROTO_SPACE_ID**: unsigned = key_def->space_id;
   - **IPROTO_INDEX_ID**: unsigned = key_def->id;
@@ -229,12 +229,11 @@ Current format:
 Proposed format:
 
 - xrow header: map
-  - **IPROTO_REQUEST_TYPE**: **IPROTO_REPLACE|UPSERT|DELETE**
+  - **IPROTO_REQUEST_TYPE**: unsigned = **IPROTO_REPLACE|UPSERT|DELETE**
 - xrow body: map
   - **IPROTO_TUPLE**: array -- for REPLACE or UPSERT
   - **IPROTO_KEY**: array -- for DELETE only
   - **IPROTO_OPS**: array -- for UPSERT only
-
 
 Changes:
 
@@ -247,7 +246,7 @@ Changes:
 Current format:
 
 - xrow header: map
-  - **IPROTO_REQUEST_TYPE**: **IPROTO_REPLACE**
+  - **IPROTO_REQUEST_TYPE**: unsigned = **IPROTO_REPLACE**
 - xrow body: map
     - **IPROTO_TUPLE**: array
        - 0: raw = row index in big endian
@@ -255,7 +254,7 @@ Current format:
 Proposed format:
 
 - xrow header: map
-  - **IPROTO_REQUEST_TYPE**: **VY_PAGE_ROW_INDEX**
+  - **IPROTO_REQUEST_TYPE**: unsigned = **VY_PAGE_INDEX**
 - xrow body: raw = row index in big endian
 
 Changes:
@@ -305,7 +304,7 @@ Changes:
 Current format:
 
 - xrow header: map
-  - **IPROTO_REQUEST_TYPE**: **IPROTO_INSERT**
+  - **IPROTO_REQUEST_TYPE**: unsigned = **IPROTO_INSERT**
 - xrow body: map
      - **IPROTO_TUPLE**: array
        - 0: unsigned = record->type;
