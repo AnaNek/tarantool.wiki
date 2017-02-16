@@ -95,10 +95,10 @@ Current format:
   - **IPROTO_REQUEST_TYPE**: **IPROTO_REPLACE**
 - xrow body: map
     - **IPROTO_TUPLE**: array
-    - 0: raw = <row index in binendian> 
+    - 0: raw = row index in big endian
 
 Proposed format:
 
 - xrow header: map
   - **IPROTO_REQUEST_TYPE**: **VY_ROW_INDEX**
-- xrow body: raw = <row index in binendian> 
+- xrow body: raw = row index in big endian
