@@ -159,4 +159,14 @@ Once a space is updated propagate changes into SQLite.
 
 This is similar to *B* but delays propagation until a transaction commit.
 
-### Transactions are Troublesome
+### Evaluation
+
+*A* is not particularly efficient since the in-memory schema is often purged and reloaded from scratch.
+
+*B* is efficient since only the pointed changes are made to the in-memory schema. Additionally, *B* allows for a simpler VDBE program, since in-memory schema syns automatically once a new space or index is created (see item *13* above).
+
+However, *B* is notoriously more complex — not only do we need to take action when a new record appears or the old one disappears, we should be capable of executing arbitrary changes and guessing the intent. Ex: `ALTER TABLE` changes the sql statement. But only limited changes are supported in `ALTER TABLE`. When `sql` statement changes we may only drop and reload portions in the in-memory schema that describe the table being changed.
+
+Since transactions are broken *C* doesn't make sense at all.
+
+### Transactions are Broken?
