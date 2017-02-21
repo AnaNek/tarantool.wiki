@@ -118,3 +118,25 @@ If the table is `WITHOUT ROWID`, the data is actually stored in `sqlite_autoinde
 There's a schema cookie  that increments after every schema change. The intention is to notice changes made by other processes (the database file is unlocked when there's no active transactions). When a schema change is detected is is reloaded completely.
 
 ## New Design Proposal
+
+ 1. We expect to integrate SQL into Tarantool more tightly in the future. But for now a certain level of duplication is to be expected: Tarantool in-memory schema will coexist with the SQLite's one.
+
+ 2. The only *sanctioned* method of creating SQLite in-memory schema objects is through the parser. This may change in the future but in the meantime we are being cautious.
+
+ 3. We need to store SQL statements in the way reminiscent of the `sqlite_master` table. Conveniently, both `_space` and `_index` have extendable `opts` dictionary. We add `sql` there.
+
+ 4. In order to populate in-memory SQLite schema, we process `_space` and `_index` and synthesise rows in `sqlite_master` format. We reuse SQLite original schema loader.
+
+ 5. For spaces that weren't created by SQL and hence lacks `sql` statement, we synthesise one.
+
+ 6. Tarantool own in-memory schema doesn't need `sql` to statements — they're parsed and discarded at schema load time.
+
+ 7. `_Space` and `_index` are added to SQLite in-memory schema using generic Tarantool/SQLite schema sync procedure which is to be defined later.
+
+ 8. `CREATE TABLE` creates an entry in `_space` using generic table modification opcodes.
+
+ 9. `CREATE INDEX` does the same in `_index`.
+
+ 10. `CREATE VIEW` creates a space without indices (views and tables share the namespace).
+
+ 11. `CREATE TRIGGER` needs a new dedicated space.
