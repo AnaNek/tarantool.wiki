@@ -94,13 +94,13 @@ When initialisation is happening, the parser only builds `Table`-s and `Index`-e
 
 Consider the stages in processing `CREATE TABLE xxx` statement.
  1. The text is parsed and VDBE program is generated. Temporary `Table` and 0+  `Index` objects are created and used internally by the parser routines. Those temporary objects are ultimately destroyed when the parser completes it's job.
- 2. The in-memory schema isn't updated yet, neither is `sqlite_master` table.
- 3. VDBE program execution starts.
+ 2. The in-memory schema isn't updated yet, neither is `sqlite_master` table. Storage for the new table isn't allocated yet.
+ 3. **VDBE program execution starts.**
  4. BTree-s are allocated.
  5. `sqlite_master` is updated.
  6. `SELECT name, rootpage, sql FROM sqlite_master WHERE tbl_name=='xxx' and type != 'trigger'` fetches back the rows describing the new table.
- 7. The same routine that is used to load schema from the database file processes the results and updates the schema. Internally, the parser is invoked again.
+ 7. The same loader that fetches the schema from the database file processes the results and updates the schema. Internally, the parser is invoked again for each row.
  8. The in-memory schema is now updated.
- 9. VDBE execution ends.
+ 9. **VDBE execution ends.**
 
 ## New Design Proposal
