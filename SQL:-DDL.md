@@ -54,7 +54,7 @@ CREATE TABLE _index (
  * `opts` — ex: `{"unique": true}`;
  * `parts` — index key description: column numbers and types, ex: `[[0, "scalar"], [1, "scalar"]]`. 
 
-A space may lack indexes. In order for the space to be capable of storing data at least one index is required. An index with `iid` 0 is the primary index (the name doesn't matter). Creating secondary index before the primary is not permitted.
+A space may lack indexes. In order for the space to be capable of storing data at least one index is required. An index with `iid` 0 is the primary index (the name doesn't matter). Creating secondary index before the primary is not permitted. Names and iid-s scope is the owning space. Unlike SQL, two indexes with the same name may coexist provided that they belong to different spaces.
 
 ### Triggers in Tarantool Spaces
 
