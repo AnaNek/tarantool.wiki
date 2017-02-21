@@ -66,7 +66,7 @@ The system trigger creates a new space object and initialises it with the provid
 
 ### Transactions and `_space`
 
-There's one burning issue: `_space` and `_index` don't support multi-statement transactions. It's only possible to modify these spaces in auto-commit mode (which is a severe limitation we really hope to be removed soon).
+There's one burning issue: `_space` and `_index` don't support multi-statement transactions. It's only possible to modify these spaces in auto-commit mode (which is a severe limitation we hope to be removed ASAP :)
 
 ## Schema Handling in Unpatched SQLite
 
