@@ -170,3 +170,15 @@ However, *B* is notoriously more complex — not only do we need to take action 
 Since transactions are broken *C* doesn't make sense at all. Additionally, *C* violates VDBE semantics — once a table is created it is ready to receive data in the same program, but *C* defers table creation until `COMMIT`.
 
 ### Transactions are Broken?
+
+Yes, they are. It's not possible to modify `_space` or `_index` in a multi-statement transaction. Hence some operations that ought to be atomic — ex: table creation are performed in multiple sequential transactions:
+
+ 1. `INSERT INTO _space`
+ 2. `COMMIT`
+ 3. For each implicit index
+  * `INSERT INTO _index`
+  * `COMMIT`
+
+I admit that *B* may create issues when the trigger installed by the schema sync facility propagates changes but the subsequent trigger in the chain ultimately aborts the transaction. End result — ‘ghost’ table in the SQLite in-memory table that may alias other spaces or simply fail any operation attempted.
+
+However, more severe issues are possible due to the lack of atomicity.
