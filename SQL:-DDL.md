@@ -70,5 +70,37 @@ There's one burning issue: `_space` and `_index` don't support multi-statement t
 
 ## Schema Handling in Unpatched SQLite
 
+Schema is persisted in `sqlite_master` table. It's a regular table. It's stored at the fixed location in the database file making it possible to access without the schema.
+
+```sql
+CREATE TABLE sqlite_master(
+  type TEXT,
+  name TEXT,
+  tbl_name TEXT,
+  rootpage INTEGER,
+  sql TEXT
+)
+```
+
+ * `type` — `table`, `index`, `view` or `trigger`;
+ * `name` — entity name;
+ * `tbl_name` — the name of the table the entity belongs to;
+ * `rootpage` — the location of the corresponding BTree in the database file (for tables and indices);
+ * `sql` — SQL statement that created the entity.
+
+Note the `sql` field — instead of designing a serialisation format to persist in-memory schema objects, SQLite designer decided to simply store SQL statement instead and re-parse it at schema load time. Due to this decision, the parser has two modes, determined by `db->init.busy` field.
+
+When initialisation is happening, the parser only builds `Table`-s and `Index`-es and similar objects. Otherwise, in addition to building objects, a VDBE program is generated to perform the requested operation. Typically, multiple routines are invoked in the course of parsing SQL statement. The `db->init.busy` checks are interspersed throughout the parser routines.
+
+Consider the stages in processing `CREATE TABLE xxx` statement.
+ 1. The text is parsed and VDBE program is generated. Temporary `Table` and 0+  `Index` objects are created and used internally by the parser routines. Those temporary objects are ultimately destroyed when the parser completes it's job.
+ 2. The in-memory schema isn't updated yet, neither is `sqlite_master` table.
+ 3. VDBE program execution starts.
+ 4. BTree-s are allocated.
+ 5. `sqlite_master` is updated.
+ 6. `SELECT name, rootpage, sql FROM sqlite_master WHERE tbl_name=='xxx' and type != 'trigger'` fetches back the rows describing the new table.
+ 7. The same routine that is used to load schema from the database file processes the results and updates the schema. Internally, the parser is invoked again.
+ 8. The in-memory schema is now updated.
+ 9. VDBE execution ends.
 
 ## New Design Proposal
