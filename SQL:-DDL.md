@@ -182,3 +182,6 @@ Yes, they are. It's not possible to modify `_space` or `_index` in a multi-state
 I admit that *B* may create issues when the trigger installed by the schema sync facility propagates changes but the subsequent trigger in the chain ultimately aborts the transaction. End result — ‘ghost’ table in the SQLite in-memory table that may alias other spaces or simply fail any operation attempted.
 
 However, more severe issues are possible due to the lack of atomicity.
+
+# Conclusion
+We're doing *B*, approved by @kostja.
