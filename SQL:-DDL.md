@@ -129,9 +129,9 @@ There's a schema cookie  that increments after every schema change. The intentio
 
  5. For spaces that weren't created by SQL and hence lacks `sql` statement, we synthesise one.
 
- 6. Tarantool own in-memory schema doesn't need `sql` to statements — they're parsed and discarded at schema load time.
+ 6. Tarantool own in-memory schema doesn't need `sql` strings — extracted and discarded at schema load time.
 
- 7. `_Space` and `_index` are added to SQLite in-memory schema using generic Tarantool/SQLite schema sync procedure which is to be defined later.
+ 7. `_Space` and `_index` are added to SQLite in-memory schema using generic Tarantool/SQLite schema sync facility which is to be defined later.
 
  8. `CREATE TABLE` creates an entry in `_space` using generic table modification opcodes.
 
@@ -140,3 +140,11 @@ There's a schema cookie  that increments after every schema change. The intentio
  10. `CREATE VIEW` creates a space without indices (views and tables share the namespace).
 
  11. `CREATE TRIGGER` needs a new dedicated space.
+
+ 12. After a space or an index is actually created, it must be added to SQLite in-memory schema. Vanilla SQLite performed `SELECT` from the `sqlite_master` to fetch rows defining the new entity and invoked the schema loader on  them.
+
+ 13. There's no `sqlite_master` anymore. We have two options — either rely on the generic schema sync facility, or generate the row data programmatically. The later is possible since the VDBE program had inserted these rows in the first place. We're going to evaluate both approaches.
+
+### Generic Schema Sync Facility
+
+### Transactions are Troublesome
