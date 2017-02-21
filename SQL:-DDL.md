@@ -99,7 +99,7 @@ Consider the stages in processing `CREATE TABLE xxx` statement.
  4. BTree-s are allocated.
  5. `sqlite_master` is updated.
  6. `SELECT name, rootpage, sql FROM sqlite_master WHERE tbl_name=='xxx' and type != 'trigger'` fetches back the rows describing the new table.
- 7. The same loader that fetches the schema from the database file processes the results and updates the schema. Internally, the parser is invoked again for each row.
+ 7. The same loader that fetched the schema from the database file processes the results and updates the schema. Internally, the parser is invoked again for each row.
  8. The in-memory schema is now updated.
  9. **VDBE execution ends.**
 
@@ -111,10 +111,10 @@ Multiple entries in `sqlite_master` may be created by a single `CREATE TABLE` st
 CREATE TABLE person (id INTEGER PRIMARY KEY, name TEXT UNIQUE)
 ```
 
-Not only the statement creates a table, but also two indices: the first one to implement `PRIMARY KEY` and the second one to implement `UNIQUE` constraint. The two implicit indices are named `sqlite_autoindex_person_1` and `sqlite_autoindex_person_2`, respectively. The records describing implicit indices in `sqlite_master` have an empty `sql` field. 
+Not only does the statement create a table, but two indices as well: the first one to implement `PRIMARY KEY` and the second one to implement `UNIQUE` constraint. The two implicit indices are named `sqlite_autoindex_person_1` and `sqlite_autoindex_person_2`, respectively. The records describing implicit indices in `sqlite_master` have an empty `sql` field. 
 
 If the table is `WITHOUT ROWID`, the data is actually stored in `sqlite_autoindex_person_1` index and a BTree for the table isn't created. In the later case, the entry for `sqlite_autoindex_person_1` is omitted from `sqlite_master` since the root page number is stored in the table entry instead.
 
-There's a schema cookie (an integer) that increments after every schema change. The intention is to notice changes made by another processes (the database file is unlocked when there's no active transactions). When a schema change is detected is is reloaded completely.
+There's a schema cookie  that increments after every schema change. The intention is to notice changes made by other processes (the database file is unlocked when there's no active transactions). When a schema change is detected is is reloaded completely.
 
 ## New Design Proposal
