@@ -103,4 +103,18 @@ Consider the stages in processing `CREATE TABLE xxx` statement.
  8. The in-memory schema is now updated.
  9. **VDBE execution ends.**
 
+### Bonus Trivia
+
+Multiple entries in `sqlite_master` may be created by a single `CREATE TABLE` statement. Consider
+
+```sql
+CREATE TABLE person (id INTEGER PRIMARY KEY, name TEXT UNIQUE)
+```
+
+Not only the statement creates a table, but also two indices: the first one to implement `PRIMARY KEY` and the second one to implement `UNIQUE` constraint. The two implicit indices are named `sqlite_autoindex_person_1` and `sqlite_autoindex_person_2`, respectively. The records describing implicit indices in `sqlite_master` have an empty `sql` field. 
+
+If the table is `WITHOUT ROWID`, the data is actually stored in `sqlite_autoindex_person_1` index and a BTree for the table isn't created. In the later case, the entry for `sqlite_autoindex_person_1` is omitted from `sqlite_master` since the root page number is stored in the table entry instead.
+
+There's a schema cookie (an integer) that increments after every schema change. The intention is to notice changes made by another processes (the database file is unlocked when there's no active transactions). When a schema change is detected is is reloaded completely.
+
 ## New Design Proposal
