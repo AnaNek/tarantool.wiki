@@ -147,4 +147,16 @@ There's a schema cookie  that increments after every schema change. The intentio
 
 ### Generic Schema Sync Facility
 
+#### Option A: Schema Cookie
+
+Tarantool already has the mechanism similar to SQLite's schema version cookie. When the schema changes, purge in-memory schema and perform a full reload.
+
+#### Option B: OnReplace Triggers
+
+Once a space is updated propagate changes into SQLite.
+
+#### Option C: OnReplace Triggers Scheduling OnCommit Actions
+
+This is similar to *B* but delays propagation until a transaction commit.
+
 ### Transactions are Troublesome
