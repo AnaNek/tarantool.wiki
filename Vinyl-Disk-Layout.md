@@ -6,12 +6,12 @@ Tarantool 1.7.4 has the following disk layout:
     ├── 00000000000000000047.xlog
     ├── 00000000000000000050.xlog
     ├── <wal_lsn>.xlog
-    ├── 00000000000000000000.mlog
-    ├── 00000000000000000000.msnap
-    ├── 00000000000000000050.mlog
-    ├── 00000000000000000050.msnap
-    ├── <checkpoint_lsn>.mlog
-    └── <checkpoint_lsn>.msnap
+    ├── 00000000000000000000.xctl
+    ├── 00000000000000000000.xctlsnap
+    ├── 00000000000000000050.xctl
+    ├── 00000000000000000050.xctlsnap
+    ├── <checkpoint_lsn>.xctl
+    └── <checkpoint_lsn>.xctlsnap
 
 ├── <memtx_dir>
     ├── 00000000000000000000.snap
@@ -40,8 +40,8 @@ Tarantool 1.7.4 has the following disk layout:
 * `.snap` - consistent snapshot of all tuples from all Memtx spaces.
 * `.run` - consistent snapshot of all tuples from a Vinyl range, like SST in LevelDB terminology. Contains tuples ordered by the key definition and grouped by pages.
 * `.index` - contains the index of all pages in corresponding `.run` file and general information about this run.
-* `.mlog` - physical journal of all operations with `.run` and `.index` files. `.xlog`, `.snap`, `.index` files will be stored in this journal in the future versions of Tarantool.
-* `.msnap` - consistent snapshot of `.mlog` journal.
+* `.xctl` - physical journal of all operations with `.run` and `.index` files. `.xlog`, `.snap`, `.index` files will be stored in this journal in the future versions of Tarantool.
+* `.xctlsnap` - consistent snapshot of `.xctl` journal.
 
 ## The .index file
 
@@ -260,7 +260,7 @@ Changes:
 
  * Remove `a raw in an array in a map` overengineering.
 
-## The .mlog file
+## The .xctl file
 
 Current format:
 
@@ -270,25 +270,25 @@ v13
 Server: 39887eac-7447-4d74-bd54-485484b9887a
 
 <FIXHEADER>
-<mlog_record>
+<xctl_request>
 ...
 <FIXHEADER>
-<mlog_record>
+<xctl_request>
 <EOF>
 ```
 
 Proposed format:
 
 ```
-MLOG
+XCTL
 Version: 1.7.4
 Server: 39887eac-7447-4d74-bd54-485484b9887a
 
 <FIXHEADER>
-<mlog_record>
+<xctl_request>
 ...
 <FIXHEADER>
-<mlog_record>
+<xctl_request>
 <EOF>
 ```
 
@@ -296,9 +296,9 @@ Changes:
 
  * Add `Version: 1.7.4`  instead of `v13`;
  * Remove `VClock: {}`;
- * Rename VYMETA to MLOG.
+ * Rename VYMETA to XCTL.
 
-### log_record
+### xctl_request
 
 Current format:
 
@@ -319,24 +319,23 @@ Proposed format:
 - xrow header: map
   - **IPROTO_REQUEST_TYPE**: unsigned = record->type
 - xrow body: map
-  - **VY_MLOG_ENGINE**: string = engine->name <!-- reserved
-  - **VY_MLOG_PATH**: unsigned = record->path <!-- a relative path to the file
-  - **VY_MLOG_RUN_ID**: unsigned = record->run_id
-  - **VY_MLOG_SPACE_ID**: unsigned = record->space_id
-  - **VY_MLOG_INDEX_ID**: unsigned = record->index_id
-  - **VY_MLOG_RANGE_ID**: unsigned = record->range_id
-  - **VY_MLOG_RANGE_BEGIN**: array
-  - **VY_MLOG_RANGE_END**: array
+  - **VY_XCTL_PATH**: unsigned = record->path <!-- a relative path to the file
+  - **VY_XCTL_RUN_ID**: unsigned = record->run_id
+  - **VY_XCTL_SPACE_ID**: unsigned = record->space_id
+  - **VY_XCTL_INDEX_ID**: unsigned = record->index_id
+  - **VY_XCTL_RANGE_ID**: unsigned = record->range_id
+  - **VY_XCTL_RANGE_BEGIN**: array
+  - **VY_XCTL_RANGE_END**: array
 
 Changes:
 
  * Remove `a map in an array in a map` overengineering;
  * Re-enumerate xrow body keys;
- * Rename **VY_LOG_KEY** to **VY_MLOG**.
+ * Rename **VY_LOG_KEY** to **VY_XCTL**.
 
-## The .msnap file
+## The .xctlsnap file
 
-Similar to `.mlog` file, but replace "MLOG" with "MSNAP" in the text header.
+Similar to `.xctl` file, but replace "XCTL" with "XCTLSNAP" in the text header.
 
 ## TODO
 
