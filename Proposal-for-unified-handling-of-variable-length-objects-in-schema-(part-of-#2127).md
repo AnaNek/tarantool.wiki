@@ -51,4 +51,28 @@ We anticipate for the special cases like this one. The parser prepares `parts` i
 
 ### Managing memory for prototype `key_def`
 
+The parser must allocated and manage memory for variable length fields somehow.
+
+While having large fixed-size buffers in long lived objects doesn't sound like a good idea, we believe such buffers are ok for short lived objects as the prototype `key_def`. I.e:
+
+```C
+struct key_def prototype;
+char name[BOX_NAME_MAX];
+/* Set name */
+prototype.name = name;
+strncpy(name, BOX_NAME_MAX, "bandersnatch");
+```
+
+It may be convenient to pack these transient buffers in a structure to make it easy to pass around when existing code structure forces us to (ex: `space_def` in `alter_space` object).
+
+
+
 ### Killing `opts_create`/`opts_encode`
+
+Variable-length fields doesn't agree with the options parser (without over-complicating the interface).
+
+A data-driven parser and serialiser sounds like a good idea. However, it's serialising capacity is ever used in `key_def_tuple_update_lsn()`. The later could be implemented differently by e.g. locating `lsn` field, moving the tail to adjust for a changed LSN size and patching in the new value.
+
+We suggest writing parser routines explicitly, some convenience functions to iterate fields in MsgPack are needed.
+
+Added bonus: we may actually make `key_opts` a union, since most attributes only make sense for a single index type.
