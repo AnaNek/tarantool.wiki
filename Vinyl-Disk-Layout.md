@@ -110,9 +110,9 @@ Proposed format:
     - **VY_RUN_MAX_LSN = 2**: unsinged = run_info->max_lsn
     - **VY_RUN_PAGE_COUNT = 3**: unsinged = run_info->count
     - **VY_RUN_BLOOM = 4**: array
-       - 0: unsigned = bloom->table_size
-       - 1: unsigned = bloom->hash_count
-       - 2: raw = raw bloom filter table in bigindian format
+       - [0]: unsigned = bloom->table_size
+       - [1]: unsigned = bloom->hash_count
+       - [2]: raw = raw bloom filter table in bigindian format
 
 Changes:
 
@@ -143,13 +143,12 @@ Proposed format:
 - xrow header: map
   - **IPROTO_REQUEST_TYPE**: unsigned = **VY_INDEX_PAGE_INFO** = 101
 - xrow body: map
-   - **VY_PAGE_OFFSET**: unsigned =  page_info->offset;
-   - **VY_PAGE_SIZE**: unsigned =  page_info->size;
-   - **VY_PAGE_UNPACKED_SIZE**: unsigned =  page_info->unpacked_size;
-   - **VY_PAGE_REQUEST_COUNT**: unsigned = page_info->request_count
-   - **VY_PAGE_MIN_KEY**: array
-   - **VY_PAGE_DATA_SIZE**: unsigned
-   - **VY_PAGE_INDEX_OFFSET**: unsigned <!-- an offset to row index, see below
+   - **VY_PAGE_OFFSET = 1**: unsigned =  page_info->offset;
+   - **VY_PAGE_SIZE = 2**: unsigned =  page_info->size;
+   - **VY_PAGE_UNPACKED_SIZE = 3**: unsigned =  page_info->unpacked_size;
+   - **VY_PAGE_REQUEST_COUNT = 4**: unsigned = page_info->request_count
+   - **VY_PAGE_INDEX_OFFSET = 5**: unsigned <!-- an offset to row index, see below
+   - **VY_PAGE_MIN_KEY = 6**: array
 
 Changes:
 
