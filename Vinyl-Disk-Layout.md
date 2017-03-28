@@ -65,6 +65,7 @@ Proposed format:
 
 ```
 INDEX
+0.13
 Version: 1.7.4
 Server: 39887eac-7447-4d74-bd54-485484b9887a
 
@@ -78,7 +79,7 @@ Server: 39887eac-7447-4d74-bd54-485484b9887a
 
 Changes:
 
- * Add `Version: 1.7.4`  instead of `v13`;
+ * Add `Version: 1.7.4`;
  * Remove `VClock:`;
  * Move `<run_info>` into a separate `<FIXHEADER>`.
 
@@ -187,6 +188,7 @@ Proposed format:
 
 ```
 RUN
+0.13
 Version: 1.7.4
 Server: 39887eac-7447-4d74-bd54-485484b9887a
 
@@ -265,7 +267,7 @@ Current format:
 
 ```
 VYMETA
-v13
+0.13
 Server: 39887eac-7447-4d74-bd54-485484b9887a
 
 <FIXHEADER>
@@ -280,6 +282,7 @@ Proposed format:
 
 ```
 XCTL
+0.13
 Version: 1.7.4
 Server: 39887eac-7447-4d74-bd54-485484b9887a
 
