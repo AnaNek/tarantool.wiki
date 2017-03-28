@@ -7,11 +7,8 @@ Tarantool 1.7.4 has the following disk layout:
     ├── 00000000000000000050.xlog
     ├── <wal_lsn>.xlog
     ├── 00000000000000000000.xctl
-    ├── 00000000000000000000.xctlsnap
     ├── 00000000000000000050.xctl
-    ├── 00000000000000000050.xctlsnap
     ├── <checkpoint_lsn>.xctl
-    └── <checkpoint_lsn>.xctlsnap
 
 ├── <memtx_dir>
     ├── 00000000000000000000.snap
@@ -107,7 +104,7 @@ Current format:
 Proposed format:
 
 - xrow header: map
-  - **IPROTO_REQUEST_TYPE**: unsigned = **VY_RUN_INFO**
+  - **IPROTO_REQUEST_TYPE**: unsigned = **VY_INDEX_RUN_INFO** = 100
 - xrow body: map
     - **VY_RUN_MIN_LSN**: unsigned = run_info->min_lsn
     - **VY_RUN_MAX_LSN**: unsinged = run_info->max_lsn
@@ -144,7 +141,7 @@ Current format:
 Proposed format:
 
 - xrow header: map
-  - **IPROTO_REQUEST_TYPE**: unsigned = **VY_PAGE_INFO**
+  - **IPROTO_REQUEST_TYPE**: unsigned = **VY_INDEX_PAGE_INFO** = 101
 - xrow body: map
    - **VY_PAGE_OFFSET**: unsigned =  page_info->offset;
    - **VY_PAGE_SIZE**: unsigned =  page_info->size;
@@ -208,7 +205,7 @@ Server: 39887eac-7447-4d74-bd54-485484b9887a
 
 Changes:
 
- * Add `Version: 1.7.4`  instead of `v13`;
+ * Add `Version: 1.7.4`;
  * Remove `VClock: {}`.
 
 ### stmt
@@ -256,7 +253,7 @@ Current format:
 Proposed format:
 
 - xrow header: map
-  - **IPROTO_REQUEST_TYPE**: unsigned = **VY_PAGE_INDEX**
+  - **IPROTO_REQUEST_TYPE**: unsigned = **VY_RUN_PAGE_INDEX** = 102
 - xrow body: raw = row index in big endian
 
 Changes:
