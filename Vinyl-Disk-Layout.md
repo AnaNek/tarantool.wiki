@@ -70,7 +70,6 @@ Server: 39887eac-7447-4d74-bd54-485484b9887a
 
 <FIXHEADER>
 <run_info>
-<FIXHEADER>
 <page_info>
 ...
 <page_info>
