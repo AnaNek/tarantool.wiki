@@ -219,6 +219,7 @@ Current format:
 
 - xrow header: map
   - **IPROTO_REQUEST_TYPE**: unsigned = **IPROTO_REPLACE|IPROTO_UPSERT|IPROTO_DELETE**
+  - **IPROTO_LSN**: stmt->lsn
 - xrow body: map
   - **IPROTO_SPACE_ID**: unsigned = key_def->space_id;
   - **IPROTO_INDEX_ID**: unsigned = key_def->id;
@@ -230,6 +231,7 @@ Proposed format:
 
 - xrow header: map
   - **IPROTO_REQUEST_TYPE**: unsigned = **IPROTO_REPLACE|UPSERT|DELETE**
+  - **IPROTO_LSN**: stmt->lsn
 - xrow body: map
   - **IPROTO_TUPLE**: array -- for REPLACE or UPSERT
   - **IPROTO_KEY**: array -- for DELETE only
