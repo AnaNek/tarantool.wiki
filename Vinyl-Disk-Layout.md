@@ -77,7 +77,6 @@ Changes:
 
  * Add `Version: 1.7.4`;
  * Remove `VClock:`;
- * Move `<run_info>` into a separate `<FIXHEADER>`.
 
 ### run_info
 
