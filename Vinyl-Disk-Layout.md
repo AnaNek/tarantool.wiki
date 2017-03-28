@@ -54,7 +54,7 @@ Server: 39887eac-7447-4d74-bd54-485484b9887a
 VClock: {}
 
 <FIXHEADER>
-<row_info>
+<run_info>
 <page_info>
 ...
 <page_info>
