@@ -131,10 +131,10 @@ Current format:
        - 0: unsigned = page_info->offset;
        - 1: unsigned = page_info->size;
        - 2: map:
-          - **VY_PAGE_REQUEST_COUNT**: unsigned = page_info->request_count
+          - **VY_PAGE_ROW_COUNT**: unsigned = page_info->request_count
           - **VY_PAGE_MIN_KEY**: array
           - **VY_PAGE_DATA_SIZE**: unsigned
-          - **VY_PAGE_ROW_INDEX_OFFSET**: unsigned
+          - **VY_PAGE_PAGE_INDEX_OFFSET**: unsigned
 
 Proposed format:
 
