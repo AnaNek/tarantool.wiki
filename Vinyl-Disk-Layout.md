@@ -38,7 +38,6 @@ Tarantool 1.7.4 has the following disk layout:
 * `.run` - consistent snapshot of all tuples from a Vinyl range, like SST in LevelDB terminology. Contains tuples ordered by the key definition and grouped by pages.
 * `.index` - contains the index of all pages in corresponding `.run` file and general information about this run.
 * `.xctl` - physical journal of all operations with `.run` and `.index` files. `.xlog`, `.snap`, `.index` files will be stored in this journal in the future versions of Tarantool.
-* `.xctlsnap` - consistent snapshot of `.xctl` journal.
 
 ## The .index file
 
