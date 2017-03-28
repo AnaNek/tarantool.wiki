@@ -106,10 +106,10 @@ Proposed format:
 - xrow header: map
   - **IPROTO_REQUEST_TYPE**: unsigned = **VY_INDEX_RUN_INFO** = 100
 - xrow body: map
-    - **VY_RUN_MIN_LSN**: unsigned = run_info->min_lsn
-    - **VY_RUN_MAX_LSN**: unsinged = run_info->max_lsn
-    - **VY_RUN_PAGE_COUNT**: unsinged = run_info->count
-    - **VY_RUN_BLOOM**: array
+    - **VY_RUN_MIN_LSN = 1**: unsigned = run_info->min_lsn
+    - **VY_RUN_MAX_LSN = 2**: unsinged = run_info->max_lsn
+    - **VY_RUN_PAGE_COUNT = 3**: unsinged = run_info->count
+    - **VY_RUN_BLOOM = 4**: array
        - 0: unsigned = bloom->table_size
        - 1: unsigned = bloom->hash_count
        - 2: raw = raw bloom filter table in bigindian format
