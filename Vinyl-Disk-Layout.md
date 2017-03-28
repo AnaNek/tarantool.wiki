@@ -110,7 +110,7 @@ Proposed format:
     - **VY_RUN_BLOOM = 4**: array
        - [0]: unsigned = bloom->table_size
        - [1]: unsigned = bloom->hash_count
-       - [2]: raw = raw bloom filter table in bigindian format
+       - [2]: raw = raw bloom filter table in big endian format
 
 Changes:
 
