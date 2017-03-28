@@ -333,10 +333,6 @@ Changes:
  * Re-enumerate xrow body keys;
  * Rename **VY_LOG_KEY** to **VY_XCTL**.
 
-## The .xctlsnap file
-
-Similar to `.xctl` file, but replace "XCTL" with "XCTLSNAP" in the text header.
-
 ## TODO
 
 * Assign numbers for all VY_XXX keys:
