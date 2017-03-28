@@ -251,7 +251,8 @@ Proposed format:
 
 - xrow header: map
   - **IPROTO_REQUEST_TYPE**: unsigned = **VY_RUN_PAGE_INDEX** = 102
-- xrow body: raw = row index in big endian
+- xrow body: map
+   - **VY_PAGE_INDEX = 1**: row index in big endian
 
 Changes:
 
