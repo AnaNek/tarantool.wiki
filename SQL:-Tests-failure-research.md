@@ -19,3 +19,6 @@ This and subsequent tests fail due to the missing `NOCASE` collation.
 **Got:** `['aaa' 'abc' 'abd' 'abe' X'616263' X'616264' X'616265']`
 
 **Root cause:** `LIKE 'ab%'` translates into `OP_IdxGE 'AB'`, i.e. position the cursor on the first entry >= 'AB'. `NOCASE` implies `'aaa' < 'AB'`, but in the `BINARY` collation, which is the only one we have for now, `'aaa' > 'AB'`.
+
+# unique.test.lua
+See https://github.com/tarantool/tarantool/issues/2255
