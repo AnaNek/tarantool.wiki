@@ -3,7 +3,7 @@ We are working towards 100% pass rate in SQLite tests.
 Occasionally we encounter obscure issues that aren't fixed immediately due to non-trivial amount of effort required. We record our findings here for future reference.
 
 # aggnested-3.0
-Feature request submitted https://github.com/tarantool/tarantool/issues/2263
+Feature request submitted [#2263](https://github.com/tarantool/tarantool/issues/2263)
 
 # like3-3.0
 
@@ -12,6 +12,9 @@ This and subsequent tests fail due to the missing `NOCASE` collation.
 # alter-*
 Original test is alter.test, not alter1.test
 There're lots of commented cases in the file. Need to review and uncomment if possible.
+
+# alter-4.1,2
+Commented. Need `AUTOINCREMENT` feature [#2263](https://github.com/tarantool/tarantool/issues/2263)
 
 # alter-12.4,5
 Not sure, we can and will implement `db close` TCL API. @mejedi could you pls clarify?
