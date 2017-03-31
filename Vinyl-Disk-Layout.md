@@ -41,24 +41,6 @@ Tarantool 1.7.4 has the following disk layout:
 
 ## The .index file
 
-Current format:
-
-```
-INDEX
-0.13
-Server: 39887eac-7447-4d74-bd54-485484b9887a
-VClock: {}
-
-<FIXHEADER>
-<run_info>
-<page_info>
-...
-<page_info>
-<EOF>
-```
-
-Proposed format:
-
 ```
 INDEX
 0.13
@@ -73,33 +55,9 @@ Server: 39887eac-7447-4d74-bd54-485484b9887a
 <EOF>
 ```
 
-Changes:
-
- * Add `Version: 1.7.4`;
- * Remove `VClock:`;
-
 ### run_info
 
 **run_info** is a xrow which contains general information about a Vinyl's run.
-
-Current format:
-
-- xrow header: map
-  - **IPROTO_REQUEST_TYPE**: unsigned = **IPROTO_REPLACE**
-  - **IPROTO_LSN**: unsigned = run_info->min_lsn
-- xrow body: map
-     - **IPROTO_TUPLE**: array
-         - 0: map:
-            - **VY_RUN_MIN_LSN**: unsigned = run_info->min_lsn
-            - **VY_RUN_MAX_LSN**: unsinged = run_info->max_lsn
-            - **VY_RUN_PAGE_COUNT**: unsinged = run_info->cou
-            - **VY_RUN_BLOOM**: map
-               - **VY_RUN_BLOOM_TABLE_SIZE**: unsinged
-               - **VY_RUN_BLOOM_HASH_COUNT**: unsinged
-               - **VY_RUN_BLOOM_VERSION**: unsinged
-               - **VY_RUN_BLOOM_TABLE**: raw
-
-Proposed format:
 
 - xrow header: map
   - **IPROTO_REQUEST_TYPE**: unsigned = **VY_INDEX_RUN_INFO** = 100
@@ -112,31 +70,9 @@ Proposed format:
        - [1]: unsigned = bloom->hash_count
        - [2]: raw = raw bloom filter table in little endian format
 
-Changes:
-
- * Remove `a map in a map in an array in a map` overengineering;
- * Re-enumerate xrow body keys;
- * Convert **VY_RUN_BLOOM** into an array.
-
 ### page_info
 
 **page_info** is a xrow which contains information about a page in `.run` file.
-
-Current format:
-
-- xrow header: map
-  - **IPROTO_REQUEST_TYPE**: unsigned = **IPROTO_REPLACE**
-- xrow body: map
-     - **IPROTO_TUPLE**: array
-       - 0: unsigned = page_info->offset;
-       - 1: unsigned = page_info->size;
-       - 2: map:
-          - **VY_PAGE_ROW_COUNT**: unsigned = page_info->request_count
-          - **VY_PAGE_MIN_KEY**: array
-          - **VY_PAGE_DATA_SIZE**: unsigned
-          - **VY_PAGE_PAGE_INDEX_OFFSET**: unsigned
-
-Proposed format:
 
 - xrow header: map
   - **IPROTO_REQUEST_TYPE**: unsigned = **VY_INDEX_PAGE_INFO** = 101
@@ -148,37 +84,7 @@ Proposed format:
    - **VY_PAGE_INDEX_OFFSET = 5**: unsigned <!-- an offset to row index, see below
    - **VY_PAGE_MIN_KEY = 6**: array
 
-Changes:
-
- * Remove `a map in a map in an array in a map` overengineering;
- * Re-enumerate xrow body keys;
- * Rename **VY_PAGE_ROW_INDEX_OFFSET** into **VY_PAGE_INDEX_OFFSET**.
-
 ## The .run file
-
-Current format:
-
-```
-RUN
-0.13
-Server: 39887eac-7447-4d74-bd54-485484b9887a
-VClock: {}
-
-<FIXHEADER> <!-- a page
-<stmt>
-..
-<stmt>
-<page_index>
-...
-<FIXHEADER>
-<stmt>
-..
-<stmt>
-<page_index>
-<EOF>
-```
-
-Proposed format:
 
 ```
 RUN
@@ -199,11 +105,6 @@ Server: 39887eac-7447-4d74-bd54-485484b9887a
 <page_index>
 <EOF>
 ```
-
-Changes:
-
- * Add `Version: 1.7.4`;
- * Remove `VClock: {}`.
 
 ### stmt
 
@@ -221,33 +122,9 @@ Current format:
   - **IPROTO_KEY**: array -- DELETE only
   - **IPROTO_OPS**: array -- UPSERT only
 
-Proposed format:
-
-- xrow header: map
-  - **IPROTO_REQUEST_TYPE**: unsigned = **IPROTO_REPLACE|UPSERT|DELETE**
-  - **IPROTO_LSN**: stmt->lsn
-- xrow body: map
-  - **IPROTO_TUPLE**: array -- for REPLACE or UPSERT
-  - **IPROTO_KEY**: array -- for DELETE only
-  - **IPROTO_OPS**: array -- for UPSERT only
-
-Changes:
-
- * Remove **IPROTO_SPACE_ID** and **IPROTO_INDEX_ID** to save space.
-
 ### page_index
 
 **page_index** - page index is a xrow which contains offsets for the current Vinyl page.
-
-Current format:
-
-- xrow header: map
-  - **IPROTO_REQUEST_TYPE**: unsigned = **IPROTO_REPLACE**
-- xrow body: map
-    - **IPROTO_TUPLE**: array
-       - 0: raw = row index in big endian
-
-Proposed format:
 
 - xrow header: map
   - **IPROTO_REQUEST_TYPE**: unsigned = **VY_RUN_PAGE_INDEX** = 102
@@ -331,12 +208,3 @@ Changes:
  * Remove `a map in an array in a map` overengineering;
  * Re-enumerate xrow body keys;
  * Rename **VY_LOG_KEY** to **VY_XCTL**.
-
-## TODO
-
-* Assign numbers for all VY_XXX keys:
-  - Can VY_XXX keys intersect with IPROTO_XXX keys?
-* Think how to use .mlog for Memtx and WAL;
-* Think how to re-design or remove **page_index**;
-* Patch **xlog** module to support **RUN**, **INDEX**, **MLOG**, **MSNAP** files;
-* Add a test case in the same way as `xlog/upgrade.test.lua`.
