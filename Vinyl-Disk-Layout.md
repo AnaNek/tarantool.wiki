@@ -62,10 +62,10 @@ Server: 39887eac-7447-4d74-bd54-485484b9887a
 - xrow header: map
   - **IPROTO_REQUEST_TYPE**: unsigned = **VY_INDEX_RUN_INFO** = 100
 - xrow body: map
-    - **VY_RUN_MIN_LSN = 1**: unsigned = run_info->min_lsn
-    - **VY_RUN_MAX_LSN = 2**: unsinged = run_info->max_lsn
-    - **VY_RUN_PAGE_COUNT = 3**: unsinged = run_info->count
-    - **VY_RUN_BLOOM = 4**: array
+    - **VY_RUN_INFO_MIN_LSN = 1**: unsigned = run_info->min_lsn
+    - **VY_RUN_INFO_MAX_LSN = 2**: unsinged = run_info->max_lsn
+    - **VY_RUN_INFO_PAGE_COUNT = 3**: unsinged = run_info->count
+    - **VY_RUN_INFO_BLOOM = 4**: array
        - [0]: unsigned = bloom->table_size
        - [1]: unsigned = bloom->hash_count
        - [2]: raw = raw bloom filter table in little endian format
@@ -77,12 +77,12 @@ Server: 39887eac-7447-4d74-bd54-485484b9887a
 - xrow header: map
   - **IPROTO_REQUEST_TYPE**: unsigned = **VY_INDEX_PAGE_INFO** = 101
 - xrow body: map
-   - **VY_PAGE_OFFSET = 1**: unsigned =  page_info->offset;
-   - **VY_PAGE_SIZE = 2**: unsigned =  page_info->size;
-   - **VY_PAGE_UNPACKED_SIZE = 3**: unsigned =  page_info->unpacked_size;
-   - **VY_PAGE_REQUEST_COUNT = 4**: unsigned = page_info->request_count
-   - **VY_PAGE_INDEX_OFFSET = 5**: unsigned <!-- an offset to row index, see below
-   - **VY_PAGE_MIN_KEY = 6**: array
+   - **VY_PAGE_INFO_OFFSET = 1**: unsigned =  page_info->offset;
+   - **VY_PAGE_INFO_SIZE = 2**: unsigned =  page_info->size;
+   - **VY_PAGE_INFO_UNPACKED_SIZE = 3**: unsigned =  page_info->unpacked_size;
+   - **VY_PAGE_INFO_ROW_COUNT = 4**: unsigned = page_info->request_count
+   - **VY_PAGE_INFO_MIN_KEY = 5**: array
+   - **VY_PAGE_INFO_PAGE_INDEX_OFFSET = 6**: unsigned <!-- an offset to row index, see below
 
 ## The .run file
 
@@ -129,11 +129,7 @@ Current format:
 - xrow header: map
   - **IPROTO_REQUEST_TYPE**: unsigned = **VY_RUN_PAGE_INDEX** = 102
 - xrow body: map
-   - **VY_PAGE_INDEX = 1**: row index in big endian
-
-Changes:
-
- * Remove `a raw in an array in a map` overengineering.
+   - **VY_PAGE_INDEX_INDEX = 1**: page index in big endian
 
 ## The .xctl file
 
