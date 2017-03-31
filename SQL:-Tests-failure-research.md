@@ -2,6 +2,9 @@ We are working towards 100% pass rate in SQLite tests.
 
 Occasionally we encounter obscure issues that aren't fixed immediately due to non-trivial amount of effort required. We record our findings here for future reference.
 
+# aggnested-3.0
+Feature request submitted https://github.com/tarantool/tarantool/issues/2263
+
 # like3-3.0
 
 This and subsequent tests fail due to the missing `NOCASE` collation.
