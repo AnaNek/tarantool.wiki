@@ -9,6 +9,13 @@ Feature request submitted https://github.com/tarantool/tarantool/issues/2263
 
 This and subsequent tests fail due to the missing `NOCASE` collation.
 
+# alter-*
+Original test is alter.test, not alter1.test
+There're lots of commented cases in the file. Need to review and uncomment if possible.
+
+# alter-12.4,5
+Not sure, we can and will implement `db close` TCL API. @mejedi could you pls clarify?
+
 **SQL:**
 ```SQL
   CREATE TABLE t3(x TEXT PRIMARY KEY COLLATE nocase);
