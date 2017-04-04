@@ -12,6 +12,9 @@ With `rowid` removed, traversal is performed using different index.
 # bigrow1-4.2 and rest
 See [#2273](https://github.com/tarantool/tarantool/issues/2273)
 
+# bind-*
+See [#2274](https://github.com/tarantool/tarantool/issues/2274)
+
 # like3-3.0
 
 This and subsequent tests fail due to the missing `NOCASE` collation.
