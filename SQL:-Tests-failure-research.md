@@ -5,6 +5,13 @@ Occasionally we encounter obscure issues that aren't fixed immediately due to no
 # aggnested-3.0
 Feature request submitted [#2263](https://github.com/tarantool/tarantool/issues/2263)
 
+# between-*
+All issues here connected w/ removal of default column `rowid`.
+With `rowid` removed, traversal is performed using different index.
+
+# bigrow1-4.2 and rest
+See [#2273](https://github.com/tarantool/tarantool/issues/2273)
+
 # like3-3.0
 
 This and subsequent tests fail due to the missing `NOCASE` collation.
