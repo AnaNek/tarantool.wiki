@@ -5,6 +5,16 @@ Occasionally we encounter obscure issues that aren't fixed immediately due to no
 # aggnested-3.0
 Feature request submitted [#2263](https://github.com/tarantool/tarantool/issues/2263)
 
+# alter-*
+Original test is alter.test, not alter1.test
+There're lots of commented cases in the file. Need to review and uncomment if possible.
+
+# alter-4.1,2
+Commented. Need `AUTOINCREMENT` feature [#2263](https://github.com/tarantool/tarantool/issues/2263)
+
+# alter-12.4,5
+Not sure, we can and will implement `db close` TCL API. @mejedi could you pls clarify?
+
 # between-*
 All issues here connected w/ removal of default column `rowid`.
 With `rowid` removed, traversal is performed using different index.
@@ -15,19 +25,13 @@ See [#2273](https://github.com/tarantool/tarantool/issues/2273)
 # bind-*
 See [#2274](https://github.com/tarantool/tarantool/issues/2274)
 
+# close-*
+We're not going to support `db close/open` statements at all,
+so this test might be excluded.
+
 # like3-3.0
 
 This and subsequent tests fail due to the missing `NOCASE` collation.
-
-# alter-*
-Original test is alter.test, not alter1.test
-There're lots of commented cases in the file. Need to review and uncomment if possible.
-
-# alter-4.1,2
-Commented. Need `AUTOINCREMENT` feature [#2263](https://github.com/tarantool/tarantool/issues/2263)
-
-# alter-12.4,5
-Not sure, we can and will implement `db close` TCL API. @mejedi could you pls clarify?
 
 **SQL:**
 ```SQL
