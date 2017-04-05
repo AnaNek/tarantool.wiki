@@ -32,6 +32,9 @@ See [#2274](https://github.com/tarantool/tarantool/issues/2274)
 We're not going to support `db close/open` statements at all,
 so this test might be excluded.
 
+# count-*
+Fails in this tests depend on [#2284](https://github.com/tarantool/tarantool/issues/2284).
+
 # like3-3.0
 
 This and subsequent tests fail due to the missing `NOCASE` collation.
