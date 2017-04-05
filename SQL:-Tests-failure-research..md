@@ -15,6 +15,9 @@ Commented. Need `AUTOINCREMENT` feature [#2263](https://github.com/tarantool/tar
 # alter-12.4,5
 Not sure, we can and will implement `db close` TCL API. @mejedi could you pls clarify?
 
+# autoindex1-*
+[This](https://sqlite.org/optoverview.html#autoindex) SQLite feature won't be supported in nearest future.
+
 # between-*
 All issues here connected w/ removal of default column `rowid`.
 With `rowid` removed, traversal is performed using different index.
