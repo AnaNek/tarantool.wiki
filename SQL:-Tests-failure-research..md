@@ -43,6 +43,9 @@ NB: these tests failed on `sql` branch as well.
 # enc3-*
 Submitted [#2295](https://github.com/tarantool/tarantool/issues/2295).
 
+# eqp-8.1.3
+Submitted [#2296](https://github.com/tarantool/tarantool/issues/2296).
+
 # like3-3.0
 
 This and subsequent tests fail due to the missing `NOCASE` collation.
