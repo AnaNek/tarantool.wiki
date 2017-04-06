@@ -35,6 +35,8 @@ so this test might be excluded.
 # count-*
 Fails in this tests depend on [#2284](https://github.com/tarantool/tarantool/issues/2284).
 
+# e_select-2.1.2.28d
+Submitted [#2293](https://github.com/tarantool/tarantool/issues/2293).
 # like3-3.0
 
 This and subsequent tests fail due to the missing `NOCASE` collation.
