@@ -40,6 +40,9 @@ Submitted [#2293](https://github.com/tarantool/tarantool/issues/2293).
 
 NB: these tests failed on `sql` branch as well.
 
+# enc3-*
+Submitted [#2295](https://github.com/tarantool/tarantool/issues/2295).
+
 # like3-3.0
 
 This and subsequent tests fail due to the missing `NOCASE` collation.
