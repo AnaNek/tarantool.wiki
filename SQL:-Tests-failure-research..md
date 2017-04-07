@@ -50,6 +50,9 @@ Submitted [#2296](https://github.com/tarantool/tarantool/issues/2296).
 These tests relies on ordering by rowid. Also they use `x` as PK (wasn't originally),
 so duplicates on `x` prohibited. Probably we'll comment the test.
 
+# func-29.[1,3,5]
+Same as alter-12.4. Tests use `db close/open` TCL statements.
+
 # like3-3.0
 
 This and subsequent tests fail due to the missing `NOCASE` collation.
