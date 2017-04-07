@@ -53,6 +53,9 @@ so duplicates on `x` prohibited. Probably we'll comment the test.
 # func-29.[1,3,5]
 Same as alter-12.4. Tests use `db close/open` TCL statements.
 
+# func5-*
+UTF system table encoding issue [#2295](https://github.com/tarantool/tarantool/issues/2295).
+
 # like3-3.0
 
 This and subsequent tests fail due to the missing `NOCASE` collation.
