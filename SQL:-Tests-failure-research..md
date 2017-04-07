@@ -56,6 +56,9 @@ Same as alter-12.4. Tests use `db close/open` TCL statements.
 # func5-*
 UTF system table encoding issue [#2295](https://github.com/tarantool/tarantool/issues/2295).
 
+# in1-13.12, in3-3.2
+Issue submitted [#2300](https://github.com/tarantool/tarantool/issues/2300)
+
 # like3-3.0
 
 This and subsequent tests fail due to the missing `NOCASE` collation.
