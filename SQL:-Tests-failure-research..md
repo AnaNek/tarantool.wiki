@@ -67,6 +67,9 @@ Cases commented.
 # index2
 Issue submitted [#2289](https://github.com/tarantool/tarantool/issues/2289).
 
+# index5-1.2
+Test checks VFS functionality. No relation to Tarantool.
+
 # like3-3.0
 
 This and subsequent tests fail due to the missing `NOCASE` collation.
