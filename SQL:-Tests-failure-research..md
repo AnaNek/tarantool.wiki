@@ -59,9 +59,10 @@ UTF system table encoding issue [#2295](https://github.com/tarantool/tarantool/i
 # in1-13.12, in3-3.2
 Issue submitted [#2300](https://github.com/tarantool/tarantool/issues/2300)
 
-# in-2.5.[1,2,3]
+# in5-2.5.[1,2,3]
 Use PK instead of `rowid` changed generated program. So, it doesn't use 
 `OpenEphemeral` anymore.
+Cases commented.
 
 # like3-3.0
 
