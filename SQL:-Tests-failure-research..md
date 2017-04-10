@@ -72,6 +72,9 @@ Issue submitted [#2302](https://github.com/tarantool/tarantool/issues/2302).
 # transitive1-410
 Issue submitted [#2306](https://github.com/tarantool/tarantool/issues/2306).
 
+# types-2.4.2
+Issue submitted [#2307](https://github.com/tarantool/tarantool/issues/2307).
+
 **SQL:**
 ```SQL
   CREATE TABLE t3(x TEXT PRIMARY KEY COLLATE nocase);
