@@ -64,6 +64,9 @@ Use PK instead of `rowid` changed generated program. So, it doesn't use
 `OpenEphemeral` anymore.
 Cases commented.
 
+# index2
+Issue submitted [#2289](https://github.com/tarantool/tarantool/issues/2289).
+
 # like3-3.0
 
 This and subsequent tests fail due to the missing `NOCASE` collation.
