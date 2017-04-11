@@ -98,6 +98,9 @@ Issue submitted [#2306](https://github.com/tarantool/tarantool/issues/2306).
 # trigger2-1.6+.*
 Issue submitted [#2319](https://github.com/tarantool/tarantool/issues/2319).
 
+# trigger1-*
+Issue submitted [#2320](https://github.com/tarantool/tarantool/issues/2320).
+
 # types-2.4.2
 Issue submitted [#2307](https://github.com/tarantool/tarantool/issues/2307).
 
