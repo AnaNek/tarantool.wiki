@@ -73,6 +73,9 @@ Test checks VFS functionality. No relation to Tarantool.
 # index6-6.0,9.2
 Issue submitted [#2311](https://github.com/tarantool/tarantool/issues/2311).
 
+# indexedby-5.4
+Removal of rowid makes query solvable.
+
 # like3-3.0
 
 This and subsequent tests fail due to the missing `NOCASE` collation.
