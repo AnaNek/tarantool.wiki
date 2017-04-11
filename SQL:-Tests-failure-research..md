@@ -76,6 +76,9 @@ Issue submitted [#2311](https://github.com/tarantool/tarantool/issues/2311).
 # indexedby-5.4
 Removal of rowid makes query solvable.
 
+# insert5-*
+Need `AUTOINCREMENT` feature [#2263](https://github.com/tarantool/tarantool/issues/2263).
+
 # like3-3.0
 
 This and subsequent tests fail due to the missing `NOCASE` collation.
