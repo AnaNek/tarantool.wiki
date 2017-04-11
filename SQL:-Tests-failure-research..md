@@ -89,6 +89,9 @@ This and subsequent tests fail due to the missing `NOCASE` collation.
 # tkt-b72787b1
 Issue submitted [#2302](https://github.com/tarantool/tarantool/issues/2302).
 
+# tkt-80e031a00f-*
+Issue related to [#2284](https://github.com/tarantool/tarantool/issues/2284).
+
 # transitive1-410
 Issue submitted [#2306](https://github.com/tarantool/tarantool/issues/2306).
 
