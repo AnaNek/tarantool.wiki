@@ -89,6 +89,9 @@ This and subsequent tests fail due to the missing `NOCASE` collation.
 # table-14.2
 [#2321](https://github.com/tarantool/tarantool/issues/2321).
 
+# tkt-2ea2425d34-1.1
+[#2295](https://github.com/tarantool/tarantool/issues/2295).
+
 # tkt-b72787b1
 Issue submitted [#2302](https://github.com/tarantool/tarantool/issues/2302).
 
