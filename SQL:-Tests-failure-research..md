@@ -86,6 +86,9 @@ This and subsequent tests fail due to the missing `NOCASE` collation.
 # select1-15.3
 [#2300](https://github.com/tarantool/tarantool/issues/2300)
 
+# substr-*
+[#2263](https://github.com/tarantool/tarantool/issues/2263).
+
 # table-14.2
 [#2321](https://github.com/tarantool/tarantool/issues/2321).
 
