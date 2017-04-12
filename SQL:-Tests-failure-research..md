@@ -79,8 +79,10 @@ Removal of rowid makes query solvable.
 # insert5-*
 Need `AUTOINCREMENT` feature [#2263](https://github.com/tarantool/tarantool/issues/2263).
 
-# like3-3.0
+# like-5.3,13,21-24, -11.3,5,6,9
+This and subsequent tests fail due to the missing `NOCASE` collation.
 
+# like3-3.0
 This and subsequent tests fail due to the missing `NOCASE` collation.
 
 # select1-15.3
