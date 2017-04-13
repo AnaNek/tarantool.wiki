@@ -88,6 +88,9 @@ This and subsequent tests fail due to the missing `NOCASE` collation.
 # like3-3.0
 This and subsequent tests fail due to the missing `NOCASE` collation.
 
+# misc3-5.1,2
+Issue submitted [#2325](https://github.com/tarantool/tarantool/issues/2325).
+
 # select1-15.3
 [#2300](https://github.com/tarantool/tarantool/issues/2300)
 
