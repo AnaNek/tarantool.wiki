@@ -41,6 +41,9 @@ Fails in this tests depend on [#2284](https://github.com/tarantool/tarantool/iss
 # coveridxscan-3.1+
 [#2308](https://github.com/tarantool/tarantool/issues/2308).
 
+# e_create-table-3.11+
+Key part count limit reached.
+
 # e_select-2.[1,2,3,4].2.28d, -2.4.20,22,25
 Submitted [#2293](https://github.com/tarantool/tarantool/issues/2293).
 
