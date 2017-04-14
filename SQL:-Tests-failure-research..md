@@ -94,7 +94,7 @@ Issue submitted [#2325](https://github.com/tarantool/tarantool/issues/2325).
 # select1-15.3
 [#2300](https://github.com/tarantool/tarantool/issues/2300).
 
-# select6-1.7
+# select6-1.7,8,9
 [#2331](https://github.com/tarantool/tarantool/issues/2331).
 
 # substr-*
