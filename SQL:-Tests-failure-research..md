@@ -9,6 +9,9 @@ Feature request submitted [#2263](https://github.com/tarantool/tarantool/issues/
 Original test is alter.test, not alter1.test
 There're lots of commented cases in the file. Need to review and uncomment if possible.
 
+# alter-12.4
+[#2308](https://github.com/tarantool/tarantool/issues/2308).
+
 # alter-4.1,2
 Commented. Need `AUTOINCREMENT` feature [#2263](https://github.com/tarantool/tarantool/issues/2263)
 
