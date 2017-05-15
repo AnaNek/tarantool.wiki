@@ -165,3 +165,7 @@ See https://github.com/tarantool/tarantool/issues/2255
 SQLite limit `SQLITE_LIMIT_COLUMN` is not set at all. Need to investigate
 if we want to port it to Tarantool.
 Tests will be commented until that time.
+
+## with2.test.lua-5.[1..8]
+xferopt optimization status in Tarantool is unknown, need to investigate and
+find a way to export variable to Lua if needed.
