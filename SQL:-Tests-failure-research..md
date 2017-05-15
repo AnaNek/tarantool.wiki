@@ -158,3 +158,10 @@ Issue submitted [#2307](https://github.com/tarantool/tarantool/issues/2307).
 
 # unique.test.lua
 See https://github.com/tarantool/tarantool/issues/2255
+
+# test/sql-tap related questions
+
+## with2.test.lua-4.[5..7]
+SQLite limit `SQLITE_LIMIT_COLUMN` is not set at all. Need to investigate
+if we want to port it to Tarantool.
+Tests will be commented until that time.
