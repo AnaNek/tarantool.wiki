@@ -12,6 +12,7 @@ Capital `X` means sorted by column `X`
 
 
 This is done for improving performance of select statements. For example:
+
 sqlite> EXPLAIN SELECT A.y FROM t4 A, t3 B WHERE A.x=10 AND A.a=44 AND A.y>1 AND A.y<10 ;
 ```
 addr  opcode         p1    p2    p3    p4             p5  comment
