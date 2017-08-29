@@ -12,3 +12,6 @@ item within a tuple.~ tuple:totable()
 returns local "unix" time, but unix time must be in UTC.
 8. Format unix time like strftime with local numeric timezone. Note: os.date() expected local "unix" time as an input.
 9. Minimal UTF-8 support: split a string blob into list of symbols.
+10. Libcurl bindings for url encoding (but worked around using [1] in my case).
+
+[1]: https://gist.github.com/ignisdesign/4323051; but the regexp replaced with `([^%w _.~-])`.
