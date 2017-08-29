@@ -6,8 +6,8 @@ function validators (#72 within my project).
 4. Libcurl bindings for sending an email.
 5. Libcurl bindings for parsing urls (but can be worked around using nginx-lua in my
 case): https://github.com/tarantool/tarantool/issues/1175
-6. Copy box.space tuples using table.copy() — necessary when want to change some
-item within a tuple.
+6. ~Copy box.space tuples using table.copy() — necessary when want to change some
+item within a tuple.~ tuple:totable()
 7. Get current unix time / parse string time like strptime to unix time. Note: os.time()
 returns local "unix" time, but unix time must be in UTC.
 8. Format unix time like strftime with local numeric timezone. Note: os.date() expected local "unix" time as an input.
