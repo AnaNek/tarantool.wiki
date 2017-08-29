@@ -11,3 +11,4 @@ item within a tuple.~ tuple:totable()
 7. Get current unix time / parse string time like strptime to unix time. Note: os.time()
 returns local "unix" time, but unix time must be in UTC.
 8. Format unix time like strftime with local numeric timezone. Note: os.date() expected local "unix" time as an input.
+9. Minimal UTF-8 support: split a string blob into list of symbols.
