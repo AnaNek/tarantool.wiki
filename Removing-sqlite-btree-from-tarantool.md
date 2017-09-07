@@ -13,6 +13,7 @@ Implementation is the following: creative copy-paste from memtx.
 #### Advantages of this particular solution
 1. It gives the ability to create secondary indexes in tables of that kind.
 2. It will allow us to use space api for both: temp tables and ordinary tables.
+3. We can reuse this space for other cases.?
 #### Disadvantages of this particular solution
 1. It will not use disc cache for temp tables in comparison to sqlite's btree.
 2. It is relatively hard to implement (we will have to create and maintain a new space).
