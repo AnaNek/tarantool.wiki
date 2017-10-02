@@ -1,6 +1,6 @@
 There is a frequently asked question about how much memory Tarantool will use with a specified data set. In this page I'll try to give a small guide about memory usage.
 
-Data memory consists of two parts - a tuple arena and index data. Tuple arena stores tuples that shared between all indexes of the same space.
+Data memory consists of two parts - a tuple arena and index data. Tuple arena stores tuples that are shared between all indexes of the same space.
 
 ### Tuple arena:
 
@@ -16,10 +16,10 @@ Thus the size of msgpack (bsize) of a tuple {"abc", 100000, 42} will be 1 + 4 + 
 Then every tuple has 12 byte system prefix ( that is sizeof(struct tuple) ).
 
 Then every tuple stores 4 byte offsets for every indexed field except the first field. Here are some examples of offset cost:
-* One index parts = {1, 'uint'} - 0
-* One index parts = {2, 'uint'} - 4
-* One index parts = {1, 'uint', 2, 'uint'} - 4
-* One index parts = {2, 'uint', 3, 'uint'} - 8
+* One index, parts = {1, 'uint'} - 0
+* One index, parts = {2, 'uint'} - 4
+* One index, parts = {1, 'uint', 2, 'uint'} - 4
+* One index, parts = {2, 'uint', 3, 'uint'} - 8
 * Primary index parts = {1, 'uint', 2, 'uint'}, secondary parts = {2, 'uint', 1, 'uint'} - 4
 * Primary index parts = {2, 'uint', 3, 'uint'}, secondary parts = {3, 'uint', 2, 'uint'} - 8
 
