@@ -59,7 +59,7 @@ box.sql.execute("select \"func1\"(1)") -- ok
 ```
 see identifier_case.test.lua for more examples
 
-#### Exceptions from rule
+#### Exceptions from the rule
 Those examples work different from the general rule and can confuse you (known bugs):
 
 First: expressions in result column names
