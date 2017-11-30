@@ -48,4 +48,4 @@ Where:
 You can see the status of the benchmark run [here](https://gitlab.com/tarantool/sysbench/-/jobs) 
 
 ## Results
-You can see the results [here](http://78.155.199.52)
+You can see the results here: [http://bench.tarantool.org](http://bench.tarantool.org)
