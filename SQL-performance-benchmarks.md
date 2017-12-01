@@ -1,6 +1,6 @@
 ## Tpcc benchmark
 
-Start benchmark:
+### Start benchmark
 ```
 curl -X POST \
      -F token={TOKEN} \
@@ -15,6 +15,9 @@ Where:
 * {TIME} is the time of the test run in seconds. By default, it is 2400 (i.e. 40 min).
 
 You can see the status of the benchmark run [here](https://gitlab.com/iproha94/tpcc-tarantool/-/jobs).
+
+### Results
+You can see the results here: [http://bench.tarantool.org](http://bench.tarantool.org/?first=1.8.3-52-g51893d2&last=undefined&tab=tab-sysbench)
 
 ## Sysbench benchmark
 
@@ -47,5 +50,5 @@ Where:
 
 You can see the status of the benchmark run [here](https://gitlab.com/tarantool/sysbench/-/jobs) 
 
-## Results
-You can see the results here: [http://bench.tarantool.org](http://bench.tarantool.org)
+### Results
+You can see the results here: [http://bench.tarantool.org](http://bench.tarantool.org/?first=1.8.3-52-g51893d2&last=undefined&tab=tab-tpcc)
