@@ -17,7 +17,7 @@ Where:
 You can see the status of the benchmark run [here](https://gitlab.com/iproha94/tpcc-tarantool/-/jobs).
 
 ### Results
-You can see the results here: [http://bench.tarantool.org](http://bench.tarantool.org/?first=1.8.3-52-g51893d2&tab=tab-sysbench)
+You can see the results here: [http://bench.tarantool.org?tab=tab-tpcc](http://bench.tarantool.org?tab=tab-sysbench)
 
 ## Sysbench benchmark
 
@@ -51,4 +51,4 @@ Where:
 You can see the status of the benchmark run [here](https://gitlab.com/tarantool/sysbench/-/jobs) 
 
 ### Results
-You can see the results here: [http://bench.tarantool.org](http://bench.tarantool.org/?first=1.8.3-52-g51893d2&tab=tab-tpcc)
+You can see the results here: [http://bench.tarantool.org?tab=tab-sysbench](http://bench.tarantool.org?tab=tab-sysbench)
