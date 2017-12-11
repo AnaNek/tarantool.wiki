@@ -26,6 +26,8 @@ uniqueness in new indexes entries will be verified by Tarantool. Optimized bytec
 ```
 Unnecessary lookups are removed, uniqueness in this case is verified by Tarantool only.
 
+***
+
 Now consider that we can have different ON CONFLICT clauses for different constraints. Available options:
 - ROLLBACK - rollback whole transation if error happened
 - FAIL - show error messages and commit previous changes
@@ -47,6 +49,8 @@ In order to successfully handle multiple different ON CONFLICT options in that c
 
 It means that if user specified ON CONFLICT clauses, possibilities for UNIQUE check bytecode optimizations are blocked, ON CONFLICT's needs to be resolved by SQL.
 
+***
+
 Also there is an opportunity for user to do queries like
 ```
 INSERT OR REPLACE INTO t1 VALUES ...
@@ -62,7 +66,7 @@ s:replace{3, 2}
 - error: Duplicate key exists in unique index 'sk' in space 'test'
 ```
 
-However, SQLite documentations says, that REPLACE semantics assumes removing conflicting row and replacing it with a new one, which Tarantool doesn't execute in the example above (conflict in secondary indexes, not in primary).
+However, SQLite documentations says, that REPLACE semantics assumes removing conflicting row and replacing it with a new one, and Tarantool doesn't follow the semantics in the example above (conflict in secondary indexes, not in primary).
 There are two possible solutions in that case:
 1) Change REPLACE semantics in SQL - make it similar to Tarantool.
 2) Do removing and replacing conflicting rows in secondary indexes by Tarantool. Optimize INSERT OR REPLACE bytecode only if there is PK index and there are no secondary indexes.
