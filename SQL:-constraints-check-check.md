@@ -1,4 +1,4 @@
-For the three major constraints - unique, foreign-key, check -
+For the three major constraints - `UNIQUE`, `FOREIGN KEY` and `CHECK` -
 the order doesn't matter when they all have the same error action. However, we are having a problems when we have multiple constraints with ON CONFLICT REPLACE clause, because we need to strictly decide its execution order. And the only thing that SQLite guarantees is that REPLACE constraints will be moved to the end of check.
 
 ```
