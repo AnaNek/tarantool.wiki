@@ -12,7 +12,7 @@ UPDATE OR IGNORE t SET ...
 ```
 ***
 
-What SQLite documentation says about it:
+Here's brief description of possible actions
 
 **ABORT**
 
