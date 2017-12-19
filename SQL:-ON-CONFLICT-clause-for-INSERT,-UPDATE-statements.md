@@ -106,3 +106,17 @@ When the REPLACE conflict resolution strategy deletes rows in order to satisfy a
 The update hook is not invoked for rows that are deleted by the REPLACE conflict resolution strategy. Nor does REPLACE increment the change counter. The exceptional behaviors defined in this paragraph might change in a future release.
 
 ***
+
+## Optimizations
+
+Before writing about cases which are available for checking optimization, it is necessary to mention what Tarantool what is able to do and what is not.
+
+Tarantool:
+1. Supports unique indexes with multiple NULL values.
+2. Supports secondary indexes.
+3. Raises an appropriate error message if uniqueness was violated in INSERT/UPDATE statement.
+4. Only shows an error message without providing information in which concrete secondary index insertion had failed.
+
+
+
+ 
