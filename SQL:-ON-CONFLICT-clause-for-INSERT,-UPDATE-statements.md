@@ -117,6 +117,4 @@ Tarantool:
 3. Raises an appropriate error message if uniqueness was violated in INSERT/UPDATE statement.
 4. Only shows an error message without providing information in which concrete secondary index insertion had failed.
 
-
-
- 
+In original SQLite UNIQUE constraints checks were implemented by combinations of opcodes OP_NoConflict + OP_Halt for each constraint. Each OP_NoConflict opcode does a lookup in an appropriate unique index. However Tarantool also does lookups in unique indexes when does an UPDATE/INSERT into UNIQUE columns. This is not good for us, unnecessary lookups should be removed, UNIQUE constraint check should be optimized.
