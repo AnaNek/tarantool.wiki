@@ -118,3 +118,7 @@ Tarantool:
 4. Only shows an error message without providing information in which concrete secondary index insertion had failed.
 
 In original SQLite UNIQUE constraints checks were implemented by combinations of opcodes OP_NoConflict + OP_Halt for each constraint. Each OP_NoConflict opcode does a lookup in an appropriate unique index. However Tarantool also does lookups in unique indexes when does an UPDATE/INSERT into UNIQUE columns. This is not good for us, unnecessary lookups should be removed, UNIQUE constraint check should be optimized.
+
+ON CONFLICT ABORT is a default action for all INSERT/UPDATE statements. If user didn't specify any ON CONCLICT options (or used only ON CONFLICT ABORT), all uniqueness is preserved by Tarantool only. In other cases it is unable to handle different errors actions by Tarantool only, so additional SQL bytecode (OP_NoConflict + OP_Halt for each constraint) for each constraint is needed.
+
+However if user executes statements like INSERT OR IGNORE, UPDATE OR IGNORE, we are able to optimize bytecode in that situation. The reason is that error action after 'OR' keyword overrides every ON CONFLICT clause in every index. It means we have single determined error action for all the table indexes. In that case we are able to check uniqueness by Tarantool only and appropriately handle errors without NoConflict + Halt bytecode.
