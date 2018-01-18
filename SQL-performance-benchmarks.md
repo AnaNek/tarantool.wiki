@@ -1,4 +1,4 @@
-## Tpcc benchmark
+## TPC-C benchmark
 
 ### Start benchmark
 ```
