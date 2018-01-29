@@ -6,7 +6,6 @@
 
 The bits:
 
-* [[FAQ]]
 * [[Recipes]]
 * [[Resources]]
 * [[ChangeLog]]
