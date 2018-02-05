@@ -71,7 +71,7 @@ Example of content(`select.vdbe`):
 
 ### Restrictions
 Since current implementation is likely to be sort of proof-of-concept, it implies some restrictions.  
-* For the simplicity sake, assembler supports only 3 main types of P4 operand: int, string and key info. Support 
+* For the simplicity's sake, assembler supports only 3 main types of P4 operand: int, string and key info. Support 
   of other types will be easy to implement if it is ever needed.  
 * Assembler doesn't include any lexer or parser, but only pure scanf with format string. Thus, be quite careful 
   when editing VDBE listing.  
