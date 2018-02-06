@@ -76,4 +76,4 @@ Since current implementation is likely to be sort of proof-of-concept, it implie
 * Assembler doesn't include any lexer or parser, but only pure scanf with format string. Thus, be quite careful 
   when editing VDBE listing.  
 * Almost no static checks of program correctness.
-* It hasn't been hardly tested, so it is available only in debug mode.
+* It has been hardly tested, so it is available only in debug mode.
