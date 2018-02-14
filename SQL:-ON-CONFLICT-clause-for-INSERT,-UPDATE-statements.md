@@ -46,14 +46,17 @@ When an applicable constraint violation occurs, the ROLLBACK resolution algorith
 
 Example:
 ```
-CREATE TABLE t1(a INT PRIMARY KEY, b UNIQUE ON CONFLICT ROLLBACK);
-INSERT INTO t1 VALUES (1, 1);
+CREATE TABLE t8(a UNIQUE PRIMARY KEY ON CONFLICT ROLLBACK);
+INSERT INTO t8 VALUES(1);
+-- UNIQUE constraint failed: T8.A
 BEGIN;
-INSERT INTO t1 VALUES (2, 1);
 COMMIT;
 --
--- error: cannot commit - no transaction is active
+...
+--
 ```
+
+(It is unable to reproduce case from above in console, however there are some tap tests which ensure that, see sql-tap/index1.test.lua - test-cases 19.1, 19.4 and 19.5)
 
 As we can see, not only in-statement, but explicitly opened transaction above was rolled back. And thats the difference between ROLLBACK and ABORT options. ABORT discards only in-statement changes, ROLLBACK discards everything inside single transaction.
 
