@@ -46,9 +46,10 @@ When an applicable constraint violation occurs, the ROLLBACK resolution algorith
 
 Example:
 ```
-CREATE TABLE t1(a INT PRIMARY KEY);
+CREATE TABLE t1(a INT PRIMARY KEY, b UNIQUE ON CONFLICT ROLLBACK);
+INSERT INTO t1 VALUES (1, 1);
 BEGIN;
-INSERT OR ROLLBACK INTO t1 VALUES(NULL);
+INSERT INTO t1 VALUES (2, 1);
 COMMIT;
 --
 -- error: cannot commit - no transaction is active
