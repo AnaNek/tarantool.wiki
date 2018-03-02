@@ -10,6 +10,7 @@ Identifiers in Tarantool SQL are:
 2. column names
 3. function names
 4. pragma parameters (like "UTF-8") (they also can work as strings)
+5. collation names
 
 Not identifiers:
 1. strings, blobs (e.g. select 'cat', RAISE(ERROR, 'error text'))
