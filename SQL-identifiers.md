@@ -1,16 +1,25 @@
-Most rules could be inferred from identifier_case.test.lua.
+For more details see tests in folder `test/saql-tap`:
+- `identifier_case.test.lua`
+- `identifier_characters.test.lua`
 
-# Identifiers
+Related issues: #2123, #2126, 2914
 
-### Identifiers in Tarantool SQL
+### In short:
+- *identifiers* are names of different staff (tables, columns...)
+- non delimited _(not surrounded with quotes)_ identifier is first converted to the UPPER-CASE and then acts as a delimited one
+
+
+# Identifiers in Tarantool SQL
 The main principles of identifier mechanics were taken from ANSI ISO 2003 standard.
 
-Identifiers in Tarantool SQL are:
+## Identifiers in Tarantool SQL
+List of identifiers:
 1. table/view names
 2. column names
 3. function names
 4. pragma parameters (like "UTF-8") (they also can work as strings)
-5. collation names
+5. collation names (except of `binary`)
+6. trigger names
 
 Not identifiers:
 1. strings, blobs (e.g. select 'cat', RAISE(ERROR, 'error text'))
