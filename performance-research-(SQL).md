@@ -1,0 +1,38 @@
+# Motivation
+Tarantool (memtex) is an in-memory engine and It doesn't waste time to locks and synchronizations. Moreover, Tarantool can avoid writes to a disk.
+
+Tarantools advantages:
+- no locks
+- no random disk writes
+
+Tarantools disadvantages:
+- single threaded
+- any iteration over index is random reads from RAM (tuples are allocated in slabs)
+
+There is an assumption that this architecture should help beat ordinary SQL databases.
+
+# Purposes of research
+- find performance bottlenecks
+- compare the speed of Tarantool SQL with other DBs on different workloads
+- beat other DBs
+
+# Plan
+- enable LTO _(It has to be done first because it influences perf results and can hide a real bottle-neck)_
+- look at perf results on different workloads
+  - small selects `select 1`
+  - huge selects
+    - `select summ()`
+    - `select join`
+  - select over `net.box`
+  - compare speed to `C` implementation of the same query
+- investigate [existing benchmarks](https://github.com/tarantool/tarantool/wiki/SQL-performance-benchmarks) which shows thar Tarantool is slower (they are possibly do not 100% of Tarantool`s power)
+
+# Known problems
+- lots of `memcpy` and `malloc` in SQL engine
+  - ephemeral tables work inefficiently
+  - extra memcpy's on inserts to any table
+- the absence of prepared statements (query recompiling on each request)
+- the same core for query compilation and execution
+- single-threaded scan
+- scan -> random reads (cache locality is not used)
+- _minor_ not covering b-tree indexes (random reads on any comparison)
