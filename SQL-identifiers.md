@@ -86,7 +86,7 @@ Those examples work different from the general rule and can confuse one (known b
 2. some parsing stage errors
    e.g: `create view a(a desc)` produces an error `syntax error after column name "a"`, where `"a"` is mentioned in the LOWER case because it is thrown in very early stage of parsing and not converted to the UPPER case
 
-3. `binary` collation is "VIRTUAL" and exists only in SLQ, and by now it accepts any case (`"BinarY"`, `binary`)
+3. `binary` collation is "VIRTUAL" and exists only in SQL, and by now it accepts any case (`"BinarY"`, `binary`)
 
 ### Reserved keywords
 ```
