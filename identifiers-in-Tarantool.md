@@ -7,6 +7,9 @@ for more details about identifiers in SQL, see [the page](https://github.com/tar
 
 ## Identifiers in tarantool
 
+### General information
+Tarantool allow identifier contain any printable Unicode character. This constraint was inspired by SQL ANSI ISO, which allows delimited identifier contain any valid Unicode character. The check is performed with help of ICU library.
+
 ### List of identifiers
 1. space names
 2. index names
@@ -16,4 +19,13 @@ for more details about identifiers in SQL, see [the page](https://github.com/tar
 6. function names
 7. user names
 8. role names
-8. engine names (but it hasn't any api)
+8. engine names (but it hasn't any API)
+
+### list of ICU types which are prohibited in identifiers
+1. REPLACEMENT_CHARACTER (0xFFFD)
+2. U_UNASSIGNED
+3. U_LINE_SEPARATOR
+4. U_CONTROL_CHAR
+5. U_PARAGRAPH_SEPARATOR
+
+The constraint is similar to glibc `isprint(wchar) == true`.
