@@ -1,8 +1,9 @@
-For more details see tests in folder `test/saql-tap`:
-- `identifier_case.test.lua`
-- `identifier_characters.test.lua`
-
-Related issues: #2123, #2126, 2914
+For more details see:
+1. tests in folder `test/saql-tap`
+   - `identifier_case.test.lua`
+   - `identifier_characters.test.lua`
+2. [identifiers in Tarantool](https://github.com/tarantool/tarantool/wiki/identifiers-in-Tarantool)
+3. related issues: #2123, #2126, 2914
 
 ### In short:
 - **identifiers** are names of different staff (tables, columns...)
