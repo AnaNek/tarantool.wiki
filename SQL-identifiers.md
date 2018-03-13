@@ -49,23 +49,30 @@ Comparition of identifiers also follow the ANSI ISO 2003 rules.
 Each identifier does one of the following:
 1. if it is delimited, it is compared case sensitive as it is
 2. if it is not delimited, then it is cast to UPPER case on parse stage and then compared case sensitively
-**Note 1**: only ASCII characters are converting to upper case by now
-**Note 2**: Non-delimited identifiers in errors, result column names, system spaces occur in UPPER case as a result of uppercasing on parsing stage.
-e.g.:
-```
-create table  a (b primary key) -- ok
-create table  A (b primary key) -- "A" already exists, not ok
-create table "A"(b primary key) -- "A" already exists, not ok
-create table "a"(b primary key) -- ok
-create table ю (b primary key) -- ok
-create table Ю (b primary key) -- ok, as Ю is not ASCII character
 
-box.internal.sql_create_function("func1", func1) -- would create "FUNC1"
-box.sql.execute("select func1(1)") -- ok
-box.sql.execute("select \"func1\"(1)") -- function not found, not ok
-box.internal.sql_create_function("\"func1\"", func1) -- would create "func1"
-box.sql.execute("select \"func1\"(1)") -- ok
-```
+#### Important Notes
+1. only ASCII characters are converting to upper case by now
+   ```
+   create table  a (b primary key) -- ok
+   create table  A (b primary key) -- "A" already exists, not ok
+   create table "A"(b primary key) -- "A" already exists, not ok
+   create table "a"(b primary key) -- ok
+   create table ю (b primary key) -- ok
+   create table Ю (b primary key) -- ok, as Ю is not ASCII character
+   ```
+2. system space names are stored in lower case and therefore should be delimited (see below)
+   ```
+   selece id from _space -- 'no such table: _SPACE'
+   select "id" from "_space" -- ok
+   ```
+3. non-delimited identifiers in errors and result column names occur in UPPER case as a result of uppercasing on parsing stage (e.g. `selece id from _space -- 'no such table: _SPACE'`)
+4. sql_create_function function can consume delimited and non-delimited names
+   ```
+   box.internal.sql_create_function("func", finction () return 1 end) -- would create "FUNC"
+   box.internal.sql_create_function("\"func\"", finction () return 2 end) -- would create "func"
+   box.sql.execute("select func()") -- returns 1
+   box.sql.execute("select \"func\"()") -- returns 2
+   ```
 see `identifier_case.test.lua` for more examples
 
 #### Exceptions from the rule
