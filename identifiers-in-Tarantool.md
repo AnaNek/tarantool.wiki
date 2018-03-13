@@ -28,4 +28,6 @@ Tarantool allow identifier contain any printable Unicode character. This constra
 4. U_CONTROL_CHAR
 5. U_PARAGRAPH_SEPARATOR
 
+for more info, see `test/box/lua/identifier.lua` and tests which uses it
+
 The constraint is similar to glibc `isprint(wchar) == true`.
