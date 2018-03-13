@@ -6,7 +6,8 @@ Related issues: #2123, #2126, 2914
 
 ### In short:
 - *identifiers* are names of different staff (tables, columns...)
-- non delimited _(not surrounded with quotes)_ identifier is first converted to the UPPER-CASE and then acts as a delimited one
+- non delimited _(not surrounded with `"`)_ identifier is first converted to the UPPER-CASE and then acts as a delimited one
+- delimited identifier can contain any printable Unicode symbol
 
 
 # Identifiers in Tarantool SQL
@@ -23,28 +24,62 @@ List of identifiers:
 
 Not identifiers:
 1. strings, blobs (e.g. select 'cat', RAISE(ERROR, 'error text'))
-2. vriables (e.g. :my_variable)
+2. vriables (e.g. `select * from t where id = :my_variable`)
 
-### Rules that identifiers follow
+## Rules that identifiers follow
 
 Identifiers follow the common set of syntax rules:
-1. they are delimited with ", or not delimited at all
+1. they are delimited with `"`, or not delimited at all
 2. comparison with respect to case (see below) 
 
-#### Delimiters
-Anything that delimited with " (double quote) is considered to be identifier
-Anything that not delimited could be an identifier or a keyword.
-**Note 1**: ' (quote) is used only for delimiting strings and blobs, so it is more or less obvious what this snippet does:
+### Delimiters
+Anything that delimited with `"` (double quote) is considered to be identifier
+Anything that not delimited could be an identifier or a keyword (full list is below).
+**Note 1**: `'` (quote) is used only for delimiting strings and blobs, so it is more or less obvious what this snippet does:
 ```
 create table a("a" primary key)
 insert into a values('a')
 select * from a where "a" == 'a'
 ```
-**Note 2**: creation of identifiers with " in its name performed from SQL console like this "ab""c" -> ab"c (according to ANSI ISO)
+**Note 2**: creation of identifiers with `"` in its name performed from SQL console like this `"ab""c"` -> `ab"c` (according to ANSI ISO 2003)
 
-#### Reserved keywords
-**Note 3**As said before, anything that is not delimited can be an identifier or a keyword. However, if you try to use reserved keyword from the list below as an identifier, SQL will raise you an error.
+### Comparition with respect to case
+Comparition of identifiers also follow the ANSI ISO 2003 rules.
 
+Each identifier does one of the following:
+1. if it is delimited, it is compared case sensitive as it is
+2. if it is not delimited, then it is cast to UPPER case on parse stage and then compared case sensitively
+**Note 1**: only ASCII characters are converting to upper case by now
+**Note 2**: Non-delimited identifiers in errors, result column names, system spaces occur in UPPER case as a result of uppercasing on parsing stage.
+e.g.:
+```
+create table  a (b primary key) -- ok
+create table  A (b primary key) -- "A" already exists, not ok
+create table "A"(b primary key) -- "A" already exists, not ok
+create table "a"(b primary key) -- ok
+create table ю (b primary key) -- ok
+create table Ю (b primary key) -- ok, as Ю is not ASCII character
+
+box.internal.sql_create_function("func1", func1) -- would create "FUNC1"
+box.sql.execute("select func1(1)") -- ok
+box.sql.execute("select \"func1\"(1)") -- function not found, not ok
+box.internal.sql_create_function("\"func1\"", func1) -- would create "func1"
+box.sql.execute("select \"func1\"(1)") -- ok
+```
+see `identifier_case.test.lua` for more examples
+
+#### Exceptions from the rule
+Those examples work different from the general rule and can confuse one (known bugs):
+
+1. expressions in result column names
+   In such query `select a from b` you receive column "A" in result set
+   BUT
+   In such query `select a+1 from b` you receive column "a+1" in result set, "a" is not cast to upper case because in general case it is a quite hard task and we (and all other DB) do not do this
+
+2. some parsing stage errors
+   e.g: `create view a(a desc)` produces an error `syntax error after column name "a"`, where `"a"` is mentioned in the LOWER case because it is thrown in very early stage of parsing and not converted to the UPPER case
+
+### Reserved keywords
 ```
 all,         alter,          analyze,        and,                 any,
 as,          asc,            asensitive,     begin,               between,
@@ -76,41 +111,3 @@ union,       unique,         update,         user,                using,
 values,      varchar,        view,           when,                whenever,
 where,       while,          with
 ```
-
-#### Comparition with respect to case
-Comparition of identifiers also follow the ANSI ISO rules.
-
-Each identifier does one of the following:
-1. if it is delimited, it is compared case sensitive as it is
-2. if it is not delimited, then it is cast to UPPER case on parse stage and then compared case sensitively
-**Note 1**: only ASCII characters are converting to upper case by now
-**Note 2**: Non-delimited identifiers in errors, result column names, system spaces occur in UPPER case as a result of uppercasing on parsing stage.
-e.g.:
-```
-create table  a (b primary key) -- ok
-create table  A (b primary key) -- "A" already exists, not ok
-create table "A"(b primary key) -- "A" already exists, not ok
-create table "a"(b primary key) -- ok
-create table ю (b primary key) -- ok
-create table Ю (b primary key) -- ok, as Ю is not ASCII character
-```
-**Note 3**: function name is treated the same way when you use sql_create_function:
-```
-box.internal.sql_create_function("func1", func1) -- would create "FUNC1"
-box.sql.execute("select func1(1)") -- ok
-box.sql.execute("select \"func1\"(1)") -- function not found, not ok
-box.internal.sql_create_function("\"func1\"", func1) -- would create "func1"
-box.sql.execute("select \"func1\"(1)") -- ok
-```
-see identifier_case.test.lua for more examples
-
-#### Exceptions from the rule
-Those examples work different from the general rule and can confuse you (known bugs):
-
-First: expressions in result column names
-In such query `select a from b` you receive column "A" in result set
-BUT
-In such query `select a+1 from b` you receive column "a+1" in result set, "a" is not cast to upper case because in general case it is a quite hard task and we (and all other DB) do not do this
-
-Second: virtual tables ordered columns
-In case or such query `create view a(a desc) ...` you will receive an error `"a" can not...`, where "a" is mentioned in a LOWER case because it is thrown in very early stage of parsing and it still is not converted to UPPER case.
