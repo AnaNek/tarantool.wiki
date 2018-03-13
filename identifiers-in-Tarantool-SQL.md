@@ -5,13 +5,14 @@ For more details see tests in folder `test/saql-tap`:
 Related issues: #2123, #2126, 2914
 
 ### In short:
-- *identifiers* are names of different staff (tables, columns...)
+- **identifiers** are names of different staff (tables, columns...)
 - non delimited _(not surrounded with `"`)_ identifier is first converted to the UPPER-CASE and then acts as a delimited one
 - delimited identifier can contain any printable Unicode symbol
 
 
 # Identifiers in Tarantool SQL
 The main principles of identifier mechanics were taken from ANSI ISO 2003 standard.
+For more details on implementation, see [identifiers in Tarantool](https://github.com/tarantool/tarantool/wiki/identifiers-in-Tarantool).
 
 ## Identifiers in Tarantool SQL
 List of identifiers:
