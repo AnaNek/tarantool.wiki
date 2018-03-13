@@ -19,7 +19,7 @@ List of identifiers:
 2. column names
 3. function names
 4. pragma parameters (like "UTF-8") (they also can work as strings)
-5. collation names (except of `binary`)
+5. collation names
 6. trigger names
 
 Not identifiers:
@@ -85,6 +85,8 @@ Those examples work different from the general rule and can confuse one (known b
 
 2. some parsing stage errors
    e.g: `create view a(a desc)` produces an error `syntax error after column name "a"`, where `"a"` is mentioned in the LOWER case because it is thrown in very early stage of parsing and not converted to the UPPER case
+
+3. `binary` collation is "VIRTUAL" and exists only in SLQ, and by now it accepts any case (`"BinarY"`, `binary`)
 
 ### Reserved keywords
 ```
