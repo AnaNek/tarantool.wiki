@@ -36,3 +36,13 @@ There is an assumption that this architecture should help beat ordinary SQL data
 - single-threaded scan
 - scan -> random reads (cache locality is not used)
 - _minor_ not covering b-tree indexes (random reads on any comparison)
+
+# Enable LTO plan
+Tarantool fails to start when compiled with LTO because linker ignores `-Wl,--dynamic-list,${exports_file}` option
+- [x] create small prog to repeat exports problem
+  - [x] see that LTO works
+  - [x] see that on LTO enable exports disappear
+  - [x] try to build with the gold linker (the same result)
+  - [x] build with `-rdynamic` (exports preserved, binary chanbed)
+- [x] build with lto and `-rdynamic` (speed decreased?)
+  - [ ] write a cpu/memory bound test which measures performance on different revisions
