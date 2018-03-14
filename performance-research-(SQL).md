@@ -46,3 +46,9 @@ Tarantool fails to start when compiled with LTO because linker ignores `-Wl,--dy
   - [x] build with `-rdynamic` (exports preserved, binary chanbed)
 - [x] build with lto and `-rdynamic` (speed decreased?)
   - [ ] write a cpu/memory bound test which measures performance on different revisions
+
+
+Related links
+- [lua tables faster then tarantool spaces 250x (interesting secuential scan test results)](https://github.com/tarantool/tarantool/issues/458#issuecomment-53895929)
+
+
