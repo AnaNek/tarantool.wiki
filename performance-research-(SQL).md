@@ -45,7 +45,7 @@ Tarantool fails to start when compiled with LTO because linker ignores `-Wl,--dy
   - [x] try to build with the gold linker (the same result)
   - [x] build with `-rdynamic` (exports preserved, binary chanbed)
 - [x] build with lto and `-rdynamic` (speed decreased?)
-  - [ ] write a cpu/memory bound test which measures performance on different revisions
+  - [X] write a [cpu/memory bound test which measures performance on different revisions](https://gist.github.com/Khatskevich/31a2da6ab46ce903120e7a03d65966db)
 
 
 Related links
