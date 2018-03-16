@@ -49,6 +49,7 @@ Tarantool fails to start when compiled with LTO because linker ignores `-Wl,--dy
   - [X] write a [cpu/memory bound test which measures performance on different revisions](https://gist.github.com/Khatskevich/31a2da6ab46ce903120e7a03d65966db)
 - [x] check `__attribute__((used))` (dynamic-list start working!) -> problem possibly in ld
 - [x] Write [minimal problem reproducer](https://gist.github.com/Khatskevich/54771081aefbc8420d79fdcfb65d2662), which shows the export-lto-used problem
+- [ ] Try to somehow set `__attribute__((used))` to all exported variables
 
 # Related links
 - [lua tables faster then Tarantool spaces 250x (interesting sequential scan test results)](https://github.com/tarantool/tarantool/issues/458#issuecomment-53895929)
