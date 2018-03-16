@@ -46,8 +46,7 @@ Tarantool fails to start when compiled with LTO because linker ignores `-Wl,--dy
   - [x] build with `-rdynamic` (exports preserved, binary changed)
 - [x] compile with clang (the same result)
 - [x] build with lto and `-rdynamic` (speed decreased?)
-  - [X] write a [cpu/memory bound test which measures performance on different revisions]
-(https://gist.github.com/Khatskevich/31a2da6ab46ce903120e7a03d65966db)
+  - [X] write a [cpu/memory bound test which measures performance on different revisions](https://gist.github.com/Khatskevich/31a2da6ab46ce903120e7a03d65966db)
 - [x] check `__attribute__((used))` (dynamic-list start working!) -> problem possibly in ld
 - [x] Write [minimal problem reproducer](https://gist.github.com/Khatskevich/54771081aefbc8420d79fdcfb65d2662), which shows the export-lto-used problem
 
