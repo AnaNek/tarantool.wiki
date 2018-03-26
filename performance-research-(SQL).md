@@ -21,11 +21,20 @@ There is an assumption that this architecture should help beat ordinary SQL data
 - [ ] look at perf results on different workloads
   - [ ] small selects `select 1`
   - [ ] huge selects
-    - [x] `select summ()`
+    - [ ] `select summ()`
+      - [x] sequential
+      - [ ] random
     - [ ] `select join`
   - [ ] select over `net.box`
   - [ ] compare speed to `C` implementation of the same query
 - [ ] investigate [existing benchmarks](https://github.com/tarantool/tarantool/wiki/SQL-performance-benchmarks) which shows thar Tarantool is slower (they are possibly do not 100% of Tarantool`s power)
+
+# Select sum plan
+- [x] select sequential
+- [ ] select random
+   - [x] with hints (covering indexes)
+   - [ ] select random analyze cache-mise cnt
+
 
 # Enable LTO plan
 Tarantool fails to start when compiled with LTO because linker ignores `-Wl,--dynamic-list,${exports_file}` option
