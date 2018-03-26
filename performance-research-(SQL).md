@@ -17,25 +17,15 @@ There is an assumption that this architecture should help beat ordinary SQL data
 - beat other DBs
 
 # Plan
-- enable LTO _(It has to be done first because it influences perf results and can hide a real bottle-neck)_
-- look at perf results on different workloads
-  - small selects `select 1`
-  - huge selects
-    - `select summ()`
-    - `select join`
-  - select over `net.box`
-  - compare speed to `C` implementation of the same query
-- investigate [existing benchmarks](https://github.com/tarantool/tarantool/wiki/SQL-performance-benchmarks) which shows thar Tarantool is slower (they are possibly do not 100% of Tarantool`s power)
-
-# Known problems
-- lots of `memcpy` and `malloc` in SQL engine
-  - ephemeral tables work inefficiently
-  - extra memcpy's on inserts to any table
-- the absence of prepared statements (query recompiling on each request)
-- the same core for query compilation and execution
-- single-threaded scan
-- scan -> random reads (cache locality is not used)
-- _minor_ not covering b-tree indexes (random reads on any comparison)
+- [ ] enable LTO _(It has to be done first because it influences perf results and can hide a real bottle-neck)_
+- [ ] look at perf results on different workloads
+  - [ ] small selects `select 1`
+  - [ ] huge selects
+    - [x] `select summ()`
+    - [ ] `select join`
+  - [ ] select over `net.box`
+  - [ ] compare speed to `C` implementation of the same query
+- [ ] investigate [existing benchmarks](https://github.com/tarantool/tarantool/wiki/SQL-performance-benchmarks) which shows thar Tarantool is slower (they are possibly do not 100% of Tarantool`s power)
 
 # Enable LTO plan
 Tarantool fails to start when compiled with LTO because linker ignores `-Wl,--dynamic-list,${exports_file}` option
@@ -50,6 +40,17 @@ Tarantool fails to start when compiled with LTO because linker ignores `-Wl,--dy
 - [x] check `__attribute__((used))` (dynamic-list start working!) -> problem possibly in ld
 - [x] Write [minimal problem reproducer](https://gist.github.com/Khatskevich/54771081aefbc8420d79fdcfb65d2662), which shows the export-lto-used problem
 - [ ] Try to somehow set `__attribute__((used))` to all exported variables
+
+# Known problems
+- lots of `memcpy` and `malloc` in SQL engine
+  - ephemeral tables work inefficiently
+  - extra memcpy's on inserts to any table
+- the absence of prepared statements (query recompiling on each request)
+- the same core for query compilation and execution
+- single-threaded scan
+- scan -> random reads (cache locality is not used)
+- _minor_ not covering b-tree indexes (random reads on any comparison)
+
 
 # Related links
 - [lua tables faster then Tarantool spaces 250x (interesting sequential scan test results)](https://github.com/tarantool/tarantool/issues/458#issuecomment-53895929)
