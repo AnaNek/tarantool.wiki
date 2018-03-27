@@ -33,8 +33,9 @@ There is an assumption that this architecture should help beat ordinary SQL data
 - [x] select sequential
 - [ ] select random
    - [x] with hints (covering indexes)
-   - [ ] select random analyze cache-mise cnt
-
+   - [x] select random analyze cache-mise cnt 
+     - fetch (80% tuple_ref(cache misses), 7% bps_tree_memtex_tree_get_leaf_safe, 5% matras_view_get_no_check)
+     - insert (60% compare(memory), 10% tuple_compare(cache miss), 14% bps_tree_memtex_tree_collect_path(memory) )
 
 # Enable LTO plan
 Tarantool fails to start when compiled with LTO because linker ignores `-Wl,--dynamic-list,${exports_file}` option
@@ -48,7 +49,7 @@ Tarantool fails to start when compiled with LTO because linker ignores `-Wl,--dy
   - [X] write a [cpu/memory bound test which measures performance on different revisions](https://gist.github.com/Khatskevich/31a2da6ab46ce903120e7a03d65966db)
 - [x] check `__attribute__((used))` (dynamic-list start working!) -> problem possibly in ld
 - [x] Write [minimal problem reproducer](https://gist.github.com/Khatskevich/54771081aefbc8420d79fdcfb65d2662), which shows the export-lto-used problem
-- [ ] Try to somehow set `__attribute__((used))` to all exported variables
+- [ ] Fix cmake to build with lto in case of new binutils
 
 # Known problems
 - lots of `memcpy` and `malloc` in SQL engine
