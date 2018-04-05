@@ -19,15 +19,18 @@ There is an assumption that this architecture should help beat ordinary SQL data
 # Plan
 - [ ] enable LTO _(It has to be done first because it influences perf results and can hide a real bottle-neck)_
 - [ ] look at perf results on different workloads
-  - [ ] small selects `select 1`
+  - [x] small selects `select 1`
   - [ ] huge selects
-    - [ ] `select summ()`
+    - [x] `select summ()`
       - [x] sequential
-      - [ ] random
+      - [x] random
     - [ ] `select join`
   - [ ] select over `net.box`
-  - [ ] compare speed to `C` implementation of the same query
+  - [x] compare speed to `C` implementation of the same query
 - [ ] investigate [existing benchmarks](https://github.com/tarantool/tarantool/wiki/SQL-performance-benchmarks) which shows thar Tarantool is slower (they are possibly do not 100% of Tarantool`s power)
+- [ ] hint patch investigation (store data for comparition straight in btree)
+  - [ ] btree research
+    - [ ] Influence of cache misses in btree because of binary search in a block (possibly 64b sized blocks can be faster)
 
 # Select sum plan
 - [x] select sequential
