@@ -31,6 +31,7 @@ There is an assumption that this architecture should help beat ordinary SQL data
 - [ ] hint patch investigation (store data for comparition straight in btree)
   - [ ] btree research
     - [ ] Influence of cache misses in btree because of binary search in a block (possibly 64b sized blocks can be faster)
+    - [ ] prefetch operation influence (async work with memory)
 
 # Select sum plan
 - [x] select sequential
