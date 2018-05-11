@@ -32,6 +32,7 @@ There is an assumption that this architecture should help beat ordinary SQL data
     - [ ] research fsync influence
         - [ ] workload with lots of fibers
         - [ ] workload with a single fiber
+    - [ ] nginx butching bench (possibly main perf improvement)
 - [ ] real-world bench
     - [ ] steal a workload from production and analyze patterns and bottlenecks
 
