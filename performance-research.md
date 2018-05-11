@@ -84,6 +84,7 @@ Tarantool fails to start when compiled with LTO because linker ignores `-Wl,--dy
   - the absence of prepared statements (query recompiling on each request)
   - the same core for query compilation and execution
 - architecture
+  - single threaded engine
   - single-threaded scan
   - sequential scan -> random reads (cache locality is not used)
     - _minor_ not covering b-tree indexes (random reads on any comparison)
