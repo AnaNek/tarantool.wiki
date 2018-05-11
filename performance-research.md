@@ -17,8 +17,8 @@ There is an assumption that this architecture should help beat ordinary SQL data
 - beat other DBs
 
 # Plan
-- [ ] enable LTO _(It has to be done first because it influences perf results and can hide a real bottle-neck)_
-- [ ] btree bench
+- [ ] enable LTO (plan described below) _(it can disclose a real bottle-neck)_
+- [ ] btree bench (plan described below)
 - [ ] sql - engine bench
     - [ ] compare speed to `C` implementation of the same query
       - [x] write tests
