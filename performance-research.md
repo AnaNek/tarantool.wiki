@@ -33,6 +33,7 @@ There is an assumption that this architecture should help beat ordinary SQL data
         - [ ] workload with lots of fibers
         - [ ] workload with a single fiber
     - [ ] nginx butching bench (possibly main perf improvement)
+    - [ ] user-space networking
 - [ ] real-world bench
     - [ ] steal a workload from production and analyze patterns and bottlenecks
 
