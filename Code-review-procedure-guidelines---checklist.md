@@ -35,7 +35,7 @@ More details:
 * Need to check `NULL` return value from functions, that returns pointer.
 * Function must accept same parameters that were specified in the function comment `@param` tags;
 
-# Most commonplace recommendations to pass out a review
+# The most commonplace recommendations to pass out a review
 1. Put the branch and issue web links after `---` in the single-commit patch, and in the cover letter in multi-commit patch. Like this:
 ```
 Restrict the maximal packet size to 2GB.
