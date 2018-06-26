@@ -45,3 +45,5 @@ Closes #3464
 Branch: https://github.com/tarantool/tarantool/tree/gerold103/gh-3464-iproto-100-cpu
 Issue: https://github.com/tarantool/tarantool/issues/3464
 ```
+
+2. Put a new patch version at the end of the email after you have fixed all remarks.
