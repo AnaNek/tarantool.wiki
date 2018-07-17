@@ -48,4 +48,6 @@ Issue: https://github.com/tarantool/tarantool/issues/3464
 
 2. Put a new patch version at the end of the email after you have fixed all remarks.
 
-3. Do not enclose `if`, `for`, `while`, `do while` body into `{}` when the body consists of a single line.
+3. Write a subsystem name before commit title. Like this: `box: add something to box API`. Not like this: `Add something to box API`.
+
+4. Do not enclose `if`, `for`, `while`, `do while` body into `{}` when the body consists of a single line.
