@@ -73,10 +73,10 @@ Example:
     csv = require("csv")
     f = require("fio").open("dump.csv", { "O_WRONLY", "O_TRUNC" , "O_CREAT"}, 0x1FF)
     multiline_header = {{'csv example'}, {'3 numbers per string:'}}
-    csv.dump(multiline_header, f)
-    for i=0,14,3 do 
-    t = {i, i + 1, i + 2} 
-    s = csv.dump(t, f) 
+    csv.dump(multiline_header, nil, f)
+    for i = 0, 14, 3 do
+      t = {i, i + 1, i + 2}
+      s = csv.dump(t, nil, f)
     end
 ```
 dump.csv:
