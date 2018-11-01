@@ -8,7 +8,7 @@ csv,load,table
 none,",comma in field", and ""quote""
 ```
 
-Commas an linebreaks in fields must be in quotes
+Commas and linebreaks in fields must be in quotes.
 Quotes in fields is repeated two times quote character.
 You can set delimiter and quote character:
 ```lua
