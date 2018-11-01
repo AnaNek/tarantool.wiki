@@ -42,11 +42,8 @@ local name = fio.basename('/path/to/my.lua', '.lua')
 
 #### umask
 
-````lua
-
+```lua
 umask(tonumber('755', 8))
-
-
 ```
 
 Изменяет дефолтные права текущего процесса.
