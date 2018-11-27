@@ -340,3 +340,162 @@ UPDATE tc SET с = '2.0'
 UPDATE tc SET c = '2.123'  
 UPDATE tc SET c = CAST ('abc' AS BYTEA)  
 UPDATE tc SET c = 9223372036854775808  
+
+# Tarantool (current state of 2.1)
+
+### Features
+
+Floating point constants:
+
+SELECT * FROM tf WHERE f = 'INF' -- Result is empty set despite the fact that f contains INF.  
+
+### Test results 
+
+CREATE TABLE tf (id INT PRIMARY KEY NOT NULL, f FLOAT)  
+CREATE TABLE tc (id INT PRIMARY KEY NOT NULL, c CHAR(20))  
+CREATE TABLE ti (id INT PRIMARY KEY NOT NULL, i INT)  
+CREATE TABLE tb (id INT PRIMARY KEY NOT NULL, b BLOB)  
+
+INSERT INTO tf VALUES (1, 1)  
+INSERT INTO tf VALUES (2, '2')  
+INSERT INTO tf VALUES (3, '2.0')  
+INSERT INTO tf VALUES (4, '2.123')  
+INSERT INTO tf VALUES (5, CAST (2 AS BLOB)) -- error: 'Type mismatch: can not convert 2 to real'  
+INSERT INTO tf VALUES (6, CAST (2.123 AS BLOB)) -- error: 'Type mismatch: can not convert 2.123 to real'  
+INSERT INTO tf VALUES (7, 9007199254740993)  
+INSERT INTO tf VALUES (8, '1e+52')  
+INSERT INTO tf VALUES (9, '1e-52')  
+INSERT INTO tf VALUES (10, '1e+520')  
+INSERT INTO tf VALUES (11, '1e-520')  
+INSERT INTO tf VALUES (12, 'INF') -- error: 'Type mismatch: can not convert INF to real'  
+INSERT INTO tf VALUES (13, '-INF') -- error: 'Type mismatch: can not convert -INF to real'  
+
+INSERT INTO ti VALUES (1, 1.0)  
+INSERT INTO ti VALUES (2, 1.5)  
+INSERT INTO ti VALUES (3, '2')  
+INSERT INTO ti VALUES (4, '2.0')  
+INSERT INTO ti VALUES (5, '2.123') -- error: 'Type mismatch: can not convert 2.123 to integer'  
+INSERT INTO ti VALUES (6, CAST (2 AS BLOB))  
+INSERT INTO ti VALUES (7, CAST (2.123 AS BLOB)) -- error: 'Type mismatch: can not convert 2.123 to integer'  
+INSERT INTO ti VALUES (8, 9223372036854775808) -- error: 'oversized integer: 9223372036854775808'  
+INSERT INTO ti VALUES (9, 'INF') -- error: 'Type mismatch: can not convert INF to integer'  
+
+INSERT INTO tc VALUES (1, 1)  
+INSERT INTO tc VALUES (2, 1.0)  
+INSERT INTO tc VALUES (3, 1.5)  
+INSERT INTO tc VALUES (6, CAST (2 AS BLOB)) -- error: 'Tuple field 2 type does not match one required by operation: expected string'  
+INSERT INTO tc VALUES (7, CAST ('abc' AS BLOB)) -- error: 'Tuple field 2 type does not match one required by operation: expected string'  
+INSERT INTO tc VALUES (8, 'INF')  
+INSERT INTO tc VALUES (9, 9223372036854775808) -- - error: 'oversized integer: 9223372036854775808'  
+
+INSERT INTO tb VALUES (1, 'abc')  
+INSERT INTO tb VALUES (2, '1')  
+INSERT INTO tb VALUES (3, 1.0)  
+INSERT INTO tb VALUES (4, 1)  
+
+SELECT * FROM tf WHERE f = 1  
+SELECT * FROM tf WHERE f = '2'  
+SELECT * FROM tf WHERE f = '2.0'  
+SELECT * FROM tf WHERE f = '2.123'  
+SELECT * FROM tf WHERE f = '1e+52'+1  
+SELECT * FROM tf WHERE f = 'INF'  
+
+SELECT * FROM tf WHERE f > 1  
+SELECT * FROM tf WHERE f > '1'  
+SELECT * FROM tf WHERE f > '1.0'  
+SELECT * FROM tf WHERE f > '2.122'  
+SELECT * FROM tf WHERE f < '1e+52'  
+SELECT * FROM tf WHERE f < '1e+54'  
+
+SELECT * FROM ti WHERE i = 1.0  
+SELECT * FROM ti WHERE i = '2'  
+SELECT * FROM ti WHERE i = '2.0'  
+SELECT * FROM ti WHERE i = '2.123'  
+SELECT * FROM ti WHERE i = 9223372036854775808 -- error: 'oversized integer: 9223372036854775808'  
+SELECT * FROM ti WHERE i = 'INF'  
+
+SELECT * FROM ti WHERE i > 1.0  
+SELECT * FROM ti WHERE i > '1'  
+SELECT * FROM ti WHERE i > '1.0'  
+SELECT * FROM ti WHERE i > '2.122'  
+SELECT * FROM ti WHERE i < 9223372036854775808 -- error: 'oversized integer: 9223372036854775808'  
+SELECT * FROM ti WHERE i < 'INF'  
+
+SELECT * FROM tc WHERE c = 1 -- - error: 'Type mismatch: can not convert INF to numeric'  
+SELECT * FROM tc WHERE c = 1.0 -- - error: 'Type mismatch: can not convert INF to numeric'  
+SELECT * FROM tc WHERE c = '1.5'  
+SELECT * FROM tc WHERE c = 1.5 -- - error: 'Type mismatch: can not convert INF to numeric'  
+SELECT * FROM tc WHERE c = 'INF'  
+
+SELECT * FROM tc WHERE c > 1 -- error: 'Type mismatch: can not convert INF to numeric'  
+SELECT * FROM tc WHERE c > '1'  
+SELECT * FROM tc WHERE c > '1.0'  
+SELECT * FROM tc WHERE c > '2.122'  
+SELECT * FROM tc WHERE c < 'INF'  
+
+SELECT * FROM tb WHERE b = 'abc' -- error: 'Type mismatch: can not convert abc to numeric'  
+SELECT * FROM tb WHERE b = 1 -- error: 'Type mismatch: can not convert abc to numeric'  
+SELECT b + '10' FROM tb -- error: 'Type mismatch: can not convert abc to numeric'  
+
+SELECT * FROM tf WHERE f IN (1, '2', '2.0', '2.123')  
+SELECT * FROM tf WHERE f BETWEEN 1 AND '2'  
+SELECT * FROM tf WHERE f BETWEEN '2.0' AND '2.123'  
+SELECT f + '10' FROM tf  
+
+SELECT * FROM ti WHERE i IN (1.0, '2', '2.0', '2.123', 9223372036854775808) -- error: 'oversized integer: 9223372036854775808'  
+SELECT * FROM ti WHERE i BETWEEN '2' AND '2.0'  
+SELECT * FROM ti WHERE i BETWEEN '2.0' AND '2.123'  
+SELECT i + '10' FROM ti  
+
+SELECT * FROM tc WHERE c IN (1, 1.0, '1.5', 1.5)  
+SELECT * FROM tc WHERE c BETWEEN 1 AND 1.5 -- error: 'Type mismatch: can not convert INF to numeric'  
+SELECT * FROM tc WHERE c BETWEEN '1' AND '1.5'  
+SELECT c + '10' FROM tc -- error: 'Type mismatch: can not convert INF to numeric'  
+SELECT c + 10 FROM tc -- error: 'Type mismatch: can not convert INF to numeric'  
+
+SELECT * FROM tf, ti WHERE f = i  
+SELECT * FROM tf, ti WHERE i = f  
+SELECT * FROM tf, tc WHERE f = c  
+SELECT * FROM tf, tc WHERE c = f -- error: 'Type mismatch: can not convert INF to numeric'  
+SELECT * FROM ti, tc WHERE i = c  
+SELECT * FROM ti, tc WHERE c = i -- error: 'Type mismatch: can not convert INF to numeric'  
+SELECT * FROM tc, tb WHERE c = b  
+
+SELECT * FROM tf WHERE f = CAST(1 AS FLOAT)  
+SELECT * FROM tf WHERE f = CAST('1' AS FLOAT)  
+SELECT * FROM tf, ti WHERE f = CAST(i AS FLOAT)  
+SELECT * FROM tc WHERE c = CAST('abc' AS BLOB)  
+
+SELECT * FROM tf WHERE 'INF' = 'INF'  
+SELECT * FROM tf WHERE 'INF' = '-INF'  
+SELECT * FROM tf WHERE 0 = -0  
+
+UPDATE tf SET f = 1  
+UPDATE tf SET f = '2'  
+UPDATE tf SET f = '2.0'  
+UPDATE tf SET f = '2.123'  
+UPDATE tf SET f = CAST(2 AS BLOB) -- error: 'Type mismatch: can not convert 2 to real'  
+UPDATE tf SET f = CAST(2.123 AS BLOB) -- error: 'Type mismatch: can not convert 2.123 to real'  
+UPDATE tf SET f = 9007199254740993  
+UPDATE tf SET f = '1e+52'  
+UPDATE tf SET f = '1e-52'  
+UPDATE tf SET f = 'INF' --  error: 'Type mismatch: can not convert INF to real'  
+
+UPDATE ti SET i = 1.0  
+UPDATE ti SET i = 1.9  
+UPDATE ti SET i = '2'  
+UPDATE ti SET i = '2.0'  
+UPDATE ti SET i = '2.123' -- error: 'Type mismatch: can not convert 2.123 to integer'  
+UPDATE ti SET i = CAST (2 AS BLOB)  
+UPDATE ti SET i = CAST (2.123 AS BLOB) -- error: 'Type mismatch: can not convert 2.123 to integer'  
+UPDATE ti SET i = 9223372036854775808 -- error: 'oversized integer: 9223372036854775808'  
+UPDATE ti SET i = 'INF' -- error: 'Type mismatch: can not convert INF to integer'  
+
+UPDATE tc SET c = 1  
+UPDATE tc SET c = 1.0  
+UPDATE tc SET c = 1.5  
+UPDATE tc SET c = '2.0'  
+UPDATE tc SET c = '2.123'  
+UPDATE tc SET c = CAST (2 AS BLOB) -- error: 'Tuple field 2 type does not match one required by operation: expected string'  
+UPDATE tc SET c = CAST (2.123 AS BLOB) -- error: 'Tuple field 2 type does not match one required by operation: expected string'  
+UPDATE tc SET c = 9223372036854775808 --  error: 'oversized integer: 9223372036854775808'  
