@@ -40,232 +40,303 @@ Assignment to INT from FLOAT takes place with truncation (1.9 -> 1).
 
 Queries which lead to raise of error are marked with corresponding error message.
 
-CREATE TABLE tf (id INT PRIMARY KEY NOT NULL, f FLOAT)
+CREATE TABLE tf (id INT PRIMARY KEY NOT NULL, f FLOAT)  
+CREATE TABLE tc (id INT PRIMARY KEY NOT NULL, c CHAR(20))  
+CREATE TABLE ti (id INT PRIMARY KEY NOT NULL, i INT)  
 
-CREATE TABLE tc (id INT PRIMARY KEY NOT NULL, c CHAR(20))
+INSERT INTO tf VALUES (1, 1)  
+INSERT INTO tf VALUES (2, '2')  
+INSERT INTO tf VALUES (3, '2.0')  
+INSERT INTO tf VALUES (4, '2.123')  
+INSERT INTO tf VALUES (5, CAST (2 AS BLOB)) -- A value with data type "INTEGER" cannot be CAST to type "BLOB".  
+INSERT INTO tf VALUES (6, CAST (2.123 AS BLOB)) -- A value with data type "DECIMAL" cannot be CAST to type "BLOB".  
+INSERT INTO tf VALUES (7, 9007199254740993)  
+INSERT INTO tf VALUES (8, '1e+52')  
+INSERT INTO tf VALUES (9, '1e-52')  
+INSERT INTO tf VALUES (10, '1e+520') -- Overflow occurred during numeric data type conversion.  
+INSERT INTO tf VALUES (11, '1e-520') -- Overflow occurred during numeric data type conversion.  
+INSERT INTO tf VALUES (12, INF) -- Overflow occurred during numeric data type conversion.  
+INSERT INTO tf VALUES (13, -INF) -- Overflow occurred during numeric data type conversion.  
 
-CREATE TABLE ti (id INT PRIMARY KEY NOT NULL, i INT)
+INSERT INTO ti VALUES (1, 1.0)  
+INSERT INTO ti VALUES (2, 1.5)  
+INSERT INTO ti VALUES (3, '2')  
+INSERT INTO ti VALUES (4, '2.0')  
+INSERT INTO ti VALUES (5, '2.123')  
+INSERT INTO ti VALUES (6, CAST (2 AS BLOB)) -- A value with data type "INTEGER" cannot be CAST to type "BLOB".  
+INSERT INTO ti VALUES (7, CAST (2.123 AS BLOB)) -- A value with data type "DECIMAL" cannot be CAST to type "BLOB".  
+INSERT INTO ti VALUES (8, 9223372036854775808) -- Overflow occurred during numeric data type conversion.  
+INSERT INTO ti VALUES (9, INF) -- Overflow occurred during numeric data type conversion.  
 
-CREATE TABLE tb (id INT PRIMARY KEY NOT NULL, b BLOB)
-
-INSERT INTO tf VALUES (1, 1)
-
-INSERT INTO tf VALUES (2, '2')
-
-INSERT INTO tf VALUES (3, '2.0')
-
-INSERT INTO tf VALUES (4, '2.123')
-
-INSERT INTO tf VALUES (5, CAST (2 AS BLOB)) -- A value with data type "INTEGER" cannot be CAST to type "BLOB".
-
-INSERT INTO tf VALUES (6, CAST (2.123 AS BLOB)) -- A value with data type "DECIMAL" cannot be CAST to type "BLOB".
-
-INSERT INTO tf VALUES (7, 9007199254740993)
-
-INSERT INTO tf VALUES (8, '1e+52')
-
-INSERT INTO tf VALUES (9, '1e-52')
-
-INSERT INTO tf VALUES (10, '1e+520') -- Overflow occurred during numeric data type conversion.
-
-INSERT INTO tf VALUES (11, '1e-520') -- Overflow occurred during numeric data type conversion.
-
-INSERT INTO tf VALUES (12, INF) -- Overflow occurred during numeric data type conversion.
-
-INSERT INTO tf VALUES (13, -INF) -- Overflow occurred during numeric data type conversion.
-
-INSERT INTO ti VALUES (1, 1.0)
-
-INSERT INTO ti VALUES (2, 1.5)
-
-INSERT INTO ti VALUES (3, '2')
-
-INSERT INTO ti VALUES (4, '2.0')
-
-INSERT INTO ti VALUES (5, '2.123')
-
-INSERT INTO ti VALUES (6, CAST (2 AS BLOB)) -- A value with data type "INTEGER" cannot be CAST to type "BLOB".
-
-INSERT INTO ti VALUES (7, CAST (2.123 AS BLOB)) -- A value with data type "DECIMAL" cannot be CAST to type "BLOB".
-
-INSERT INTO ti VALUES (8, 9223372036854775808) -- Overflow occurred during numeric data type conversion.
-
-INSERT INTO ti VALUES (9, INF) -- Overflow occurred during numeric data type conversion.
-
-INSERT INTO tc VALUES (1, 1)
-
-INSERT INTO tc VALUES (2, 1.0)
-
-INSERT INTO tc VALUES (3, 1.5)
-
-INSERT INTO tc VALUES (6, CAST (2 AS BLOB)) -- A value with data type "INTEGER" cannot be CAST to type "BLOB".
-
-INSERT INTO tc VALUES (7, CAST ('abc' AS BLOB)) --  A value is not compatible with the data type of its assignment target. Target name is "C"
-
-INSERT INTO tc VALUES (8, INF)
-
+INSERT INTO tc VALUES (1, 1)  
+INSERT INTO tc VALUES (2, 1.0)  
+INSERT INTO tc VALUES (3, 1.5)  
+INSERT INTO tc VALUES (6, CAST (2 AS BLOB)) -- A value with data type "INTEGER" cannot be CAST to type "BLOB".  
+INSERT INTO tc VALUES (7, CAST ('abc' AS BLOB)) --  A value is not compatible with the data type of its assignment target. Target name is "C"  
+INSERT INTO tc VALUES (8, INF)  
 INSERT INTO tc VALUES (9, 9223372036854775808)
 
-SELECT * FROM tf WHERE f = 1
+SELECT * FROM tf WHERE f = 1  
+SELECT * FROM tf WHERE f = '2'  
+SELECT * FROM tf WHERE f = '2.0'  
+SELECT * FROM tf WHERE f = '2.123'  
+SELECT * FROM tf WHERE f = '1e+52'+1  
+SELECT * FROM tf WHERE f = INF  
+SELECT * FROM tf WHERE f > 1  
+SELECT * FROM tf WHERE f > '1'  
+SELECT * FROM tf WHERE f > '1.0'  
+SELECT * FROM tf WHERE f > '2.122'  
+SELECT * FROM tf WHERE f < '1e+52'  
+SELECT * FROM tf WHERE f < '1e+54'  
 
-SELECT * FROM tf WHERE f = '2'
+SELECT * FROM ti WHERE i = 1.0  
+SELECT * FROM ti WHERE i = '2'  
+SELECT * FROM ti WHERE i = '2.0'  
+SELECT * FROM ti WHERE i = '2.123'  
+SELECT * FROM ti WHERE i = 9223372036854775808  
+SELECT * FROM ti WHERE i = INF  
+SELECT * FROM ti WHERE i > 1.0  
+SELECT * FROM ti WHERE i > '1'  
+SELECT * FROM ti WHERE i > '1.0'  
+SELECT * FROM ti WHERE i > '2.122'  
+SELECT * FROM ti WHERE i < 9223372036854775808  
+SELECT * FROM ti WHERE i < INF  
 
-SELECT * FROM tf WHERE f = '2.0'
+SELECT * FROM tc WHERE c = 1  
+SELECT * FROM tc WHERE c = 1.0  
+SELECT * FROM tc WHERE c = '1.5'  
+SELECT * FROM tc WHERE c = 1.5  
+SELECT * FROM tc WHERE c = INF  
+SELECT * FROM tc WHERE c > 1  
+SELECT * FROM tc WHERE c > '1'  
+SELECT * FROM tc WHERE c > '1.0'  
+SELECT * FROM tc WHERE c > '2.122'  
+SELECT * FROM tc WHERE c < INF  
 
-SELECT * FROM tf WHERE f = '2.123'
+SELECT * FROM tf WHERE f IN (1, '2', '2.0', '2.123')  
+SELECT * FROM tf WHERE f BETWEEN 1 AND '2'  
+SELECT * FROM tf WHERE f BETWEEN '2.0' AND '2.123'  
+SELECT f + '10' FROM tf  
 
-SELECT * FROM tf WHERE f = '1e+52'+1
+SELECT * FROM ti WHERE i IN (1.0, '2', '2.0', '2.123', 9223372036854775808)  
+SELECT * FROM ti WHERE i BETWEEN '2' AND '2.0'  
+SELECT * FROM ti WHERE i BETWEEN '2.0' AND '2.123'  
+SELECT i + '10' FROM ti  
 
-SELECT * FROM tf WHERE f = INF
+SELECT * FROM tc WHERE c IN (1, 1.0, '1.5', 1.5)  
+SELECT * FROM tc WHERE c BETWEEN 1 AND 1.5  
+SELECT * FROM tc WHERE c BETWEEN '1' AND '1.5'  
+SELECT c + '10' FROM tc  
+SELECT c + 10 FROM tc  
 
-SELECT * FROM tf WHERE f > 1
-
-SELECT * FROM tf WHERE f > '1'
-
-SELECT * FROM tf WHERE f > '1.0'
-
-SELECT * FROM tf WHERE f > '2.122'
-
-SELECT * FROM tf WHERE f < '1e+52'
-
-SELECT * FROM tf WHERE f < '1e+54'
-
-SELECT * FROM ti WHERE i = 1.0
-
-SELECT * FROM ti WHERE i = '2'
-
-SELECT * FROM ti WHERE i = '2.0'
-
-SELECT * FROM ti WHERE i = '2.123'
-
-SELECT * FROM ti WHERE i = 9223372036854775808
-
-SELECT * FROM ti WHERE i = INF
-
-SELECT * FROM ti WHERE i > 1.0
-
-SELECT * FROM ti WHERE i > '1'
-
-SELECT * FROM ti WHERE i > '1.0'
-
-SELECT * FROM ti WHERE i > '2.122'
-
-SELECT * FROM ti WHERE i < 9223372036854775808
-
-SELECT * FROM ti WHERE i < INF
-
-SELECT * FROM tc WHERE c = 1
-
-SELECT * FROM tc WHERE c = 1.0
-
-SELECT * FROM tc WHERE c = '1.5'
-
-SELECT * FROM tc WHERE c = 1.5
-
-SELECT * FROM tc WHERE c = INF
-
-SELECT * FROM tc WHERE c > 1
-
-SELECT * FROM tc WHERE c > '1'
-
-SELECT * FROM tc WHERE c > '1.0'
-
-SELECT * FROM tc WHERE c > '2.122'
-
-SELECT * FROM tc WHERE c < INF
-
-SELECT * FROM tf WHERE f IN (1, '2', '2.0', '2.123')
-
-SELECT * FROM tf WHERE f BETWEEN 1 AND '2'
-
-SELECT * FROM tf WHERE f BETWEEN '2.0' AND '2.123'
-
-SELECT f + '10' FROM tf
-
-SELECT * FROM ti WHERE i IN (1.0, '2', '2.0', '2.123', 9223372036854775808)
-
-SELECT * FROM ti WHERE i BETWEEN '2' AND '2.0'
-
-SELECT * FROM ti WHERE i BETWEEN '2.0' AND '2.123'
-
-SELECT i + '10' FROM ti
-
-SELECT * FROM tc WHERE c IN (1, 1.0, '1.5', 1.5)
-
-SELECT * FROM tc WHERE c BETWEEN 1 AND 1.5
-
-SELECT * FROM tc WHERE c BETWEEN '1' AND '1.5'
-
-SELECT c + '10' FROM tc
-
-SELECT c + 10 FROM tc
-
-SELECT * FROM tf, ti WHERE f = i
-
-SELECT * FROM tf, ti WHERE i = f
-
-SELECT * FROM tf, tc WHERE f = c
-
-SELECT * FROM tf, tc WHERE c = f
-
-SELECT * FROM ti, tc WHERE i = c
-
+SELECT * FROM tf, ti WHERE f = i  
+SELECT * FROM tf, ti WHERE i = f  
+SELECT * FROM tf, tc WHERE f = c  
+SELECT * FROM tf, tc WHERE c = f  
+SELECT * FROM ti, tc WHERE i = c  
 SELECT * FROM ti, tc WHERE c = i
 
-SELECT * FROM tf WHERE INF = INF
+SELECT * FROM tf WHERE INF = INF  
+SELECT * FROM tf WHERE INF = -INF  
+SELECT * FROM tf WHERE 0 = -0  
 
-SELECT * FROM tf WHERE INF = -INF
+UPDATE tf SET f = 1  
+UPDATE tf SET f = '2'  
+UPDATE tf SET f = '2.0'  
+UPDATE tf SET f = '2.123'  
+UPDATE tf SET f = CAST(2 AS BLOB) -- A value with data type "INTEGER" cannot be CAST to type "BLOB".  
+UPDATE tf SET f = CAST(2.123 AS BLOB) -- A value with data type "DECIMAL" cannot be CAST to type "BLOB".  
+UPDATE tf SET f = 9007199254740993  
+UPDATE tf SET f = '1e+52'  
+UPDATE tf SET f = '1e-52'  
+UPDATE tf SET f = INF -- Overflow occurred during numeric data type conversion.  
 
-SELECT * FROM tf WHERE 0 = -0
+UPDATE ti SET i = 1.0  
+UPDATE ti SET i = 1.9  
+UPDATE ti SET i = '2'  
+UPDATE ti SET i = '2.0'  
+UPDATE ti SET i = '2.123'  
+UPDATE ti SET i = CAST (2 AS BLOB) -- A value with data type "INTEGER" cannot be CAST to type "BLOB".  
+UPDATE ti SET i = CAST (2.123 AS BLOB) -- A value with data type "DECIMAL" cannot be CAST to type "BLOB".  
+UPDATE ti SET i = 9223372036854775808 -- Overflow occurred during numeric data type conversion.  
 
-UPDATE tf SET f = 1
+UPDATE tc SET c = 1  
+UPDATE tc SET c = 1.0  
+UPDATE tc SET c = 1.5  
+UPDATE tc SET c = '2.0'  
+UPDATE tc SET c = '2.123'  
+UPDATE tc SET c = CAST (2 AS BLOB) -- A value with data type "INTEGER" cannot be CAST to type "BLOB".  
+UPDATE tc SET c = CAST (2.123 AS BLOB) -- A value with data type "DECIMAL" cannot be CAST to type "BLOB".  
+UPDATE tc SET c = 9223372036854775808  
 
-UPDATE tf SET f = '2'
+# PostgreSQL (9.6)
 
-UPDATE tf SET f = '2.0'
+### Main features
 
-UPDATE tf SET f = '2.123'
+PostgreSQL lacks of traditional BLOB type. Instead, it has BYTEA type to represent binary strings.
 
-UPDATE tf SET f = CAST(2 AS BLOB) -- A value with data type "INTEGER" cannot be CAST to type "BLOB".
+INT and FLOAT are compatible with each other. VARCHAR and numeric types (INT and FLOAT) are parially compatible with each other: it is OK to assign float with string values; it is OK to assign int with some string values ('1.0' or '1.5' are not handled); it is not OK to compare numeric with string values.
 
-UPDATE tf SET f = CAST(2.123 AS BLOB) -- A value with data type "DECIMAL" cannot be CAST to type "BLOB".
+BLOB is not compatible with numeric types even if it is forced with CAST operator; BLOB can be assigned to VARCHAR, but can not be compared with it.
 
-UPDATE tf SET f = 9007199254740993
+Arithmetic operations are not allowed on string types.
 
-UPDATE tf SET f = '1e+52'
+By default floating point constants are represented as numeric data. Integer constants represented as INT, BIGINT or numeric depending on their size.
 
-UPDATE tf SET f = '1e-52'
+Floating point special values: 'INF' ('INFINITY'), '-INF' (INFINITY), 'NAN', -0
 
-UPDATE tf SET f = INF -- Overflow occurred during numeric data type conversion.
+INF is equal to INF, -0 is equal to 0.
 
-UPDATE ti SET i = 1.0
+Assignment to INT from FLOAT takes place with rounding (1.9 -> 2).
 
-UPDATE ti SET i = 1.9
+### Test results 
 
-UPDATE ti SET i = '2'
+Queries which lead to raise of error are marked with corresponding error message.
 
-UPDATE ti SET i = '2.0'
+CREATE TABLE tf (id INT PRIMARY KEY NOT NULL, f FLOAT)  
+CREATE TABLE tc (id INT PRIMARY KEY NOT NULL, c CHAR(20))  
+CREATE TABLE ti (id INT PRIMARY KEY NOT NULL, i INT)  
+CREATE TABLE tb (id INT PRIMARY KEY NOT NULL, b BYTEA)  
 
-UPDATE ti SET i = '2.123'
+INSERT INTO tf VALUES (1, 1)  
+INSERT INTO tf VALUES (2, '2')  
+INSERT INTO tf VALUES (3, '2.0')  
+INSERT INTO tf VALUES (4, '2.123')  
+INSERT INTO tf VALUES (5, CAST (2 AS BYTEA)) -- cannot cast type integer to bytea  
+INSERT INTO tf VALUES (6, CAST (2.123 AS BYTEA)) -- cannot cast type numeric to bytea  
+INSERT INTO tf VALUES (7, 9007199254740993)  
+INSERT INTO tf VALUES (8, '1e+52')  
+INSERT INTO tf VALUES (9, '1e-52')  
+INSERT INTO tf VALUES (10, '1e+520') -- "1e+520" is out of range for type double precision  
+INSERT INTO tf VALUES (11, '1e-520') -- "1e-520" is out of range for type double precision  
+INSERT INTO tf VALUES (12, 'INF')  
+INSERT INTO tf VALUES (13, '-INF')
 
-UPDATE ti SET i = CAST (2 AS BLOB) -- A value with data type "INTEGER" cannot be CAST to type "BLOB".
+INSERT INTO ti VALUES (1, 1.0)  
+INSERT INTO ti VALUES (2, 1.5)  
+INSERT INTO ti VALUES (3, '2')  
+INSERT INTO ti VALUES (4, '2.0') -- invalid input syntax for integer: "2.0"  
+INSERT INTO ti VALUES (5, '2.123') -- invalid input syntax for integer: "2.123"  
+INSERT INTO ti VALUES (6, CAST (2 AS BYTEA)) -- cannot cast type integer to bytea  
+INSERT INTO ti VALUES (7, CAST (2.123 AS BYTEA)) -- cannot cast type numeric to bytea  
+INSERT INTO ti VALUES (8, 9223372036854775808) -- integer out of range  
+INSERT INTO ti VALUES (9, 'INF') -- invalid input syntax for integer: "INF"  
 
-UPDATE ti SET i = CAST (2.123 AS BLOB) -- A value with data type "DECIMAL" cannot be CAST to type "BLOB".
+INSERT INTO tc VALUES (1, 1)  
+INSERT INTO tc VALUES (2, 1.0)  
+INSERT INTO tc VALUES (3, 1.5)  
+INSERT INTO tc VALUES (6, CAST (2 AS BYTEA)) -- cannot cast type integer to bytea  
+INSERT INTO tc VALUES (7, CAST ('abc' AS BYTEA))  
+INSERT INTO tc VALUES (8, 'INF')  
+INSERT INTO tc VALUES (9, 9223372036854775808)  
 
-UPDATE ti SET i = 9223372036854775808 -- Overflow occurred during numeric data type conversion.
+INSERT INTO tb VALUES (1, 'abc')  
+INSERT INTO tb VALUES (2, '1')  
+INSERT INTO tb VALUES (3, 1.0) -- column "b" is of type bytea but expression is of type numeric  
+INSERT INTO tb VALUES (4, 1) -- column "b" is of type bytea but expression is of type integer  
 
-UPDATE tc SET c = 1
+SELECT * FROM tf WHERE f = 1  
+SELECT * FROM tf WHERE f = '2'  
+SELECT * FROM tf WHERE f = '2.0'  
+SELECT * FROM tf WHERE f = '2.123'  
+SELECT * FROM tf WHERE f = '1e+52'+1  
+SELECT * FROM tf WHERE f = INF  
 
-UPDATE tc SET c = 1.0
+SELECT * FROM tf WHERE f > 1  
+SELECT * FROM tf WHERE f > '1'  
+SELECT * FROM tf WHERE f > '1.0'  
+SELECT * FROM tf WHERE f > '2.122'  
+SELECT * FROM tf WHERE f < 1e+52  
+SELECT * FROM tf WHERE f < 1e+54  
 
-UPDATE tc SET c = 1.5
+SELECT * FROM ti WHERE i = 1.0  
+SELECT * FROM ti WHERE i = '2'  
+SELECT * FROM ti WHERE i = '2.0' -- invalid input syntax for integer: "2.0"  
+SELECT * FROM ti WHERE i = '2.123' -- invalid input syntax for integer: "2.123"  
+SELECT * FROM ti WHERE i = 2.122  
+SELECT * FROM ti WHERE i = 9223372036854775808  
+SELECT * FROM ti WHERE i = 'INF' -- invalid input syntax for integer: "INF"  
 
-UPDATE tc SET c = '2.0'
+SELECT * FROM ti WHERE i > 1.0  
+SELECT * FROM ti WHERE i > '1'  
+SELECT * FROM ti WHERE i > '1.0' -- invalid input syntax for integer: "1.0"  
+SELECT * FROM ti WHERE i > '2.122' -- invalid input syntax for integer: "2.122"  
+SELECT * FROM ti WHERE i > 2.122  
+SELECT * FROM ti WHERE i < 9223372036854775808  
+SELECT * FROM ti WHERE i < 'INF' -- invalid input syntax for integer: "INF"  
 
-UPDATE tc SET c = '2.123'
+SELECT * FROM tc WHERE c = 1 -- operator does not exist: character = integer  
+SELECT * FROM tc WHERE c = 1.0 -- operator does not exist: character = numeric  
+SELECT * FROM tc WHERE c = 1.5 -- operator does not exist: character = numeric  
+SELECT * FROM tc WHERE c = '1.5'  
+SELECT * FROM tc WHERE c = 'INF'  
 
-UPDATE tc SET c = CAST (2 AS BLOB) -- A value with data type "INTEGER" cannot be CAST to type "BLOB".
+SELECT * FROM tc WHERE c > 1 -- operator does not exist: character > integer  
+SELECT * FROM tc WHERE c > '1'  
+SELECT * FROM tc WHERE c > '1.0'  
+SELECT * FROM tc WHERE c > '2.122'  
+SELECT * FROM tc WHERE c < 'INF'  
 
-UPDATE tc SET c = CAST (2.123 AS BLOB) -- A value with data type "DECIMAL" cannot be CAST to type "BLOB".
+SELECT * FROM tb WHERE b = 'abc'  
+SELECT * FROM tb WHERE b = 1 -- operator does not exist: bytea = integer  
+SELECT b + '10' FROM tb -- operator does not exist: bytea + unknown  
 
-UPDATE tc SET c = 9223372036854775808
+SELECT * FROM tf WHERE f IN (1, '2', '2.0', '2.123')  
+SELECT * FROM tf WHERE f BETWEEN 1 AND '2'  
+SELECT * FROM tf WHERE f BETWEEN '2.0' AND '2.123'  
+SELECT f + '10' FROM tf  
+
+SELECT * FROM ti WHERE i IN (1.0, '2', '2.0', '2.123', 9223372036854775808)  
+SELECT * FROM ti WHERE i BETWEEN '2' AND '2.0' -- invalid input syntax for integer: "2.0"  
+SELECT * FROM ti WHERE i BETWEEN '2.0' AND '2.123' -- invalid input syntax for integer: "2.0"  
+SELECT i + '10' FROM ti  
+
+SELECT * FROM tc WHERE c IN (1, 1.0, '1.5', 1.5) -- operator does not exist: character = integer  
+SELECT * FROM tc WHERE c BETWEEN 1 AND 1.5 -- operator does not exist: character >= integer  
+SELECT * FROM tc WHERE c BETWEEN '1' AND '1.5'  
+SELECT c + '10' FROM tc -- operator does not exist: character + unknown  
+SELECT c + 10 FROM tc -- operator does not exist: character + integer  
+
+SELECT * FROM tf, ti WHERE f = i  
+SELECT * FROM tf, ti WHERE i = f  
+SELECT * FROM tf, tc WHERE f = c -- operator does not exist: double precision = character  
+SELECT * FROM tf, tc WHERE c = f -- operator does not exist: character = double precision  
+SELECT * FROM ti, tc WHERE i = c -- operator does not exist: integer = character  
+SELECT * FROM ti, tc WHERE c = i -- operator does not exist: character = integer  
+SELECT * FROM tc, tb WHERE c = b -- operator does not exist: character = bytea  
+
+SELECT * FROM tf WHERE f = CAST(1 AS FLOAT)  
+SELECT * FROM tf WHERE f = CAST('1' AS FLOAT)  
+SELECT * FROM tf, ti WHERE f = CAST(i AS FLOAT)  
+SELECT * FROM tc WHERE c = CAST('abc' AS BYTEA) -- operator does not exist: character = bytea  
+
+SELECT * FROM tf WHERE 'INF' = 'INF'  
+SELECT * FROM tf WHERE 'INF = '-INF'  
+SELECT * FROM tf WHERE 0 = -0  
+
+UPDATE tf SET f = 1  
+UPDATE tf SET f = '2'  
+UPDATE tf SET f = '2.0'  
+UPDATE tf SET f = '2.123'  
+UPDATE tf SET f = CAST(2 AS BLOB) -- cannot cast type integer to bytea  
+UPDATE tf SET f = CAST(2.123 AS BLOB) -- cannot cast type numeric to bytea  
+UPDATE tf SET f = 9007199254740993  
+UPDATE tf SET f = '1e+52'  
+UPDATE tf SET f = '1e-52'  
+UPDATE tf SET f = 'INF'  
+
+UPDATE ti SET i = 1.0  
+UPDATE ti SET i = 1.9  
+UPDATE ti SET i = '2'  
+UPDATE ti SET i = '2.0' -- invalid input syntax for integer: "2.0"  
+UPDATE ti SET i = '2.123' -- invalid input syntax for integer: "2.123"  
+UPDATE ti SET i = 9223372036854775808 -- integer out of range  
+UPDATE ti SET i = INF -- invalid input syntax for integer: "INF"  
+
+UPDATE tc SET c = 1  
+UPDATE tc SET c = 1.0  
+UPDATE tc SET c = 1.5  
+UPDATE tc SET с = '2.0'  
+UPDATE tc SET c = '2.123'  
+UPDATE tc SET c = CAST ('abc' AS BYTEA)  
+UPDATE tc SET c = 9223372036854775808  
