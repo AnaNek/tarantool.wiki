@@ -494,6 +494,52 @@ UPDATE tc SET c = CAST (2 AS BLOB) -- error: 'Tuple field 2 type does not match 
 UPDATE tc SET c = CAST (2.123 AS BLOB) -- error: 'Tuple field 2 type does not match one required by operation: expected string'  
 UPDATE tc SET c = 9223372036854775808 --  error: 'oversized integer: 9223372036854775808' 
 
+### Errors analysis:
+
+Strings and BLOBs are comparable and implicitly casted to each other.
+
+INSERT INTO tf VALUES (5, CAST (2 AS BLOB)) -- error: 'Type mismatch: can not convert 2 to real'
+
+This diagnostic error message may seem quite strange. However, 2 is of type BLOB after cast, and BLOB can not be converted to real.
+So, in fact error is OK here.
+
+INSERT INTO tf VALUES (12, 'INF') -- error: 'Type mismatch: can not convert INF to real'
+
+Tarantool interpets 'INF' not as special literal meaning INFINITY, but threats as a simple string.
+
+INSERT INTO ti VALUES (5, '2.123') -- error: 'Type mismatch: can not convert 2.123 to integer'
+
+This behaviour is quite similar to Oracle one (but Oracle also doesn't allow '2.0').
+
+INSERT INTO tc VALUES (6, CAST (2 AS BLOB)) -- error: 'Tuple field 2 type does not match one required by operation: expected string'
+
+It is the same error as in first case, but diagnostic message is different. Should be fixed.
+
+SELECT * FROM ti WHERE i = 9223372036854775808 -- error: 'oversized integer: 9223372036854775808'
+
+This error is OK, at least now (until numeric type is not implemented). Other DBs don't throw this error since they feature numeric type(s) and can fit numbers > int64.
+
+SELECT * FROM ti WHERE i < 'INF'
+
+At least seems strange since during assignment 'INF' can not be converted.
+
+SELECT * FROM tc WHERE c = 1 -- - error: 'Type mismatch: can not convert INF to numeric'
+
+The problem is that TC table contains values which can not be converted to numeric. The same behaviour demonstrates DB2 with error "Invalid character found in a character string argument of the function "DECFLOAT"" and Oracle with simple error "invalid number".
+
+SELECT * FROM tf, tc WHERE f = c
+SELECT * FROM tf, tc WHERE c = f -- error: 'Type mismatch: can not convert INF to numeric'
+SELECT * FROM ti, tc WHERE i = c
+SELECT * FROM ti, tc WHERE c = i -- error: 'Type mismatch: can not convert INF to numeric'
+
+Resulting type of comparison depends on the LHS. This is not OK I guess.
+
+UPDATE tc SET c = 9223372036854775808 -- error: 'oversized integer: 9223372036854775808'
+UPDATE tf SET f = 9223372036854775808 -- error: 'oversized integer: 9223372036854775808'
+
+These errors can be fixed: in the first case we simply shouldn't convert input string to int at all;
+in the second case we can store it as float avoiding intermediate storage in int.
+
 # Oracle Database 11g Express Edition
 
 ### Features
