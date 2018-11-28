@@ -551,6 +551,20 @@ A zero divided by zero results in NaN;
 A positive number divided by zero results in inf;  
 A negative number divided by zero results in -inf.  
 
+List of compatible types:
+https://docs.oracle.com/cd/B19306_01/server.102/b14200/functions016.htm
+
+List of implicitly convertible types:
+https://docs.oracle.com/cd/B19306_01/server.102/b14200/sql_elements002.htm#i163326
+
+The same as in PostgreSQL and DB2, BLOB can not be converted to any other type.
+
+Arithmetic operations are allowed on string types.
+
+Assignment to INT from FLOAT takes place with rounding (1.9 -> 2).
+
+By default floating point constants are represented as numeric; integers > int64 are allowed.
+
 ### Test results
 
 CREATE TABLE tf (id INT PRIMARY KEY NOT NULL, f FLOAT)  
