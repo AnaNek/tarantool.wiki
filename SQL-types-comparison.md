@@ -2,7 +2,7 @@ This page contains comparison of types behaviour demonstrated by DB2, PostgreSQL
 
 Tests may slightly differ from one DB to another.
 
-Main features are shown in separate table.
+Main features are shown in a separate table.
 
 # DB2
 
