@@ -2,7 +2,13 @@ This page contains comparison of types behaviour demonstrated by DB2, PostgreSQL
 
 Tests may slightly differ from one DB to another.
 
-Main features are shown in a separate table.
+Main features are shown in a separate table:
+
+![](https://pp.userapi.com/c846018/v846018264/141b3b/64gZ1Q06pow.jpg)
+
+\*  
+SELECT c + 10 FROM tc -- is not OK: operator does not exist: character + integer  
+SELECT i + '10' FROM ti -- is OK.
 
 # DB2
 
