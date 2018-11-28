@@ -521,7 +521,7 @@ Tarantool interpets 'INF' not as special literal meaning INFINITY, but threats a
 
 INSERT INTO ti VALUES (5, '2.123') -- error: 'Type mismatch: can not convert 2.123 to integer'
 
-This behaviour is quite similar to Oracle one (but Oracle also doesn't allow '2.0').
+This behaviour is quite similar to Oracle and PostgreSQL ones (but they also don't allow '2.0').
 
 INSERT INTO tc VALUES (6, CAST (2 AS BLOB)) -- error: 'Tuple field 2 type does not match one required by operation: expected string'
 
