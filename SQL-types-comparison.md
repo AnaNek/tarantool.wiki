@@ -527,15 +527,15 @@ SELECT * FROM tc WHERE c = 1 -- - error: 'Type mismatch: can not convert INF to 
 
 The problem is that TC table contains values which can not be converted to numeric. The same behaviour demonstrates DB2 with error "Invalid character found in a character string argument of the function "DECFLOAT"" and Oracle with simple error "invalid number".
 
-SELECT * FROM tf, tc WHERE f = c
-SELECT * FROM tf, tc WHERE c = f -- error: 'Type mismatch: can not convert INF to numeric'
-SELECT * FROM ti, tc WHERE i = c
-SELECT * FROM ti, tc WHERE c = i -- error: 'Type mismatch: can not convert INF to numeric'
+SELECT * FROM tf, tc WHERE f = c  
+SELECT * FROM tf, tc WHERE c = f -- error: 'Type mismatch: can not convert INF to numeric'  
+SELECT * FROM ti, tc WHERE i = c  
+SELECT * FROM ti, tc WHERE c = i -- error: 'Type mismatch: can not convert INF to numeric'  
 
 Resulting type of comparison depends on the LHS. This is not OK I guess.
 
-UPDATE tc SET c = 9223372036854775808 -- error: 'oversized integer: 9223372036854775808'
-UPDATE tf SET f = 9223372036854775808 -- error: 'oversized integer: 9223372036854775808'
+UPDATE tc SET c = 9223372036854775808 -- error: 'oversized integer: 9223372036854775808'  
+UPDATE tf SET f = 9223372036854775808 -- error: 'oversized integer: 9223372036854775808'  
 
 These errors can be fixed: in the first case we simply shouldn't convert input string to int at all;
 in the second case we can store it as float avoiding intermediate storage in int.
