@@ -32,7 +32,7 @@ Non-floating point special values: -SNaN, SNaN
 
 -NaN < -SNaN < -INF < -0 < 0 < INF < SNaN < NaN
 
-INF is equal to INF, -0 is equal to 0.
+INF is equal to INF.
 
 Assignment to INT from FLOAT takes place with truncation (1.9 -> 1).
 
