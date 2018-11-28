@@ -343,12 +343,6 @@ UPDATE tc SET c = 9223372036854775808
 
 # Tarantool (current state of 2.1)
 
-### Features
-
-Floating point constants:
-
-SELECT * FROM tf WHERE f = 'INF' -- Result is empty set despite the fact that f contains INF.  
-
 ### Test results 
 
 CREATE TABLE tf (id INT PRIMARY KEY NOT NULL, f FLOAT)  
@@ -498,4 +492,153 @@ UPDATE tc SET c = '2.0'
 UPDATE tc SET c = '2.123'  
 UPDATE tc SET c = CAST (2 AS BLOB) -- error: 'Tuple field 2 type does not match one required by operation: expected string'  
 UPDATE tc SET c = CAST (2.123 AS BLOB) -- error: 'Tuple field 2 type does not match one required by operation: expected string'  
-UPDATE tc SET c = 9223372036854775808 --  error: 'oversized integer: 9223372036854775808'  
+UPDATE tc SET c = 9223372036854775808 --  error: 'oversized integer: 9223372036854775808' 
+
+# Oracle Database 11g Express Edition
+
+### Features
+
+Floating point special values:
+https://docs.oracle.com/cd/E37483_01/server.751/es_eql/src/ceql_literals_nan.html
+
+A zero divided by zero results in NaN;  
+A positive number divided by zero results in inf;  
+A negative number divided by zero results in -inf.  
+
+### Test results
+
+CREATE TABLE tf (id INT PRIMARY KEY NOT NULL, f FLOAT)  
+CREATE TABLE tc (id INT PRIMARY KEY NOT NULL, c CHAR(20))  
+CREATE TABLE ti (id INT PRIMARY KEY NOT NULL, i INT)  
+CREATE TABLE tb (id INT PRIMARY KEY NOT NULL, b BLOB)  
+
+INSERT INTO tf VALUES (1, 1)  
+INSERT INTO tf VALUES (2, '2')  
+INSERT INTO tf VALUES (3, '2.0') -- invalid number  
+INSERT INTO tf VALUES (4, '2.123') -- invalid number  
+INSERT INTO tf VALUES (5, CAST (2 AS BLOB)) -- inconsistent datatypes: expected - got BLOB  
+INSERT INTO tf VALUES (6, CAST (2.123 AS BLOB)) -- inconsistent datatypes: expected - got BLOB  
+INSERT INTO tf VALUES (7, 9007199254740993) -- numeric overflow  
+INSERT INTO tf VALUES (8, '1e+52')  
+INSERT INTO tf VALUES (9, '1e-52')  
+INSERT INTO tf VALUES (10, '1e+520') -- numeric overflow  
+INSERT INTO tf VALUES (11, '1e-520')  
+INSERT INTO tf VALUES (12, 'INF') -- invalid number  
+INSERT INTO tf VALUES (13, '-INF') -- invalid number  
+
+INSERT INTO ti VALUES (1, 1.0)  
+INSERT INTO ti VALUES (2, 1.5)  
+INSERT INTO ti VALUES (3, '2')  
+INSERT INTO ti VALUES (4, '2.0') -- invalid number  
+INSERT INTO ti VALUES (5, '2.123') -- invalid number  
+INSERT INTO ti VALUES (6, CAST (2 AS BLOB)) -- inconsistent datatypes: expected - got BLOB  
+INSERT INTO ti VALUES (7, CAST (2.123 AS BLOB)) -- inconsistent datatypes: expected - got BLOB  
+INSERT INTO ti VALUES (8, 9223372036854775808)  
+
+INSERT INTO tc VALUES (1, 1)  
+INSERT INTO tc VALUES (2, 1.0)  
+INSERT INTO tc VALUES (3, 1.5)  
+INSERT INTO tc VALUES (6, CAST (2 AS BLOB)) -- inconsistent datatypes: expected - got BLOB  
+INSERT INTO tc VALUES (7, CAST ('abc' AS BLOB)) -- inconsistent datatypes: expected - got BLOB  
+INSERT INTO tc VALUES (8, 'inf')  
+INSERT INTO tc VALUES (9, 9223372036854775808)  
+
+INSERT INTO tb VALUES (1, 'abc')  
+INSERT INTO tb VALUES (2, '1')  
+INSERT INTO tb VALUES (3, 1.0) -- inconsistent datatypes: expected BLOB got NUMBER  
+INSERT INTO tb VALUES (4, 1) -- inconsistent datatypes: expected BLOB got NUMBER  
+
+SELECT * FROM tf WHERE f = 1  
+SELECT * FROM tf WHERE f = '2'  
+SELECT * FROM tf WHERE f = '2.0' -- invalid number  
+SELECT * FROM tf WHERE f = '2.123' -- invalid number  
+SELECT * FROM tf WHERE f = '1e+52'+1  
+SELECT * FROM tf WHERE f = 'inf'-- invalid number  
+
+SELECT * FROM tf WHERE f > 1  
+SELECT * FROM tf WHERE f > '1'  
+SELECT * FROM tf WHERE f > '1.0' -- invalid number  
+SELECT * FROM tf WHERE f > '2.122' -- invalid number  
+SELECT * FROM tf WHERE f < '1e+52'  
+SELECT * FROM tf WHERE f < '1e+54'  
+
+SELECT * FROM ti WHERE i = 1.0  
+SELECT * FROM ti WHERE i = '2'  
+SELECT * FROM ti WHERE i = '2.0' -- invalid number  
+SELECT * FROM ti WHERE i = '2.123' -- invalid number  
+SELECT * FROM ti WHERE i = 9223372036854775808  
+SELECT * FROM ti WHERE i = 'inf' -- invalid number  
+
+SELECT * FROM ti WHERE i > 1.0  
+SELECT * FROM ti WHERE i > '1'  
+SELECT * FROM ti WHERE i > '1.0' -- invalid number  
+SELECT * FROM ti WHERE i > '2.122' -- invalid number  
+SELECT * FROM ti WHERE i < 9223372036854775808  
+SELECT * FROM ti WHERE i < 'inf' -- invalid number  
+
+SELECT * FROM tc WHERE c = 1  
+SELECT * FROM tc WHERE c = 1.0  
+SELECT * FROM tc WHERE c = '1.5'  
+SELECT * FROM tc WHERE c = 1.5  
+
+SELECT * FROM tc WHERE c > 1  
+SELECT * FROM tc WHERE c > '1'  
+SELECT * FROM tc WHERE c > '1.0'  
+SELECT * FROM tc WHERE c > '2.122'  
+
+SELECT * FROM tb WHERE b = 'abc' -- inconsistent datatypes: expected - got BLOB  
+SELECT * FROM tb WHERE b = 1 -- inconsistent datatypes: expected - got BLOB  
+SELECT b + '10' FROM tb -- inconsistent datatypes: expected NUMBER got BLOB  
+
+SELECT * FROM tf WHERE f IN (1, '2', '2.0', '2.123') -- invalid number  
+SELECT * FROM tf WHERE f BETWEEN 1 AND '2'  
+SELECT * FROM tf WHERE f BETWEEN '2.0' AND '2.123' -- invalid number  
+SELECT f + '10' FROM tf  
+
+SELECT * FROM ti WHERE i IN (1.0, '2', '2.0', '2.123', 9223372036854775808) -- invalid number  
+SELECT * FROM ti WHERE i BETWEEN '2' AND '2.0' -- invalid number  
+SELECT * FROM ti WHERE i BETWEEN '2.0' AND '2.123' -- invalid number  
+SELECT i + '10' FROM ti  
+
+SELECT * FROM tc WHERE c IN (1, 1.0, '1.5', 1.5)  
+SELECT * FROM tc WHERE c BETWEEN 1 AND 1.5  
+SELECT * FROM tc WHERE c BETWEEN '1' AND '1.5'  
+SELECT c + '10' FROM tc  
+SELECT c + 10 FROM tc  
+
+SELECT * FROM tf, ti WHERE f = i  
+SELECT * FROM tf, ti WHERE i = f  
+SELECT * FROM tf, tc WHERE f = c  
+SELECT * FROM tf, tc WHERE c = f  
+SELECT * FROM ti, tc WHERE i = c  
+SELECT * FROM ti, tc WHERE c = i  
+
+SELECT * FROM tf WHERE f = CAST(1 AS FLOAT)  
+SELECT * FROM tf WHERE f = CAST('1' AS FLOAT)  
+SELECT * FROM tf, ti WHERE f = CAST(i AS FLOAT)  
+
+UPDATE tf SET f = 1  
+UPDATE tf SET f = '2'  
+UPDATE tf SET f = '2.0' -- invalid number  
+UPDATE tf SET f = '2.123' -- invalid number  
+UPDATE tf SET f = CAST(2 AS BLOB) -- inconsistent datatypes: expected - got BLOB  
+UPDATE tf SET f = CAST(2.123 AS BLOB) -- inconsistent datatypes: expected - got BLOB  
+UPDATE tf SET f = 9007199254740993  
+UPDATE tf SET f = '1e+52'  
+UPDATE tf SET f = '1e-52'  
+
+UPDATE ti SET i = 1.0  
+UPDATE ti SET i = 1.9  
+UPDATE ti SET i = '2'  
+UPDATE ti SET i = '2.0' -- invalid number  
+UPDATE ti SET i = '2.123' -- invalid number  
+UPDATE ti SET i = 9223372036854775808  
+
+UPDATE tc SET c = 1  
+UPDATE tc SET c = 1.0  
+UPDATE tc SET c = 1.5  
+UPDATE tc SET c = '2.0'  
+UPDATE tc SET c = '2.123'  
+UPDATE tc SET c = CAST ('abc' AS BLOB) -- inconsistent datatypes: expected - got BLOB  
+UPDATE tc SET c = CAST (2.123 AS BLOB) -- inconsistent datatypes: expected - got BLOB  
+UPDATE tc SET c = 9223372036854775808   
