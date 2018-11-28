@@ -1,3 +1,9 @@
+This page contains comparison of types behaviour demonstrated by DB2, PostgreSQL, Tarantool and Oracle.
+
+Tests may slightly differ from one DB to another.
+
+Main features are shown in separate table.
+
 # DB2
 
 ### Main features
