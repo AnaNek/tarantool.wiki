@@ -39,7 +39,7 @@ We want to split testcases to an independent functions of files and replace comp
 |`box/blackhole.test.lua`  | TAP13
 |`box/call.test.lua`       | TAP13
 |`box/cfg.test.lua`        | TAP13
-|`box/ddl.test.lua`        |               | https://github.com/tarantool/tarantool/tree/avtikhon/divide_tests | @avtikhon |
+|`box/ddl.test.lua`        | on review | https://github.com/tarantool/tarantool/tree/avtikhon/divide_tests | @avtikhon |
 |`box/errinj_index.test.lua`| TAP13?
 |`box/errinj.test.lua`      | TAP13
 |`box/func_reload.test.lua` | TAP13, easy
@@ -60,7 +60,7 @@ We want to split testcases to an independent functions of files and replace comp
 |`box/leak.test.lua`
 |`box/lua.test.lua`
 |`box/misc.test.lua`
-|`box/net.box.test.lua`
+|`box/net.box.test.lua` | editing | https://github.com/tarantool/tarantool/tree/avtikhon/divide_tests | @avtikhon |
 |`box/net_msg_max.test.lua`
 |`box/on_replace.test.lua`
 |`box/on_schema_init.lua`
