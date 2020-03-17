@@ -4,6 +4,8 @@ We have a set of regression tests which are difficult to maintain. There are two
 
 We want to split testcases to an independent functions of files and replace comparing of actual output with reference output by asserts in code. Table below contains our backlog with such regerssion tests and status of updating them.
 
+Tests marked with **bold** have first priority.
+
 ### app
 
 | Test                     | Comment       | Status  | Owner   |
