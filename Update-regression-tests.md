@@ -18,7 +18,7 @@ We want to split testcases to an independent functions of files and replace comp
 |`app/loaders.test.lua`    |
 |`app/msgpack.test.lua`    | TAP13, easy
 |`app/pack.test.lua`       | TAP13, easy
-|`app/socket.test.lua`     | TAP13, not easy
+|**`app/socket.test.lua`** | TAP13, not easy
 |`app/uuid.test.lua`       | TAP13, easy
 
 ### box
@@ -60,13 +60,11 @@ We want to split testcases to an independent functions of files and replace comp
 |`box/leak.test.lua`
 |`box/lua.test.lua`
 |`box/misc.test.lua`
-|`box/net.box.test.lua` | editing | https://github.com/tarantool/tarantool/tree/avtikhon/divide_tests | @avtikhon |
+|**`box/net.box.test.lua`** | editing | https://github.com/tarantool/tarantool/tree/avtikhon/divide_tests | @avtikhon |
 |`box/net_msg_max.test.lua`
 |`box/on_replace.test.lua`
-|`box/on_schema_init.lua`
 |`box/on_shutdown.test.lua`
 |`box/protocol.test.lua`
-|`box/proxy.lua`
 |`box/push.test.lua`
 |`box/reconfigure.test.lua`
 |`box/role.test.lua`
@@ -80,8 +78,6 @@ We want to split testcases to an independent functions of files and replace comp
 
 | Test                     | Comment       | Status  | Owner   |
 | ------------------------ |:-------------:| -------:| -------:|
-|`engine/box.lua` |
-|`engine/conflict.lua` |
 |`engine/conflict.test.lua` |
 |`engine/crossjoin.test.lua` |
 |`engine/ddl.test.lua` |
@@ -129,104 +125,52 @@ We want to split testcases to an independent functions of files and replace comp
 
 | Test                     | Comment       | Status  | Owner   |
 | ------------------------ |:-------------:| -------:| -------:|
-|`replication/anon1.lua` |
-|`replication/anon2.lua` |
-|`replication/anon.lua` |
-|`replication/anon.test.lua` |
-|`replication/autobootstrap1.lua` |
-|`replication/autobootstrap2.lua` |
-|`replication/autobootstrap3.lua` |
-|`replication/autobootstrap_guest1.lua` |
-|`replication/autobootstrap_guest2.lua` |
-|`replication/autobootstrap_guest3.lua` |
-|`replication/autobootstrap_guest.lua` |
-|`replication/autobootstrap_guest.test.lua` |
-|`replication/autobootstrap.lua` |
-|`replication/autobootstrap.test.lua` |
-|`replication/before_replace.test.lua` |
-|`replication/bootstrap_leader.test.lua` |
-|`replication/box_set_replication_stress.test.lua` |
-|`replication/catch.test.lua` |
-|`replication/consistent.test.lua` |
-|`replication/ddl1.lua` |
-|`replication/ddl2.lua` |
-|`replication/ddl3.lua` |
-|`replication/ddl4.lua` |
-|`replication/ddl.lua` |
-|`replication/ddl.test.lua` |
-|`replication/er_load1.lua` |
-|`replication/er_load2.lua` |
-|`replication/er_load.lua` |
-|`replication/errinj.test.lua` |
-|`replication/force_recovery.test.lua` |
-|`replication/gc_no_space.test.lua` |
-|`replication/gc.test.lua` |
-|`replication/gh-4402-info-errno.test.lua` |
-|`replication/gh-4605-empty-password.test.lua` |
-|`replication/gh-4606-admin-creds.test.lua` |
-|`replication/gh-4729-netbox-group-id.test.lua` |
-|`replication/gh-4739-vclock-assert.test.lua` |
-|`replication/hot_standby.lua` |                                                                                                                    
-|`replication/hot_standby.test.lua` |
-|`replication/join_vclock.test.lua` |
-|`replication/join_without_snap.test.lua` |
-|`replication/local_spaces.test.lua` |
-|`replication/long_row_timeout.test.lua` |
-|`replication/master1.lua` |
-|`replication/master.lua` |
-|`replication/master_quorum1.lua` |
-|`replication/master_quorum2.lua` |
-|`replication/master_quorum.lua` |
-|`replication/misc.test.lua` |
-|`replication/once.test.lua` |
-|`replication/on_replace1.lua` |
-|`replication/on_replace2.lua` |
-|`replication/on_replace.lua` |
-|`replication/on_replace.test.lua` |
-|`replication/on_schema_init.test.lua` |
-|`replication/prune.test.lua` |
-|`replication/quorum1.lua` |
-|`replication/quorum2.lua` |
-|`replication/quorum3.lua` |
-|`replication/quorum.lua` |
-|`replication/quorum.test.lua` |
-|`replication/rebootstrap1.lua` |
-|`replication/rebootstrap2.lua` |
-|`replication/rebootstrap.lua` |
-|`replication/rebootstrap.test.lua` |
-|`replication/recover_missing_xlog.test.lua` |
-|`replication/replica_apply_order.test.lua` |
-|`replication/replica_auth.lua` |
-|`replication/replica.lua` |
-|`replication/replica_no_quorum.lua` |
-|`replication/replica_on_schema_init.lua` |
-|`replication/replica_quorum.lua` |
-|`replication/replica_rejoin.test.lua` |
-|`replication/replicaset_ro_mostly.test.lua` |
-|`replication/replica_timeout.lua` |
-|`replication/replica_uuid.lua` |
-|`replication/replica_uuid_ro1.lua` |
-|`replication/replica_uuid_ro2.lua` |
-|`replication/replica_uuid_ro3.lua` |
-|`replication/replica_uuid_ro.lua` |
-|`replication/replica_uuid_rw1.lua` |
-|`replication/replica_uuid_rw2.lua` |
-|`replication/replica_uuid_rw3.lua` |
-|`replication/replica_uuid_rw.lua` |
-|`replication/show_error_on_disconnect.test.lua` |
-|`replication/skip_conflict_row.test.lua` |
-|`replication/status.test.lua` |
-|`replication/sync.test.lua` |
-|`replication/transaction.test.lua` |
-|`replication/wal_off.lua` |
-|`replication/wal_off.test.lua` |
-|`replication/wal_rw_stress.test.lua` |
+|**`replication/anon.test.lua`** |
+|**`replication/autobootstrap_guest.test.lua`** |
+|**`replication/autobootstrap.test.lua`** |
+|**`replication/before_replace.test.lua`** |
+|**`replication/bootstrap_leader.test.lua`** |
+|**`replication/box_set_replication_stress.test.lua`** |
+|**`replication/catch.test.lua`** |
+|**`replication/consistent.test.lua`** |
+|**`replication/ddl.test.lua`** |
+|**`replication/errinj.test.lua`** |
+|**`replication/force_recovery.test.lua`** |
+|**`replication/gc_no_space.test.lua`** |
+|**`replication/gc.test.lua`** |
+|**`replication/gh-4402-info-errno.test.lua`** |
+|**`replication/gh-4605-empty-password.test.lua`** |
+|**`replication/gh-4606-admin-creds.test.lua`** |
+|**`replication/gh-4729-netbox-group-id.test.lua`** |
+|**`replication/gh-4739-vclock-assert.test.lua`** |
+|**`replication/hot_standby.test.lua`** |
+|**`replication/join_vclock.test.lua`** |
+|**`replication/join_without_snap.test.lua`** |
+|**`replication/local_spaces.test.lua`** |
+|**`replication/long_row_timeout.test.lua`** |
+|**`replication/misc.test.lua`** |
+|**`replication/once.test.lua`** |
+|**`replication/on_replace.test.lua`** |
+|**`replication/on_schema_init.test.lua`** |
+|**`replication/prune.test.lua`** |
+|**`replication/quorum.test.lua`** |
+|**`replication/rebootstrap.test.lua`** |
+|**`replication/recover_missing_xlog.test.lua`** |
+|**`replication/replica_apply_order.test.lua`** |
+|**`replication/replica_rejoin.test.lua`** |
+|**`replication/replicaset_ro_mostly.test.lua`** |
+|**`replication/show_error_on_disconnect.test.lua`** |
+|**`replication/skip_conflict_row.test.lua`** |
+|**`replication/status.test.lua`** |
+|**`replication/sync.test.lua`** |
+|**`replication/transaction.test.lua`** |
+|**`replication/wal_off.test.lua`** |
+|**`replication/wal_rw_stress.test.lua`** |
 
 ### sql
 
 | Test                     | Comment       | Status  | Owner   |
 | ------------------------ |:-------------:| -------:| -------:|
-|`sql/app.lua` |
 |`sql/autoincrement.test.lua` |
 |`sql/bind.test.lua` |
 |`sql/check-clear-ephemeral.test.lua` |
@@ -283,7 +227,6 @@ We want to split testcases to an independent functions of files and replace comp
 |`sql/upgrade.test.lua` |
 |`sql/view_delayed_wal.test.lua` |
 |`sql/view.test.lua` |
-|`sql/vinyl-opts-cfg.lua` |
 |`sql/vinyl-opts.test.lua` |
 
 ### swim
@@ -297,7 +240,6 @@ We want to split testcases to an independent functions of files and replace comp
 
 | Test                     | Comment       | Status  | Owner   |
 | ------------------------ |:-------------:| -------:| -------:|
-|`vinyl/bad_run_indexes.lua` |
 |`vinyl/bloom.test.lua` |
 |`vinyl/cache.test.lua` |
 |`vinyl/compact.test.lua` |
@@ -311,16 +253,13 @@ We want to split testcases to an independent functions of files and replace comp
 |`vinyl/errinj.test.lua` |
 |`vinyl/errinj_tx.test.lua` |
 |`vinyl/errinj_vylog.test.lua` |
-|`vinyl/force_recovery.lua` |
 |`vinyl/gc.test.lua` |
 |`vinyl/gh.test.lua` |
 |`vinyl/hermitage.test.lua` |
 |`vinyl/iterator.test.lua` |
 |`vinyl/json.test.lua` |
-|`vinyl/large.lua` |
 |`vinyl/large.test.lua` |
 |`vinyl/layout.test.lua` |
-|`vinyl/low_quota.lua` |
 |`vinyl/misc.test.lua` |
 |`vinyl/mvcc.test.lua` |
 |`vinyl/on_replace.test.lua` |
@@ -331,29 +270,22 @@ We want to split testcases to an independent functions of files and replace comp
 |`vinyl/quota_timeout.test.lua` |
 |`vinyl/recover.test.lua` |
 |`vinyl/recovery_quota.test.lua` |
-|`vinyl/replica_quota.lua` |
 |`vinyl/replica_quota.test.lua` |
-|`vinyl/replica_rejoin.lua` |
 |`vinyl/replica_rejoin.test.lua` |
 |`vinyl/savepoint.test.lua` |
 |`vinyl/select_consistency.test.lua` |
 |`vinyl/snap_io_rate.test.lua` |
 |`vinyl/snapshot.test.lua` |
 |`vinyl/split_coalesce.test.lua` |
-|`vinyl/stat.lua` |
 |`vinyl/stat.test.lua` |
-|`vinyl/stress.lua` |
 |`vinyl/stress.test.lua` |
 |`vinyl/throttle.test.lua` |
 |`vinyl/tx_conflict.test.lua` |
 |`vinyl/tx_gap_lock.test.lua` |
-|`vinyl/txn_proxy.lua` |
 |`vinyl/tx_serial.test.lua` |
 |`vinyl/update_optimize.test.lua` |
-|`vinyl/upgrade.lua` |
 |`vinyl/upgrade.test.lua` |
 |`vinyl/upsert.test.lua` |
-|`vinyl/vinyl.lua` |
 |`vinyl/write_iterator_rand.test.lua` |
 |`vinyl/write_iterator.test.lua` |
 
@@ -365,12 +297,9 @@ We want to split testcases to an independent functions of files and replace comp
 |`wal_off/expirationd.test.lua` |
 |`wal_off/func_max.test.lua` |
 |`wal_off/iterator_lt_gt.test.lua` |
-|`wal_off/lua.test.lua` |
-|`wal_off/oom.test.lua` |
 |`wal_off/rtree_benchmark.test.lua` |
 |`wal_off/snapshot_stress.test.lua` |
 |`wal_off/tuple.test.lua` |
-|`wal_off/wal.lua` |
 |`wal_off/wal_mode.test.lua` |
 
 ### xlog
@@ -381,18 +310,13 @@ We want to split testcases to an independent functions of files and replace comp
 |`xlog/checkpoint_daemon.test.lua` |
 |`xlog/checkpoint_threshold.test.lua` |
 |`xlog/errinj.test.lua` |
-|`xlog/force_recovery.lua` |
 |`xlog/force_recovery.test.lua` |
 |`xlog/gh1433.test.lua` |
 |`xlog/gh-4771-upgrade.test.lua` |
 |`xlog/header.test.lua` |
 |`xlog/misc.test.lua` |
-|`xlog/panic.lua` |
 |`xlog/panic_on_broken_lsn.test.lua` |
 |`xlog/panic_on_wal_error.test.lua` |
 |`xlog/reader.test.lua` |
-|`xlog/replica.lua` |
 |`xlog/snap_io_rate.test.lua` |
 |`xlog/transaction.test.lua` |
-|`xlog/upgrade.lua` |
-|`xlog/xlog.lua` |
