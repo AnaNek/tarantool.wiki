@@ -41,7 +41,7 @@ Tests marked with **bold** have first priority.
 |`box/blackhole.test.lua`  | TAP13
 |`box/call.test.lua`       | TAP13
 |`box/cfg.test.lua`        | TAP13
-|`box/ddl.test.lua`        | on review | https://github.com/tarantool/tarantool/tree/avtikhon/divide_tests | @avtikhon |
+|`box/ddl.test.lua`        | LGTM | https://github.com/tarantool/tarantool/tree/avtikhon/divide_tests | @avtikhon |
 |`box/errinj_index.test.lua`| TAP13?
 |`box/errinj.test.lua`      | TAP13
 |`box/func_reload.test.lua` | TAP13, easy
@@ -54,7 +54,7 @@ Tests marked with **bold** have first priority.
 |`box/gh-4648-func-load-unload.test.lua`
 |`box/gh-4672-min-integer-value-in-serializer.test.lua`
 |`box/gh-4770-broken-pairs-for-space-objects.test.lua`
-|`box/hash.test.lua` | | https://github.com/tarantool/tarantool/tree/ligurio/hash_test_split | @ligurio
+|`box/hash.test.lua` | LGTM | https://github.com/tarantool/tarantool/tree/ligurio/hash_test_split | @ligurio
 |`box/indices_any_type.test.lua`
 |`box/info.test.lua`
 |`box/iproto_stress.test.lua`
@@ -62,7 +62,7 @@ Tests marked with **bold** have first priority.
 |`box/leak.test.lua`
 |`box/lua.test.lua`
 |`box/misc.test.lua`
-|**`box/net.box.test.lua`** | editing | https://github.com/tarantool/tarantool/tree/avtikhon/divide_tests | @avtikhon |
+|**`box/net.box.test.lua`** | in progress| https://github.com/tarantool/tarantool/tree/avtikhon/divide_tests | @avtikhon |
 |`box/net_msg_max.test.lua`
 |`box/on_replace.test.lua`
 |`box/on_shutdown.test.lua`
