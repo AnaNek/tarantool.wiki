@@ -28,7 +28,7 @@ Tests marked with **bold** have first priority.
 | Test                     | Comment       | Status  | Owner   |
 | ------------------------ |:-------------:| -------:| -------:|
 |`box/access_bin.test.lua` | TAP13, easy
-|`box/access_escalation.test.lua` | editing |  | @oleg-piskunov |
+|`box/access_escalation.test.lua` | on review | https://github.com/tarantool/tarantool/tree/opiskunov/access_escal_test_split | @oleg-piskunov |
 |`box/access_misc.test.lua`| TAP13, easy
 |`box/access_sysview.test.lua`| TAP13, easy
 |`box/access.test.lua`     | TAP13, easy 
