@@ -30,7 +30,7 @@ The tuples with greater sizes are rounded up in some complex way, usual losses a
 
 ### Indexes:
 Indexes stores pointers to tuples in shared tuple arena and thus memory cost depends only on the number of records in the index.
-* Tree index costs about 10 bytes per record
+* Tree index costs about 18 bytes per record
 * Hash index costs about 16 bytes per record
 
 Note that the both indexes reserve 48kB during first insert, but asymptotically that is negligible.
