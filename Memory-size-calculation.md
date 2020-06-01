@@ -13,7 +13,7 @@ First of all, Tarantool stores given data in msgpack arrays (http://msgpack.org/
 
 Thus the size of msgpack (bsize) of a tuple {"abc", 100000, 42} will be 1 + 4 + 5 + 1 = 11 bytes.
 
-Then every tuple has 12 byte system prefix ( that is sizeof(struct tuple) ).
+Then every tuple has 14 byte system prefix ( that is sizeof(struct tuple) ).
 
 Then every tuple stores 4 byte offsets for every indexed field except the first field. Here are some examples of offset cost:
 * One index, parts = {1, 'uint'} - 0
@@ -45,17 +45,17 @@ We have hash index by ID and tree index by email.
 
 mgpack will be 1 + (1 + 4) + (1 + 20) = 27 bytes on average
 
-+12 bytes header = 39
++14 bytes header = 41
 
-+4 bytes as a cost of an offset for the second index = 43
++4 bytes as a cost of an offset for the second index = 45
 
 round up - 48 bytes
 
 +16 bytes for hash index
 
-+10 bytes for tree index
++16 bytes for tree index
 
-Total 74 bytes
+Total 80 bytes
 
 We have about 10 krps and even if the snapshot process lasted for 5 minutes, we would have to store additionally 5 * 60 * 10000 = 3 000 000 records.
 
