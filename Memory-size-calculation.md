@@ -53,12 +53,12 @@ round up - 48 bytes
 
 +16 bytes for hash index
 
-+16 bytes for tree index
++18 bytes for tree index
 
-Total 80 bytes
+Total 82 bytes
 
 We have about 10 krps and even if the snapshot process lasted for 5 minutes, we would have to store additionally 5 * 60 * 10000 = 3 000 000 records.
 
-Total cost is: 74 * (500 000 000 + 3 000 000) = 38GB
+Total cost is: 82 * (500 000 000 + 3 000 000) = 42GB
 
-It's better to reserve about 10% and allow tarantool to use 42GB
+It's better to reserve about 10% and allow tarantool to use 46GB
