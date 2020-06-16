@@ -29,15 +29,31 @@ current state of RFC - 15.06.2020 (https://github.com/tarantool/tarantool/commit
 - fault injections on a different steps to fail "WAL Ok" from replica: network, disk, etc (TBD)
 - test with time difference on leader and replicas, expected success
 - test with a leader and a single replica in a cluster, expected ??? (TBD)
+- [RFC, Leader role assignment] promote a replica to a leader manually with unconfirmed transactions, expected success and leader switched to rw mode and "all transactions that have no corresponding confirm message should be confirmed (see the leader role assignment)"
+- [RFC, Leader role assignment] promote a replica to a leader manually, expected success and leader switched to rw mode and "Awrites CURRENT_LEADER_ID as a FORMER_LEADER_ID in the `_voting space` and put its ID as a CURRENT_LEADER_ID."
+- [RFC, Leader role assignment] demote a leader manually, expected success and leader switched to ro mode and "The Leader has to switch in ro mode and wait for it's undo log is empty. This effectively means all transactions are committed in the cluster and it is safe pass the leadership. Then it should write CURRENT_LEADER_ID as a FORMER_LEADER_ID and put CURRENT_LEADER_ID into 0."
+- [RFC, Recovery and failover] "In case there's not enough replicas to set up a quorum the cluster can be switched into a read-only mode."
+- [RFC, Recovery and failover] TODO
+- [RFC, Snapshot generation] taking snapshot when there is an unconfirmed transaction, expected
+- [RFC, Snapshot generation] TODO
+- [RFC, Asynchronous replication] success transaction applied on async replica
+- [RFC, Asynchronous replication] failed transaction rolled back on async replica
+- proper quorum number calculation (quorum is a more than half of the number of nodes in cluster. (N/2 + 1) where N is total number of nodes in cluster):
+  - In a 5-node cluster, quorum is 3
+  - In a 4-node cluster, quorum is 3
+  - In a 3-node cluster, quorum is 2
+  - In a 2-node cluster, quorum is 1
 
 #### 2nd iteration
 
+- [RFC, Leader role assignment] TODO: automated leader promotion with Raft
+- test Raft implementation itself with random state generation and invariants described in a Raft paper
 - test new cluster cli
-
+- jepsen tests https://github.com/jepsen-io/jepsen/blob/master/doc/tutorial/index.md
 
 ### Notes
 
-- Testing should be done with both engines: memtx and vinyl
+- Testing should be done with both engines: `memtx` and `vinyl`
 - How many nodes should be in a cluster?
   -  Simple Testing Can Prevent Most Critical Failures: An Analysis of Production Failures in Distributed Data-intensive Systems Ding Yuan, Yu Luo, Xin Zhuang, Guilherme Rodrigues, Xu Zhao, Yongle Zhang, Pranay U. Jain, and Michael Stumm:
 > Almost all (98%) of the failures are guaranteed to manifest on no more than 3 nodes. 84% will manifest on no more than 2 nodes…. It is not necessary to have a large cluster to test for and reproduce failures.
