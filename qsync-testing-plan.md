@@ -37,6 +37,7 @@ current state of RFC - 15.06.2020 (https://github.com/tarantool/tarantool/commit
 - [RFC, Snapshot generation] all txns confirmed, then snapshot, expected success
 - [RFC, Snapshot generation] snapshot started, then confirm arrived, expected success
 - [RFC, Snapshot generation] snapshot started, then rollback arrived, expected snapshot abort
+- [RFC, Snapshot generation] successful snapshot contains all txns created before LSN that was latest when snapshot creation started
 - [RFC, Asynchronous replication] success transaction applied on async replica
 - [RFC, Asynchronous replication] failed transaction rolled back on async replica
 - proper quorum number calculation (quorum is a more than half of the number of nodes in cluster. (N/2 + 1) where N is total number of nodes in cluster):
@@ -44,8 +45,6 @@ current state of RFC - 15.06.2020 (https://github.com/tarantool/tarantool/commit
   - In a 4-node cluster, quorum is 3
   - In a 3-node cluster, quorum is 2
   - In a 2-node cluster, quorum is 1
-
-
 
 #### 2nd iteration
 
