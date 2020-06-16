@@ -51,7 +51,15 @@ current state of RFC - 15.06.2020 (https://github.com/tarantool/tarantool/commit
 - [RFC, Leader role assignment] TODO: automated leader promotion with Raft
 - test Raft implementation itself with random state generation and invariants described in a Raft paper
 - test new cluster cli
-- jepsen tests https://github.com/jepsen-io/jepsen/blob/master/doc/tutorial/index.md
+- testing with nemesis
+    - jepsen tests https://github.com/jepsen-io/jepsen/blob/master/doc/tutorial/index.md
+    - tipocket https://github.com/pingcap/tipocket#nemesis
+- transactional consistency checker
+  - elle (Clojure) - https://github.com/jepsen-io/elle
+  - go-elle (Go) - https://github.com/pingcap/tipocket/tree/master/pkg/elle
+- testing linearizability
+  - knossos (Clojure) - https://github.com/jepsen-io/knossos
+  - porcupine (Go) - https://github.com/anishathalye/porcupine
 
 ### Notes
 
