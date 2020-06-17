@@ -55,11 +55,12 @@ current state of RFC - 15.06.2020 (https://github.com/tarantool/tarantool/commit
     - jepsen tests https://github.com/jepsen-io/jepsen/blob/master/doc/tutorial/index.md
     - tipocket https://github.com/pingcap/tipocket#nemesis
 - transactional consistency checker
-  - elle (Clojure) - https://github.com/jepsen-io/elle
-  - go-elle (Go) - https://github.com/pingcap/tipocket/tree/master/pkg/elle
-- testing linearizability
-  - knossos (Clojure) - https://github.com/jepsen-io/knossos
-  - porcupine (Go) - https://github.com/anishathalye/porcupine
+  - [elle](https://github.com/jepsen-io/elle) (Clojure)
+  - [go-elle](https://github.com/pingcap/tipocket/tree/master/pkg/elle) (Go)
+- checking linearizability
+  - [knossos](https://github.com/jepsen-io/knossos) (Clojure)
+  - [porcupine](https://github.com/anishathalye/porcupine) (Go)
+  - https://github.com/ahorn/linearizability-checker
 
 ### Notes
 
