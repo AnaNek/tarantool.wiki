@@ -34,10 +34,10 @@ current state of RFC - 15.06.2020 (https://github.com/tarantool/tarantool/commit
 - [RFC, Leader role assignment] demote a leader manually, expected success and leader switched to ro mode and "The Leader has to switch in ro mode and wait for it's undo log is empty. This effectively means all transactions are committed in the cluster and it is safe pass the leadership. Then it should write CURRENT_LEADER_ID as a FORMER_LEADER_ID and put CURRENT_LEADER_ID into 0."
 - [RFC, Recovery and failover] "In case there's not enough replicas to set up a quorum the cluster can be switched into a read-only mode."
 - [RFC, Recovery and failover] TODO
-- [RFC, Snapshot generation] all txns confirmed, then snapshot, expected success
-- [RFC, Snapshot generation] snapshot started, then confirm arrived, expected success
-- [RFC, Snapshot generation] snapshot started, then rollback arrived, expected snapshot abort
-- [RFC, Snapshot generation] successful snapshot contains all txns created before LSN that was latest when snapshot creation started
+- [RFC, Snapshot generation] all txns confirmed, then snapshot, expected success (check both master and replica)
+- [RFC, Snapshot generation] snapshot started, then confirm arrived, expected success (check both master and replica)
+- [RFC, Snapshot generation] snapshot started, then rollback arrived, expected snapshot abort (check both master and replica)
+- [RFC, Snapshot generation] successful snapshot contains all txns created before LSN that was latest when snapshot creation started (check both master and replica)
 - [RFC, Asynchronous replication] success transaction applied on async replica
 - [RFC, Asynchronous replication] failed transaction rolled back on async replica
 - proper quorum number calculation (quorum is a more than half of the number of nodes in cluster. (N/2 + 1) where N is total number of nodes in cluster):
