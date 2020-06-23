@@ -20,7 +20,7 @@ current state of RFC - 15.06.2020 (https://github.com/tarantool/tarantool/commit
 - [RFC, connection liveness] `replication_sync_lag` works as expected with sync cluster (see documentation)
 - [RFC, connection liveness] `replication_sync_timeout` works as expected with sync cluster (see documentation)
 - [RFC, connection liveness] `replication_timeout` works as expected with sync cluster (see documentation)
-- [RFC, connection liveness] `replication_synchro_quorum_timeout`
+- [RFC, connection liveness] `replication_synchro_timeout`
 - [RFC, connection liveness] `replication_synchro_quorum`
 - [RFC, connection liveness] when Leader has no response for another heartbeat interval, it should consider the replica is lost
 - [RFC, connection liveness] when leader appears in a situation it has not enough replicas to achieve quorum, it should stop accepting write requests
