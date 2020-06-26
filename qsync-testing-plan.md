@@ -1,15 +1,20 @@
 current state of RFC - 15.06.2020 (https://github.com/tarantool/tarantool/commit/a0236e5891f97426a62634557560c4adf32fc967)
 
+#### Bugs
+
+- [#5119](https://github.com/tarantool/tarantool/issues/5119)
+- [#5120](https://github.com/tarantool/tarantool/issues/5120)
+
 #### 1st iteration
 
 - [RFC, summary] switch async replicas into sync ones and vice versa, expected success and data consistency on a leader and replicas
 - [RFC, summary] switch from leader to replica and vice versa, expected success and data consistency on a leader and replicas
-- [RFC, quorum commit] happy path: write/read data to a leader in sync cluster, expected data consistency on a leader and replicas
+- ~~[RFC, quorum commit] happy path: write/read data to a leader in sync cluster, expected data consistency on a leader and replicas~~
 - happy path: read/write data to a sync cluster with max allowed replicas number, expected success and data consistency on a leader and replicas
-- [RFC, quorum commit] no quorum achieved, expected transaction rollback and data consistency on a leader and replicas
-- [RFC, quorum commit] check behaviour with no answer from a replica during write, expected to set failure answer
-- [RFC, quorum commit] check behaviour with failure answer from a replica during write, expected disconnect from the replication
-- [RFC, quorum commit] attempt to write multiple transactions, expected the same order as on client in case of achieved quorum
+- ~~[RFC, quorum commit] no quorum achieved, expected transaction rollback and data consistency on a leader and replicas~~
+- [RFC, quorum commit] check behaviour with no answer from a replica during write, expected to set failure answer (perhaps ERR_INJ is required)
+- [RFC, quorum commit] check behaviour with failure answer from a replica during write, expected disconnect from the replication (perhaps ERR_INJ is required)
+- ~~[RFC, quorum commit] attempt to write multiple transactions, expected the same order as on client in case of achieved quorum~~
 - [RFC, quorum commit] attempt to write multiple transactions, expected that latest transaction that collects the quorum is considered as complete, as well as all transactions prior to it
 - [RFC, quorum commit] failure on a leader transaction confirm, expected rollback and data consistency on a leader and replicas
 - leader got a quorum but one replica participated in a quorum leave cluster right after answering to a leader, expected (TBD)
@@ -20,7 +25,7 @@ current state of RFC - 15.06.2020 (https://github.com/tarantool/tarantool/commit
 - [RFC, connection liveness] `replication_sync_lag` works as expected with sync cluster (see documentation)
 - [RFC, connection liveness] `replication_sync_timeout` works as expected with sync cluster (see documentation)
 - [RFC, connection liveness] `replication_timeout` works as expected with sync cluster (see documentation)
-- [RFC, connection liveness] `replication_synchro_timeout`
+- ~~[RFC, connection liveness] `replication_synchro_timeout`~~
 - [RFC, connection liveness] `replication_synchro_quorum`
 - [RFC, connection liveness] when Leader has no response for another heartbeat interval, it should consider the replica is lost
 - [RFC, connection liveness] when leader appears in a situation it has not enough replicas to achieve quorum, it should stop accepting write requests
@@ -38,7 +43,7 @@ current state of RFC - 15.06.2020 (https://github.com/tarantool/tarantool/commit
 - [RFC, Snapshot generation] snapshot started, then confirm arrived, expected success (check both master and replica)
 - [RFC, Snapshot generation] snapshot started, then rollback arrived, expected snapshot abort (check both master and replica)
 - [RFC, Snapshot generation] successful snapshot contains all txns created before LSN that was latest when snapshot creation started (check both master and replica)
-- [RFC, Asynchronous replication] success transaction applied on async replica
+- [RFC, Asynchronous replication] successful transaction applied on async replica
 - [RFC, Asynchronous replication] failed transaction rolled back on async replica
 - proper quorum number calculation (quorum is a more than half of the number of nodes in cluster. (N/2 + 1) where N is total number of nodes in cluster):
   - In a 5-node cluster, quorum is 3
