@@ -3,7 +3,6 @@ current state of RFC - 15.06.2020 (https://github.com/tarantool/tarantool/commit
 #### Bugs
 
 - [#5119](https://github.com/tarantool/tarantool/issues/5119)
-- [#5120](https://github.com/tarantool/tarantool/issues/5120)
 
 #### 1st iteration
 
