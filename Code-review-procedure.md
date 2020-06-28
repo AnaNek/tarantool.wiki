@@ -82,7 +82,7 @@ The review procedure is supposed to be followed by reviewers. But most important
 
 * We use the [mailing list](https://lists.tarantool.org/mailman/listinfo) to review the patches. They should be sent there using `git send-email`. GitHub pull requests can be used by external contributors only.
 
-* Git send-email should use `--to="tarantool-patches@dev.tarantool.org"` and `--cc` or `--to` with emails of the people you want to review the patch. If a patch is sent without `cc` or `to`, it is likely to be ignored. As a rule, a patch should have 2 reviewers.
+* Git send-email should use `--to="tarantool-patches@dev.tarantool.org"` or `--to="..."` and `--cc` or `--to` with emails of the people you want to review the patch. If a patch is sent without `cc` or `to`, it is likely to be ignored. As a rule, a patch should have 2 reviewers.
 
 * To create a set of mails to send, use `git format-patch` command. What are the options you can find on the [site](https://www.tarantool.io/en/doc/2.3/dev_guide/guidelines_index/).
 
