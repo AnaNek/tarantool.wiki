@@ -4,9 +4,9 @@ The review procedure is supposed to be followed by reviewers. But most important
 
 ### Code style
 
-* We use Linux Kernel style, the rest is in the [developer manual](https://www.tarantool.io/en/doc/2.3/dev_guide/guidelines_index/). To verify coding style `indent` (`apt install indent`) tool might be used [1]. However code style to use also depends on the file you edit. The file can belong to a third party library with its own code style very different from Tarantool's code style. There are some most common code style problems:
+* For C code we use Linux Kernel style, the rest is in the [developer manual](https://www.tarantool.io/en/doc/2.3/dev_guide/guidelines_index/). To verify coding style `indent` (`apt install indent`) tool might be used [1]. However code style to use also depends on the file you edit. The file can belong to a third party library with its own code style very different from Tarantool's code style. For Lua code just look at code style in the existing files. There are some most common code style problems:
     * Pay attention to multi-line statements alignment. Especially when edit existing code. See if the changes break the alignment and fix it;
-    * Comments out of functions and inside of functions should be different in how they are started. Everything else is wrong. Below are correct examples:
+    * In C comments out of functions and inside of functions should be different in how they are started. Everything else is wrong. Below are correct examples. `/**` comes for documentation comments, `/*` for local not documented comments. However the difference is vague already, so the rule is simple - out of function = `/**`, inside = `/*`.
     ```
     /**
      * Out of function comment, option 1.
@@ -26,8 +26,8 @@ The review procedure is supposed to be followed by reviewers. But most important
     ```
     * Maximal width of a code line is 80 symbols, including tabs and whitespaces, including indentation;
     * Maximal width of a comment line is 66 symbols. Also including indentation;
-    * We don't apply `!` operator to non-boolean values. It means, to check if an integer is not 0, you use `!= 0`. To check if a pointer is not `NULL`, you use `!= NULL`. The same for `==`;
-    * Use tabs, not whitespaces. Tab width should be 8 symbols;
+    * In C we don't apply `!` operator to non-boolean values. It means, to check if an integer is not 0, you use `!= 0`. To check if a pointer is not `NULL`, you use `!= NULL`. The same for `==`;
+    * In C wse tabs, not whitespaces. Tab width should be 8 symbols. In Lua use whitespaces. Indentation step is 4 whitespaces;
     * Remove trailing whitespaces and tabs.
 
 * Check your comments, commit title, and even variable names to be grammatically correct. One of the most typical problems in the patches - typos. Enable a spell checker in your editor, if it has any. Start sentences from a capital letter, end with a dot. Everywhere - in the code, in the tests, in the commit message.
@@ -64,7 +64,7 @@ The review procedure is supposed to be followed by reviewers. But most important
 
 * Commit title should be of a form `<subsystem>: <description>`. Subsystem is almost always needed. See `git log` for examples. Because there is no a strict list of subsystem names to use. Description is what the patch does, started from lowercase letter, without a dot in the end, in the imperative mood. It means the titles like `Added fix`, `Bug fixed`, `Some refactoring` are very bad. Commit message should describe reasons why the patch is needed. And optionally, depending on the patch, what was done.
 
-* Width limit for commit title is 50 symbols including subsystem name. Commit message should fit 72 symbols line width. This comes from GitHub UI restrictions. However sometimes 50 is too small, this is an optional limit. The commit message limit of 72 symbols is not applied when need to copy-paste something long without changes, such as a failed test output.
+* Width limit for commit title is 50 symbols including subsystem name. Commit message should fit 72 symbols line width. This comes from GitHub UI restrictions, and from general rules of formatting commits in git. For example 72 comes from being able to add 4 whitespaces shift, so as the result message is aligned in the middle of 80. However sometimes 50 is too small, so this is an optional limit. The commit message limit of 72 symbols is not applied when need to copy-paste something long without changes, such as a failed test output.
 
 * If the patch makes user visible changes, such as change of the documented behaviour, or introduces a new public feature, it should include a docbot request. For that mention @TarantoolBot and follow the [template](https://github.com/tarantool/docbot). The docbot request should go after commit title, after commit message, and even after `Closes` `Fixed` and other GitHub commands. All what is below the docbot request becomes a part of it. Keep in mind that the request will be used to create a GitHub issue, so it is allowed to use markdown here. Sometimes it is necessary - for example, when a code hunk is included into the request. The docbot request should be detailed enough so as not a coder from the documentation team could understand it and convert to text for the site. It won't work if you will write here a couple of useless water sentences as a formal excuse, and will just slow down the review process.
 
