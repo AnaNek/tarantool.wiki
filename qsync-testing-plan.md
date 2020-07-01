@@ -1,11 +1,13 @@
-current state of RFC - 15.06.2020 (https://github.com/tarantool/tarantool/commit/a0236e5891f97426a62634557560c4adf32fc967)
+#### RFC
+
+- state of RFC used for preparing testcases (15.06.2020) - https://github.com/tarantool/tarantool/commit/a0236e5891f97426a62634557560c4adf32fc967
+- current state of RFC https://github.com/tarantool/tarantool/blob/sergos/quorum-based-synchro/doc/rfc/quorum-based-synchro.md#asynchronous-replication
 
 #### Bugs
 
 - [#5119](https://github.com/tarantool/tarantool/issues/5119)
 - [#5122](https://github.com/tarantool/tarantool/issues/5122)
 - [#5123](https://github.com/tarantool/tarantool/issues/5123)
-- [#5124](https://github.com/tarantool/tarantool/issues/5124)
 
 #### 1st iteration
 
@@ -34,17 +36,17 @@ current state of RFC - 15.06.2020 (https://github.com/tarantool/tarantool/commit
 - [RFC, connection liveness] leader stopped to accept write requests can be switched back to write mode when configuration of a cluster updated.
 - [RFC, connection liveness] some of replicas become unavailable during the quorum collection, expected - a leader should wait at most for `replication_synchro_quorum_timeout` after which it issues a rollback pointing to the oldest TXN in the waiting list
 - ~~test with a leader and a single replica in a cluster, expected ??? (TBD)~~
-- [RFC, Leader role assignment] promote a replica to a leader manually with unconfirmed transactions, expected success and leader switched to rw mode and "all transactions that have no corresponding confirm message should be confirmed (see the leader role assignment)"
-- [RFC, Leader role assignment] promote a replica to a leader manually, expected success and leader switched to rw mode and "Awrites CURRENT_LEADER_ID as a FORMER_LEADER_ID in the `_voting space` and put its ID as a CURRENT_LEADER_ID."
-- [RFC, Leader role assignment] demote a leader manually, expected success and leader switched to ro mode and "The Leader has to switch in ro mode and wait for it's undo log is empty. This effectively means all transactions are committed in the cluster and it is safe pass the leadership. Then it should write CURRENT_LEADER_ID as a FORMER_LEADER_ID and put CURRENT_LEADER_ID into 0."
+- [**POSTPONED**][RFC, Leader role assignment] promote a replica to a leader manually with unconfirmed transactions, expected success and leader switched to rw mode and "all transactions that have no corresponding confirm message should be confirmed (see the leader role assignment)"
+- [**POSTPONED**][RFC, Leader role assignment] promote a replica to a leader manually, expected success and leader switched to rw mode and "Awrites CURRENT_LEADER_ID as a FORMER_LEADER_ID in the `_voting space` and put its ID as a CURRENT_LEADER_ID."
+- [**POSTPONED**][RFC, Leader role assignment] demote a leader manually, expected success and leader switched to ro mode and "The Leader has to switch in ro mode and wait for it's undo log is empty. This effectively means all transactions are committed in the cluster and it is safe pass the leadership. Then it should write CURRENT_LEADER_ID as a FORMER_LEADER_ID and put CURRENT_LEADER_ID into 0."
 - [RFC, Recovery and failover] "In case there's not enough replicas to set up a quorum the cluster can be switched into a read-only mode."
 - [RFC, Recovery and failover] TODO
 - ~~[RFC, Snapshot generation] all txns confirmed, then snapshot, expected success (check both master and replica)~~
 - [RFC, Snapshot generation] snapshot started, then confirm arrived, expected success (check both master and replica)
 - [RFC, Snapshot generation] snapshot started, then rollback arrived, expected snapshot abort (check both master and replica)
 - [RFC, Snapshot generation] successful snapshot contains all txns created before LSN that was latest when snapshot creation started (check both master and replica)
-- [RFC, Asynchronous replication] successful transaction applied on async replica
-- [RFC, Asynchronous replication] failed transaction rolled back on async replica
+- ~~[RFC, Asynchronous replication] successful transaction applied on async replica~~
+- ~~[RFC, Asynchronous replication] failed transaction rolled back on async replica~~
 
 #### 2nd iteration
 
