@@ -36,11 +36,8 @@
 - [RFC, connection liveness] leader stopped to accept write requests can be switched back to write mode when configuration of a cluster updated.
 - [RFC, connection liveness] some of replicas become unavailable during the quorum collection, expected - a leader should wait at most for `replication_synchro_quorum_timeout` after which it issues a rollback pointing to the oldest TXN in the waiting list
 - ~~test with a leader and a single replica in a cluster, expected ??? (TBD)~~
-- [**POSTPONED**][RFC, Leader role assignment] promote a replica to a leader manually with unconfirmed transactions, expected success and leader switched to rw mode and "all transactions that have no corresponding confirm message should be confirmed (see the leader role assignment)"
-- [**POSTPONED**][RFC, Leader role assignment] promote a replica to a leader manually, expected success and leader switched to rw mode and "Awrites CURRENT_LEADER_ID as a FORMER_LEADER_ID in the `_voting space` and put its ID as a CURRENT_LEADER_ID."
-- [**POSTPONED**][RFC, Leader role assignment] demote a leader manually, expected success and leader switched to ro mode and "The Leader has to switch in ro mode and wait for it's undo log is empty. This effectively means all transactions are committed in the cluster and it is safe pass the leadership. Then it should write CURRENT_LEADER_ID as a FORMER_LEADER_ID and put CURRENT_LEADER_ID into 0."
 - [RFC, Recovery and failover] "In case there's not enough replicas to set up a quorum the cluster can be switched into a read-only mode."
-- [RFC, Recovery and failover] TODO
+- [RFC, Recovery and failover] Tarantool instance during reading WAL should postpone the undo log deletion until the 'confirm' is read. In case the WAL eof is achieved, the instance should keep undo log for all transactions that are waiting for a confirm entry until the role of the instance is set.
 - ~~[RFC, Snapshot generation] all txns confirmed, then snapshot, expected success (check both master and replica)~~
 - [RFC, Snapshot generation] snapshot started, then confirm arrived, expected success (check both master and replica)
 - [RFC, Snapshot generation] snapshot started, then rollback arrived, expected snapshot abort (check both master and replica)
@@ -50,6 +47,8 @@
 
 #### 2nd iteration
 
+- [RFC, Leader role assignment] promote a leader manually using special command
+- [RFC, Leader role assignment] demote a leader manually using special command
 - fault injections on a different steps to fail "WAL Ok" from replica: network, disk, etc (TBD)
 - test with time difference on leader and replicas, expected success
 - proper quorum number calculation (quorum is a more than half of the number of nodes in cluster. (N/2 + 1) where N is total number of nodes in cluster):
