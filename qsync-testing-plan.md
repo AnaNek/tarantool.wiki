@@ -30,23 +30,26 @@
 - [RFC, connection liveness] `replication_sync_timeout` works as expected with sync cluster (see documentation)
 - [RFC, connection liveness] `replication_timeout` works as expected with sync cluster (see documentation)
 - ~~[RFC, connection liveness] `replication_synchro_timeout`~~
-- [RFC, connection liveness] `replication_synchro_quorum`
+- ~~[RFC, connection liveness] `replication_synchro_quorum`~~
 - [RFC, connection liveness] when Leader has no response for another heartbeat interval, it should consider the replica is lost
-- [RFC, connection liveness] when leader appears in a situation it has not enough replicas to achieve quorum, it should stop accepting write requests
-- [RFC, connection liveness] leader stopped to accept write requests can be switched back to write mode when configuration of a cluster updated.
+- ??? [RFC, connection liveness] when leader appears in a situation it has not enough replicas to achieve quorum, it should stop accepting write requests
+- ??? [RFC, connection liveness] leader stopped to accept write requests can be switched back to write mode when configuration of a cluster updated.
 - [RFC, connection liveness] some of replicas become unavailable during the quorum collection, expected - a leader should wait at most for `replication_synchro_quorum_timeout` after which it issues a rollback pointing to the oldest TXN in the waiting list
 - ~~test with a leader and a single replica in a cluster, expected ??? (TBD)~~
-- [RFC, Recovery and failover] "In case there's not enough replicas to set up a quorum the cluster can be switched into a read-only mode."
+- ??? [RFC, Recovery and failover] "In case there's not enough replicas to set up a quorum the cluster can be switched into a read-only mode."
 - [RFC, Recovery and failover] Tarantool instance during reading WAL should postpone the undo log deletion until the 'confirm' is read. In case the WAL eof is achieved, the instance should keep undo log for all transactions that are waiting for a confirm entry until the role of the instance is set.
 - ~~[RFC, Snapshot generation] all txns confirmed, then snapshot, expected success (check both master and replica)~~
-- [RFC, Snapshot generation] snapshot started, then confirm arrived, expected success (check both master and replica)
-- [RFC, Snapshot generation] snapshot started, then rollback arrived, expected snapshot abort (check both master and replica)
+- ~~[RFC, Snapshot generation] snapshot started, then confirm arrived, expected success (check both master and replica)~~
+- ~~[RFC, Snapshot generation] snapshot started, then rollback arrived, expected snapshot abort (check both master and replica)~~
 - [RFC, Snapshot generation] successful snapshot contains all txns created before LSN that was latest when snapshot creation started (check both master and replica)
 - ~~[RFC, Asynchronous replication] successful transaction applied on async replica~~
 - ~~[RFC, Asynchronous replication] failed transaction rolled back on async replica~~
+- ~~[RFC, Synchronous replication enabling] "As soon as last operation of synchronous transaction appeared in leader's WAL, it will cause all
+following transactions - no matter if they are synchronous or not - wait for the quorum. In case quorum is not achieved the 'rollback' operation will cause rollback of all transactions after the synchronous one."~~
 
 #### 2nd iteration
 
+- ??? [RFC, Synchronous replication enabling] "Cluster description should contain explicit attribute for each replica to denote it participates in synchronous activities. Also the description should contain criterion on how many replicas responses are needed to achieve the quorum."
 - [RFC, Leader role assignment] promote a leader manually using special command
 - [RFC, Leader role assignment] demote a leader manually using special command
 - fault injections on a different steps to fail "WAL Ok" from replica: network, disk, etc (TBD)
