@@ -21,20 +21,20 @@
 - ~~[RFC, quorum commit] attempt to write multiple transactions, expected the same order as on client in case of achieved quorum~~
 - [RFC, quorum commit] attempt to write multiple transactions, expected that latest transaction that collects the quorum is considered as complete, as well as all transactions prior to it
 - [RFC, quorum commit] failure on a leader transaction confirm, expected rollback and data consistency on a leader and replicas
-- leader got a quorum but one replica participated in a quorum leave cluster right after answering to a leader, expected (TBD)
+- (no sense to test it in regression) ~~leader got a quorum but one replica participated in a quorum leave cluster right after answering to a leader, expected *nothing*~~
 - [RFC, quorum commit] проверить ситуацию, когда в WAL записали и ответили SUCCESS, но потом потеряли WAL 
-- почитать код для rollback ("guarantee of rollback on leader and sync replicas")
+- ~~почитать код для rollback ("guarantee of rollback on leader and sync replicas")~~
 - ~~consistency on replicas on enabling and disabling sync replication~~
-- [RFC, connection liveness] `replication_connect_timeout` works as expected with sync cluster (see documentation)
-- [RFC, connection liveness] `replication_sync_lag` works as expected with sync cluster (see documentation)
-- [RFC, connection liveness] `replication_sync_timeout` works as expected with sync cluster (see documentation)
-- [RFC, connection liveness] `replication_timeout` works as expected with sync cluster (see documentation)
+- (checked manually) ~~[RFC, connection liveness] `replication_connect_timeout` works as expected with sync cluster (see documentation)~~
+- (checked manually) ~~[RFC, connection liveness] `replication_sync_lag` works as expected with sync cluster (see documentation)~~
+- (checked manually) ~~[RFC, connection liveness] `replication_sync_timeout` works as expected with sync cluster (see documentation)~~
+- (checked manually) ~~[RFC, connection liveness] `replication_timeout` works as expected with sync cluster (see documentation)~~
 - ~~[RFC, connection liveness] `replication_synchro_timeout`~~
 - ~~[RFC, connection liveness] `replication_synchro_quorum`~~
-- [RFC, connection liveness] when Leader has no response for another heartbeat interval, it should consider the replica is lost
+- ~~[RFC, connection liveness] when Leader has no response for another heartbeat interval, it should consider the replica is lost~~
 - ??? [RFC, connection liveness] when leader appears in a situation it has not enough replicas to achieve quorum, it should stop accepting write requests
 - ??? [RFC, connection liveness] leader stopped to accept write requests can be switched back to write mode when configuration of a cluster updated.
-- [RFC, connection liveness] some of replicas become unavailable during the quorum collection, expected - a leader should wait at most for `replication_synchro_quorum_timeout` after which it issues a rollback pointing to the oldest TXN in the waiting list
+- ~~[RFC, connection liveness] some of replicas become unavailable during the quorum collection, expected - a leader should wait at most for `replication_synchro_quorum_timeout` after which it issues a rollback pointing to the oldest TXN in the waiting list~~
 - ~~test with a leader and a single replica in a cluster, expected ??? (TBD)~~
 - ??? [RFC, Recovery and failover] "In case there's not enough replicas to set up a quorum the cluster can be switched into a read-only mode."
 - [RFC, Recovery and failover] Tarantool instance during reading WAL should postpone the undo log deletion until the 'confirm' is read. In case the WAL eof is achieved, the instance should keep undo log for all transactions that are waiting for a confirm entry until the role of the instance is set.
