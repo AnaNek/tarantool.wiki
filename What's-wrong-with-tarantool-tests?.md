@@ -7,6 +7,8 @@ Diff-based approach (pro et contra)
 - contra: during review you should inspect both artifacts: source code of a test and it's output. It's double efforts for reviewers.
 - pro: you can easily reproduce a bug with copy-paste test source code in interactive mode
 
+See also: [MySQL](https://dev.mysql.com/doc/dev/mysql-server/latest/PAGE_DEALING_OUTPUT.html), [MariaDB](https://mariadb.org/get-involved/getting-started-for-developers/writing-good-test-cases-mariadb-server/), [PostgreSQL](https://www.postgresql.org/docs/12/regress-variant.html), [PostgreSQL](https://www.postgresql.org/docs/9.5/regress-evaluation.html)
+
 `test-run.py` and test harness limitations
 
 - Can't use remote instances
