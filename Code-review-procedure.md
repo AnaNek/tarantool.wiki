@@ -27,7 +27,7 @@ The review procedure is supposed to be followed by reviewers. But most important
     * Maximal width of a code line is 80 symbols, including tabs and whitespaces, including indentation;
     * Maximal width of a comment line is 66 symbols. Also including indentation;
     * In C we don't apply `!` operator to non-boolean values. It means, to check if an integer is not 0, you use `!= 0`. To check if a pointer is not `NULL`, you use `!= NULL`. The same for `==`;
-    * In C wse tabs, not whitespaces. Tab width should be 8 symbols. In Lua use whitespaces. Indentation step is 4 whitespaces;
+    * In C use tabs, not whitespaces. Tab width should be 8 symbols. In Lua use whitespaces. Indentation step is 4 whitespaces;
     * Remove trailing whitespaces and tabs.
 
 * Check your comments, commit title, and even variable names to be grammatically correct. One of the most typical problems in the patches - typos. Enable a spell checker in your editor, if it has any. Start sentences from a capital letter, end with a dot. Everywhere - in the code, in the tests, in the commit message.
@@ -104,6 +104,8 @@ The review procedure is supposed to be followed by reviewers. But most important
 * If a patch during the review changes insignificantly, you can send the changes in response to the reviewer's comments in the same email thread. Try to provide separate diff hunks for each fixed comment. Don't merge them into a monolithic diff mess.
 
 * If the patch was reworked significantly during the review, next time it should be sent in a new email thread, with a new version number. For example, `[Tarantool-patches] [PATCH v3 1/2] sys: commit title`.
+
+* Regardless of how big are the changes, rebase the branch regularly on the latest base branch (usually master).
 
 * If a reviewer asks questions like 'Why ... ?', 'Can it be done differently?' and so on, don't blindly throw a diff changing this place. Usually if a question is asked, it assumes you will answer. Because a reviewer may be wrong. A question does not mean this place should be changed right away.
 
