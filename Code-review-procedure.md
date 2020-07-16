@@ -24,8 +24,7 @@ The review procedure is supposed to be followed by reviewers. But most important
          */
     }
     ```
-    * Maximal width of a code line is 80 symbols, including tabs and whitespaces, including indentation;
-    * Maximal width of a comment line is 66 symbols. Also including indentation;
+    * Maximal width of a code and a comment line is 80 symbols, including tabs and whitespaces, including indentation;
     * In C we don't apply `!` operator to non-boolean values. It means, to check if an integer is not 0, you use `!= 0`. To check if a pointer is not `NULL`, you use `!= NULL`. The same for `==`;
     * In C use tabs, not whitespaces. Tab width should be 8 symbols. In Lua use whitespaces. Indentation step is 4 whitespaces;
     * Remove trailing whitespaces and tabs.
