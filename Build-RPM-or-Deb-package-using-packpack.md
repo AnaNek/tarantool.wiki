@@ -1,6 +1,6 @@
 ## Prerequisites
 
-* Linux (don't sure about Mac OS X).
+* Linux (not sure about Mac OS X).
 * git.
 * docker.
 * [packpack](https://github.com/packpack/packpack). Clone it somewhere outside tarantool repository:
