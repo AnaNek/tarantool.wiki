@@ -1,5 +1,3 @@
-# User:Totktonada
-
 I'm Alexander Turenko. Tarantool developer.
 
 ## Nice ideas
