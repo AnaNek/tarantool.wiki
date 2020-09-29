@@ -60,6 +60,7 @@ random.
 - smtp module unable to link with bundled tarantool libcurl.
 - [Old][doc-gh-1450] tarantool versions on try.tarantool.org.
 - fstack in avro-schema can be reverted in favor of the new hack provided by Nick Zavaritsky (perf. gain is possible).
+- [No agreement][lua-c-comments] re Lua/C function comments style (read from words 'The function has the Lua API').
 
 [popen-issues]: https://github.com/tarantool/tarantool/labels/popen
 [php-deploy]: https://github.com/tarantool/tarantool-php/pull/162
@@ -94,3 +95,4 @@ random.
 [doc-gh-1279]: https://github.com/tarantool/doc/issues/1279
 [doc-gh-836]: https://github.com/tarantool/doc/issues/836
 [doc-gh-1450]: https://github.com/tarantool/doc/issues/1450
+[lua-c-comments]: https://lists.tarantool.org/pipermail/tarantool-patches/2020-June/017750.html
