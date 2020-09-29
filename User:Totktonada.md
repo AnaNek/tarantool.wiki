@@ -61,6 +61,9 @@ random.
 - [Old][doc-gh-1450] tarantool versions on try.tarantool.org.
 - fstack in avro-schema can be reverted in favor of the new hack provided by Nick Zavaritsky (perf. gain is possible).
 - [No agreement][lua-c-comments] re Lua/C function comments style (read from words 'The function has the Lua API').
+- No general description of SQL type system (AFAIK).
+- No SQL type arithmetic AFAIK (an expression type is not result of a type arithmetic, but deduced from a value).
+- There were thoughts around treating numeric literals as decimals, but there are no work on this. I guess presence of a more wide numeric type may affect type arithmetic at whole: say, how overflows are handled.
 
 [popen-issues]: https://github.com/tarantool/tarantool/labels/popen
 [php-deploy]: https://github.com/tarantool/tarantool-php/pull/162
