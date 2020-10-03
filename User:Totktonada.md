@@ -64,6 +64,7 @@ random.
 - No general description of SQL type system (AFAIK).
 - No SQL type arithmetic AFAIK (an expression type is not result of a type arithmetic, but deduced from a value).
 - There were thoughts around treating numeric literals as decimals, but there are no work on this. I guess presence of a more wide numeric type may affect type arithmetic at whole: say, how overflows are handled.
+- No support of [compound statements][gh-4316] in SQL.
 
 [popen-issues]: https://github.com/tarantool/tarantool/labels/popen
 [php-deploy]: https://github.com/tarantool/tarantool-php/pull/162
@@ -99,3 +100,4 @@ random.
 [doc-gh-836]: https://github.com/tarantool/doc/issues/836
 [doc-gh-1450]: https://github.com/tarantool/doc/issues/1450
 [lua-c-comments]: https://lists.tarantool.org/pipermail/tarantool-patches/2020-June/017750.html
+[gh-4316]: https://github.com/tarantool/tarantool/issues/4316
