@@ -62,16 +62,23 @@ following transactions - no matter if they are synchronous or not - wait for the
 - [RFC, Leader role assignment] TODO: automated leader promotion with Raft
 - test Raft implementation itself with random state generation and invariants described in a Raft paper
 - test new cluster cli
-- testing with nemesis
-    - jepsen tests https://github.com/jepsen-io/jepsen/blob/master/doc/tutorial/index.md
-    - tipocket https://github.com/pingcap/tipocket#nemesis
-- transactional consistency checker
-  - [elle](https://github.com/jepsen-io/elle) (Clojure)
-  - [go-elle](https://github.com/pingcap/tipocket/tree/master/pkg/elle) (Go)
-- checking linearizability
-  - [knossos](https://github.com/jepsen-io/knossos) (Clojure)
-  - [porcupine](https://github.com/anishathalye/porcupine) (Go)
-  - https://github.com/ahorn/linearizability-checker
+
+### Raft Tests
+
+- https://github.com/etcd-io/etcd/tree/master/raft
+- https://github.com/tikv/tikv/tree/master/tests/integrations/raftstore
+- https://github.com/baidu/braft/tree/master/test
+- https://github.com/hashicorp/raft/tree/master/fuzzy
+- https://github.com/lni/dragonboat/blob/master/docs/test.md
+- https://github.com/canonical/raft/tree/master/test
+- https://github.com/willemt/raft#quality-assurance
+- https://github.com/rabbitmq/ra/tree/master/test
+- https://github.com/eBay/NuRaft/tree/master/tests
+- https://github.com/canonical/raft/tree/master/test
+- https://colin-scott.github.io/blog/2015/10/07/fuzzing-raft-for-fun-and-profit/
+- https://github.com/willemt/raft#quality-assurance
+- Fastest Raft implementation https://github.com/lni/dragonboat
+- https://github.com/willemt/raft/tree/master/tests
 
 ### Notes
 
