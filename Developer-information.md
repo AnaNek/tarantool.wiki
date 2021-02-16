@@ -7,3 +7,4 @@
 * [How to use **Address Sanitizer**](Address-Sanitizer)
 * [How to build RPM/DEB packages using PackPack](PackPack)
 * [[Automatic-RPM-DEB-Packages-module-building]]
+* [[LuaJIT backporting guidelines]]
