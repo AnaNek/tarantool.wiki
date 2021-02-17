@@ -6,7 +6,7 @@
 * [MailList](https://groups.google.com/forum/#!overview)
 * [Quora](http://www.quora.com/Tarantool)
 * [Hacker News](https://hn.algolia.com/?query=tarantool&sort=byPopularity&prefix&page=0&dateRange=all&type=story)
-* [Stackoverflow](https://twitter.com/search?q=%23tarantool)
+* [StackOverflow](https://twitter.com/search?q=%23tarantool)
 * [Twitter](https://twitter.com/search?q=%23tarantool)
 * [Facebook Page](https://www.facebook.com/TarantoolDatabase)
 * [Facebook Discussion Group](https://www.facebook.com/groups/tarantool)
@@ -23,21 +23,48 @@
 
 ### English
 
-* [Recepies](https://github.com/tarantool/tarantool/wiki/Recipes)
+* [Recipes](https://github.com/tarantool/tarantool/wiki/Recipes)
 
 ### Russian
 
-* [Важнейшее из искусств: как мы реализовали проигрывание видео в Облаке Mail.Ru](http://habrahabr.ru/company/mailru/blog/272769/).
-* [Как решать проблемы пользователей не за сутки, а за минуты: ускоряем поиск по логам](http://habrahabr.ru/company/mailru/blog/238569/)
-* [Асинхронная работа с Tarantool на Python](http://habrahabr.ru/company/mailru/blog/254727/)
-* http://habrahabr.ru/company/mailru/blog/272769/
-* http://habrahabr.ru/company/mailru/blog/272141/
-* http://habrahabr.ru/company/mailru/blog/271513/
-* http://habrahabr.ru/company/mailru/blog/264049/
-* http://habrahabr.ru/company/mailru/blog/252065/
-* http://habrahabr.ru/company/mailru/blog/235209/
-* http://habrahabr.ru/company/mailru/blog/231785/
-* http://habrahabr.ru/company/mailru/blog/232981/
-* http://habrahabr.ru/company/mailru/blog/211340/
-* http://habrahabr.ru/company/mailru/blog/192076/
-* http://habrahabr.ru/company/mailru/blog/162625/
+- Habrahabr, 2020: [Как написать свой индекс в Tarantool](https://habr.com/ru/company/mailru/blog/505880/)
+- Habrahabr, 2020: [Создаём с нуля высоконагруженное приложение на Tarantool](https://habr.com/ru/company/mailru/blog/510440/)
+- Highload, 2020: [Tarantool Kubernetes Operator / Василий Тюбек (Mail.ru Group)](https://www.youtube.com/watch?v=vHDA6mEAeLU)
+- Highload, 2020: [Построение крупных кластеров Tarantool из 100+ узлов / Ярослав Дынников (Tarantool)](https://www.youtube.com/watch?v=9Ud52PbYeeQ)
+- Lua In Moscow Meetup, 2019: [Как я сделал легковесную IDE для Lua и Tarantool, Артур Барсегян](https://www.youtube.com/watch?v=MT7qrig0O_k)
+- Lua In Mocscow Meetup, 2019: [Tarantool team’s experience with Lua developer tools, Yaroslav Dynnikov, MRG](https://www.youtube.com/watch?v=vpDTUBsWMwg)
+- АйтиХайп, 2019: [Константин Осипов – Tarantool, Mail.Ru и B2B](https://www.youtube.com/watch?v=vTSc-3f3P30)
+- T+ Conf, 2019: [Доклады](https://www.youtube.com/watch?v=v5_iIy896M0&list=PLYmCMnCFt_mQTFHRmMo75FxSakh6ndLjn)
+- Tarantool Meetup, 2019: [Доклады](https://www.youtube.com/watch?v=CZ0FhveOYuk&list=PLYmCMnCFt_mTjyRd2NfCvOyLlLgYU2FGB)
+- Highload, 2019: [Как мы внедряли ядро инвестиционного бизнеса Альфа-Банка на базе Tarantool / В. Дрынкин (Альфа-Банк)](https://www.youtube.com/watch?v=o9XuVXTotHU), [транскрипция](https://habr.com/ru/company/mailru/blog/495326/)
+- Codefest, 2018: [Подходы к реализации шардинга в современных [No]SQL системах - Константин Осипов](https://www.youtube.com/watch?v=7osHshxumZA)
+- Highload, 2018: [Репликация в Tarantool: конфигурация и использование - Георгий Кириченко](https://www.youtube.com/watch?v=j6-QAKz77r8)
+- Highload, 2018: [Внутреннее устройство, тюнинг и мониторинг Tarantool/Vinyl - Константин Осипов](https://www.youtube.com/watch?v=QrNTmBdQMrU)
+- Highload, 2018: [Что особенного в СУБД для данных в оперативной памяти, Константин Осипов](https://www.youtube.com/watch?v=yrTF3qH8ey8)
+- Highload, 2018: [Хранимые процедуры в NoSQL СУБД на примере Tarantool / Денис Линник (Mail.Ru)](https://www.youtube.com/watch?v=qNqGbD85--c)
+- Highload, 2018: [Как Mail.Ru и AT Consulting перевели профили абонентов Beeline на Tarantool - А.Дроздов, Ю.Гейниш](https://www.youtube.com/watch?v=2CJZSEet1A4&t=5s)
+- Highload, 2018: [Создание production-ready приложения на Tarantool - Игорь Латкин](https://www.youtube.com/watch?v=Ew2FKuBb2BE)
+- Highload, 2018: [Создаём высоконагруженное приложение для Tarantool с нуля, Владимир Перепелица (Mail.Ru Group)](https://www.youtube.com/watch?v=B-UXggJq5wQ&t=25s)
+- Highload, 2017: [За счет чего Tarantool такой оптимальный - Денис Аникин](https://www.youtube.com/watch?v=YNOoR7XwcxE), [транскрипция](https://habr.com/ru/company/oleg-bunin/blog/340062/)
+- Highload, 2017: [Tarantool: как сэкономить миллион долларов на БД / Денис Аникин (Mail.Ru)](https://www.youtube.com/watch?v=uwc3f3x-gdY), [транскрипция](https://habr.com/ru/company/mailru/blog/273695/)
+- Highload, 2017: [Хранение данных на виниле - Константин Осипов](https://www.youtube.com/watch?v=u2pju_Hb9Wc)
+- Highload, 2017: [Отказоустойчивая обработка 10M OAuth токенов на Tarantool - В.Перепелица, И.Латкин](https://www.youtube.com/watch?v=QwwpseBDJHs)
+- Highload, 2017: [Строим сервисы на базе Nginx и Tarantool / Василий Сошников, Андрей Дроздов (Mail Ru)](https://www.youtube.com/watch?v=Yd9FhP58xLY)
+- Highload, 2017: [Tarantool как платформа для микросервисов / Антон Резников, Владимир Перепелица (Mail Ru)](https://www.youtube.com/watch?v=0EStLed_tv8)
+- Highload, 2017: [Хранение json-документов в Tarantool / Андрей Дроздов (Mail.ru Group)](https://www.youtube.com/watch?v=nsapC5_xcZA)
+- Habrahabr, 2017: [Отказоустойчивая обработка 10M OAuth-токенов на Tarantool](https://habr.com/ru/company/mailru/blog/325582/)
+- SDCast, 2017: [SDCast #68 HL edition: разработчики Tarantool](https://sdcast.ksdaemon.ru/2017/12/sdcast-68/)
+- SDCast, 2015: [SDCast #20: Миниюбилей. В гостях Константин Осипов и Алексей Рыбак](https://sdcast.ksdaemon.ru/2015/03/sdcast-20/)
+- Habrahabr, 2015: [Важнейшее из искусств: как мы реализовали проигрывание видео в Облаке Mail.Ru](http://habrahabr.ru/company/mailru/blog/272769/).
+- Habrahabr, 2015: [Асинхронная работа с Tarantool на Python](http://habrahabr.ru/company/mailru/blog/254727/)
+- Habrahabr, 2015: [Строим сервисы на базе Nginx и Tarantool](http://habrahabr.ru/company/mailru/blog/272141/)
+- Habrahhabr, 2015: [Asyncio Tarantool Queue, вставай в очередь](http://habrahabr.ru/company/mailru/blog/271513/)
+- Habrahabr, 2015: [Третий лишний: как мы реализовали сбор почты с использованием OAuth 2.0](http://habrahabr.ru/company/mailru/blog/264049/)
+- Habrahabr, 2015: [Tarantool 1.6 от первого лица](http://habrahabr.ru/company/mailru/blog/252065/)
+- Habrahabr, 2014: [Как решать проблемы пользователей не за сутки, а за минуты: ускоряем поиск по логам](http://habrahabr.ru/company/mailru/blog/238569/)
+- Habrahabr, 2014: [Практическое руководство по Unicode'изации](http://habrahabr.ru/company/mailru/blog/235209/)
+- Habrahabr, 2014: [Как в Облаке Mail.Ru появилась защита от вирусов](http://habrahabr.ru/company/mailru/blog/231785/)
+- Habrahabr, 2014: [Push-уведомления в REST API на примере системы Таргет Mail.Ru](http://habrahabr.ru/company/mailru/blog/232981/)
+- Habrahabr, 2014: [В Облака на Zeppelin: опыт создания облачного сервиса Mail.Ru Group](http://habrahabr.ru/company/mailru/blog/211340/)
+- Habrahabr, 2013: [Изучаем Tarantool + Lua](http://habrahabr.ru/company/mailru/blog/192076/)
+- Habrahabr, 2012: [Веб-сервис как система реального времени](http://habrahabr.ru/company/mailru/blog/162625/)
