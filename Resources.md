@@ -27,7 +27,11 @@
 
 ### Russian
 
+- Habrahabr, 2021: [Менеджер транзакций для базы данных в оперативной памяти](https://habr.com/ru/company/mailru/blog/540842/)
+- Habrahabr, 2021: [Синхронная репликация в Tarantool](https://habr.com/ru/company/mailru/blog/540446/)
+- Habrahabr, 2021: [Raft в Tarantool. Как это работает и как этим пользоваться](https://habr.com/ru/company/mailru/blog/538062/)
 - Habrahabr, 2020: [Как написать свой индекс в Tarantool](https://habr.com/ru/company/mailru/blog/505880/)
+- Habrahabr, 2020: [Мониторинг Tarantool: логи, метрики и их обработка](https://habr.com/ru/company/mailru/blog/534826/)
 - Habrahabr, 2020: [Создаём с нуля высоконагруженное приложение на Tarantool](https://habr.com/ru/company/mailru/blog/510440/)
 - Highload, 2020: [Tarantool Kubernetes Operator / Василий Тюбек (Mail.ru Group)](https://www.youtube.com/watch?v=vHDA6mEAeLU)
 - Highload, 2020: [Построение крупных кластеров Tarantool из 100+ узлов / Ярослав Дынников (Tarantool)](https://www.youtube.com/watch?v=9Ud52PbYeeQ)
