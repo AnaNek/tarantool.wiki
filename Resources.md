@@ -29,6 +29,7 @@
 
 - Habrahabr, 2021: [Менеджер транзакций для базы данных в оперативной памяти](https://habr.com/ru/company/mailru/blog/540842/)
 - Habrahabr, 2021: [Синхронная репликация в Tarantool](https://habr.com/ru/company/mailru/blog/540446/)
+- Habrahabr, 2020: [Кто такая эта Ваша Pandora и при чем здесь Tarantool](https://habr.com/ru/post/517488/)
 - Habrahabr, 2021: [Raft в Tarantool. Как это работает и как этим пользоваться](https://habr.com/ru/company/mailru/blog/538062/)
 - Habrahabr, 2020: [Как написать свой индекс в Tarantool](https://habr.com/ru/company/mailru/blog/505880/)
 - Habrahabr, 2020: [Мониторинг Tarantool: логи, метрики и их обработка](https://habr.com/ru/company/mailru/blog/534826/)
