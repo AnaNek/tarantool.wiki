@@ -1,4 +1,4 @@
-#Automatic RPM/DEB builder
+# Automatic RPM/DEB builder
 
 We write system for building LUA rockspec modules into `*.RPM's` and `*.DEB's`. It's fork of luarocks with added c99 and binary packing:
 
