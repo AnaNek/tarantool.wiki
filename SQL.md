@@ -1,12 +1,20 @@
 # SQL in Tarantool
 ## General
-* [Identifiers](https://github.com/tarantool/tarantool/wiki/SQL-identifiers)
-* [Benchmarking](https://github.com/tarantool/tarantool/wiki/SQL-performance-benchmarks)
+* [Identifiers](identifiers-in-Tarantool-SQL)
+* [Benchmarking](SQL-performance-benchmarks)
 
 ## Development
 
-* [DDL internals](https://github.com/tarantool/tarantool/wiki/SQL:-DDL)
-* [Removing SQLite's btree](https://github.com/tarantool/tarantool/wiki/sql:-Removing-sqlite-btree-from-tarantool)
-* [Tests porting](https://github.com/tarantool/tarantool/wiki/SQL:-Tests-failure-research)
-* [Primary key representation differences](https://github.com/tarantool/tarantool/wiki/SQLite-Primary-Key-representation-differences)
-* [Deprecated, old tests map](https://github.com/tarantool/tarantool/wiki/sqlite-tests-map)
+* [DDL internals](SQL:-DDL)
+* [Ephemeral Tables](SQL:-Ephemeral-Tables)
+* [Removing SQLite's btree](sql:-Removing-sqlite-btree-from-tarantool)
+* [Tests porting](SQL:-Tests-failure-research)
+* [Primary key representation differences](SQLite-Primary-Key-representation-differences)
+* [ON CONFLICT clause for INSERT, UPDATE statements](SQL:A-ON-CONFLICT-clause-for-INSERT,-UPDATE-statements)
+* [VDBE assembler](SQL:-VDBE-assembler)
+* [Constraints checks order](SQL:-constraints-checks-order)
+* [SQL types comparison](SQL-types-comparison)
+
+### Outdated/deprecated
+* [Deprecated, old tests map](sqlite-tests-map)
+* [Tests failure research](SQL:-Tests-failure-research)
