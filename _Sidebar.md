@@ -34,6 +34,7 @@
   * [performance research](performance-research)
 
 **How To ...?**
+* [... add new fuzzers ](Fuzzing)
 * [... backport LuaJIT patches](LuaJIT-backporting-guidelines)
 * [... build RPM or Deb package using packpack](Build-RPM-or-Deb-package-using-packpack)
 * [... calculate memory size](Memory-size-calculation)
