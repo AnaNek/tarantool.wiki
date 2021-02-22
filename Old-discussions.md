@@ -20,6 +20,9 @@ Left here for historical reasons. May be vanished some day
 * [sockets 1.6](sockets-1.6)
 * [Source Modularization 1.6](Source-Modularization-1.6)
 * [Tarantar](Tarantar)
+* [[Sharding-HowTo]]
 * [Tarantool proxy](Tarantool-proxy)
 * [Tuples TODO](Tuples-TODO)
 * [UPDATE request implementation (ropes)](UPDATE-request-implementation-(ropes))
+* [Vinyl](Vinyl)
+

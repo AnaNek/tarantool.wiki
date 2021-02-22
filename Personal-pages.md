@@ -1,4 +1,4 @@
 # Personal pages
 
-  * [User:Totktonada](User:Totktonada)
+  * [User:Totktonada](User%3ATotktonada)
   * [Alexander's wishlist](Alexander's-wishlist)

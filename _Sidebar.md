@@ -15,17 +15,16 @@
   * [Vinyl Storage Engine Architecture](Vinyl-Architecture)
   * [Vinyl Disk Layout](Vinyl-Disk-Layout)
   * [Vinyl math](Vinyl-math)
-  * [Vinyl](Vinyl)
 * [SQL](SQL)
   * [SQL performance benchmarks](SQL-performance-benchmarks)
-  * [DDL internals](SQL:-DDL)
-  * [Ephemeral Tables](SQL:-Ephemeral-Tables)
-  * [Removing SQLite's btree](sql:-Removing-sqlite-btree-from-tarantool)
-  * [Tests porting](SQL:-Tests-failure-research)
+  * [DDL internals](SQL%3A-DDL)
+  * [Ephemeral Tables](SQL%3A-Ephemeral-Tables)
+  * [Removing SQLite's btree](sql%3A-Removing-sqlite-btree-from-tarantool)
+  * [Tests porting](SQL%3A-Tests-failure-research)
   * [Primary key representation differences](SQLite-Primary-Key-representation-differences)
-  * [ON CONFLICT clause for INSERT, UPDATE statements](SQL:A-ON-CONFLICT-clause-for-INSERT,-UPDATE-statements)
+  * [ON CONFLICT clause for INSERT, UPDATE statements](SQL%3A-ON-CONFLICT-clause-for-INSERT,-UPDATE-statements)
   * [VDBE assembler](SQL%3A-VDBE-assembler)
-  * [Constraints checks order](SQL:-constraints-checks-order)
+  * [Constraints checks order](SQL%3A-constraints-checks-order)
   * [SQL types comparison](SQL-types-comparison)
 * Testing
   * [qsync testing plan](qsync-testing-plan)
@@ -35,14 +34,13 @@
   * [performance research](performance-research)
 
 **How To ...?**
-* [[... debug core dump of stripped tarantool]]
-* [... backport LuaJIT patches](LuaJIT backporting guidelines)
+* [... backport LuaJIT patches](LuaJIT-backporting-guidelines)
 * [... build RPM or Deb package using packpack](Build-RPM-or-Deb-package-using-packpack)
 * [... calculate memory size](Memory-size-calculation)
+* [... debug core dump of stripped tarantool](How-to-debug-core-dump-of-stripped-tarantool)
 * [... debug core from different OS](How-to-debug-core-from-different-OS)
 * [... debug Lua state with GDB](How-to-debug-Lua-state-with-GDB)
 * [... generate new bootstrap snapshot](How-to-generate-new-bootstrap-snapshot)
-* [... sharding](Sharding-HowTo)
 * [... use Address Sanitizer](Address-Sanitizer)
 
 **[Recipes](Recipes)**
@@ -63,4 +61,4 @@
 
 **[Old discussions](Old-discussions)**
 
-**[Personal pages](Personal-pages)
+**[Personal pages](Personal-pages)**
