@@ -1,5 +1,6 @@
 **Developer Guidelines**
-* [Code review procedure](Code-review-procedure)
+* [Guidelines](https://www.tarantool.io/en/doc/latest/dev_guide/guidelines_index/)
+* [Code review procedure (checklist)](Code-review-procedure)
 * [Identifiers in Tarantool](identifiers-in-Tarantool)
 * [Identifiers in Tarantool SQL](identifiers-in-Tarantool-SQL)
 * [Mutt Configuration](Mutt-Configuration)
