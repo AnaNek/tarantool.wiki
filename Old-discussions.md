@@ -2,6 +2,7 @@
 
 Left here for historical reasons. May be vanished some day
 
+* [Mutt Configuration](Mutt-Configuration)
 * [[PackPack]]
 * [Automatic RPM/DEB builder](Automatic-RPM-DEB-Packages-module-building)
 * [Binary Protocol v1.6](Binary-Protocol-v1.6)
