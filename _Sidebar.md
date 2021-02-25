@@ -1,10 +1,10 @@
-**[⎋ Developer Guidelines](https://www.tarantool.io/en/doc/latest/dev_guide/guidelines_index/)**
-* [⎋ C coding guidelines](https://www.tarantool.io/en/doc/latest/dev_guide/c_style_guide/)
+**[Developer Guidelines ⎋](https://www.tarantool.io/en/doc/latest/dev_guide/guidelines_index/)**
+* [C coding guidelines ⎋](https://www.tarantool.io/en/doc/latest/dev_guide/c_style_guide/)
   * [Code review checklist](Code-review-procedure)
   * [Identifiers in Tarantool](identifiers-in-Tarantool)
   * [Identifiers in Tarantool SQL](identifiers-in-Tarantool-SQL)
-* [⎋ Lua coding guidelines](https://www.tarantool.io/en/doc/latest/dev_guide/lua_style_guide/)
-* [⎋ Python coding guidelines](https://www.tarantool.io/en/doc/latest/dev_guide/python_style_guide/)
+* [Lua coding guidelines ⎋](https://www.tarantool.io/en/doc/latest/dev_guide/lua_style_guide/)
+* [Python coding guidelines ⎋](https://www.tarantool.io/en/doc/latest/dev_guide/python_style_guide/)
 
 **Architecture Specifications**
 * [[Server architecture]]
