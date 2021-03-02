@@ -8,3 +8,4 @@
 * [How to build RPM/DEB packages using PackPack](PackPack)
 * [[Automatic-RPM-DEB-Packages-module-building]]
 * [[LuaJIT backporting guidelines]]
+* [[LuaJIT guide]]
