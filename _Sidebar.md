@@ -13,6 +13,9 @@
 * [Functional indexes](Functional-indexes)
 * [Space _index structure](Space-_index-structure)
 * [R tree index quick start and usage](R-tree-index-quick-start-and-usage)
+* LuaJIT
+  * [LuaJIT guide](LuaJIT-guide)
+  * [LuaJIT backporting guidelines](LuaJIT-backporting-guidelines)
 * Vinyl
   * [Vinyl Storage Engine Architecture](Vinyl-Architecture)
   * [Vinyl Disk Layout](Vinyl-Disk-Layout)
@@ -37,13 +40,11 @@
 
 **How To ...?**
 * [... add new fuzzers ](Fuzzing)
-* [... backport LuaJIT patches](LuaJIT-backporting-guidelines)
 * [... build RPM or Deb package using packpack](Build-RPM-or-Deb-package-using-packpack)
 * [... calculate memory size](Memory-size-calculation)
 * [... debug core dump of stripped tarantool](How-to-debug-core-dump-of-stripped-tarantool)
 * [... debug core from different OS](How-to-debug-core-from-different-OS)
 * [... debug Lua state with GDB](How-to-debug-Lua-state-with-GDB)
-* [... don't panic in LuaJIT](LuaJIT-guide)
 * [... generate new bootstrap snapshot](How-to-generate-new-bootstrap-snapshot)
 * [... use Address Sanitizer](Address-Sanitizer)
 
