@@ -1,6 +1,6 @@
 ## Don't panic!
 
-Honestly, LuaJIT is not such ugly and complex as you expect. Check [this](https://youtu.be/EaLboOUG9VQ) out.
+Honestly, LuaJIT is not such ugly and complex as you expect. Check out this [talk about LuaJIT](https://youtu.be/EaLboOUG9VQ).
 
 ## Lua vs. LuaJIT
 * [Lua](https://www.lua.org/manual/5.1/):
