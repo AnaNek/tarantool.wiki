@@ -35,6 +35,7 @@
   * [qsync testing plan](qsync-testing-plan)
   * [What's wrong with tarantool tests?](What's-wrong-with-tarantool-tests%3F)
   * [Update regression tests](Update-regression-tests)
+  * [Error injections](Error-injections)
 * Performance
   * [performance research](performance-research)
 
