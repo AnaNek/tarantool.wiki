@@ -48,6 +48,7 @@
 * [... debug Lua state with GDB](How-to-debug-Lua-state-with-GDB)
 * [... generate new bootstrap snapshot](How-to-generate-new-bootstrap-snapshot)
 * [... use Address Sanitizer](Address-Sanitizer)
+* [... collect a coredump](How-to-collect-a-coredump)
 
 **[Recipes](Recipes)**
 * [General](Recipes-General)

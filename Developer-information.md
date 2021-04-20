@@ -6,6 +6,7 @@
 * [[How to debug core dump of stripped tarantool]]
 * [How to use **Address Sanitizer**](Address-Sanitizer)
 * [How to build RPM/DEB packages using PackPack](PackPack)
+* [[How to collect a coredump]]
 * [[Automatic-RPM-DEB-Packages-module-building]]
 * [[LuaJIT backporting guidelines]]
 * [[LuaJIT guide]]

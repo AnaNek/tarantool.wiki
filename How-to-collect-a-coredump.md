@@ -1,0 +1,1 @@
+The script for collecting coredump is [here](https://github.com/tarantool/tarantool/blob/master/tools/tarabrt.sh). The collected artefacts can be easily loaded via [gdb.sh](https://github.com/tarantool/tarantool/blob/master/tools/gdb.sh). Enjoy!
