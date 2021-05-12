@@ -1,4 +1,4 @@
-This doc should guide developer through the procedure of backporting the patches from the LuaJIT upstream. All patches not presented in our fork are classified into two queues: primary and backlog. In the future the postponed changes originally placed to backlog can be re-prioritized and scheduled to be applied to the trunk.
+This doc should guide developer through the procedure of backporting the patches from the LuaJIT upstream. All patches not presented in our fork are classified into two queues: primary and backlog. Current status is available [here](https://github.com/tarantool/tarantool/wiki/Vanilla-LuaJIT-sync-status). In the future the postponed changes originally placed to backlog can be re-prioritized and scheduled to be applied to the trunk.
 
 ## Backporting the patch
 
