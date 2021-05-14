@@ -67,7 +67,7 @@ The review procedure is supposed to be followed by reviewers. But most important
 
 * If the patch makes user visible changes, such as change of the documented behaviour, or introduces a new public feature, it should include a docbot request. For that mention @TarantoolBot and follow the [template](https://github.com/tarantool/docbot). The docbot request should go after commit title, after commit message, and even after `Closes` `Fixed` and other GitHub commands. All what is below the docbot request becomes a part of it. Keep in mind that the request will be used to create a GitHub issue, so it is allowed to use markdown here. Sometimes it is necessary - for example, when a code hunk is included into the request. The docbot request should be detailed enough so as not a coder from the documentation team could understand it and convert to text for the site. It won't work if you will write here a couple of useless water sentences as a formal excuse, and will just slow down the review process.
 
-* If you reference old commits in your message using their hash, make sure you also add the referenced commit title in that form so the whole reference looks as follows: `abcdehash ("the old commit title")`. Such output can be generated via `git log` command. For example if commit id is `14fa5fd82` then use `git log --pretty=format:"%h (%s)" -1 14fa5fd82`.
+* If you reference old commits in your message using their hash, make sure you also add the referenced commit title in that form so the whole reference looks as follows: `abcdehash ("the old commit title")`. Such output can be generated via `git log` command. For example if commit id is `14fa5fd82` then use `git log --pretty=format:'%h ("%s")' -1 14fa5fd82`.
 
 ### General coding points to check
 
