@@ -3,6 +3,7 @@ I'm Alexander Turenko. Tarantool developer.
 ## Nice ideas
 
 - Built-in help (issue TBD).
+- Swiss army knife to overview CI results ([issue][qa-gh-123]).
 
 ## Disquiets and fears
 
@@ -101,3 +102,4 @@ random.
 [doc-gh-1450]: https://github.com/tarantool/doc/issues/1450
 [lua-c-comments]: https://lists.tarantool.org/pipermail/tarantool-patches/2020-June/017750.html
 [gh-4316]: https://github.com/tarantool/tarantool/issues/4316
+[qa-gh-123]: https://github.com/tarantool/tarantool-qa/issues/123
