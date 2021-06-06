@@ -1,202 +1,218 @@
-The table can be updated later using 
+The table can be updated later using
 ```
 git log --oneline --full-history <top hash in the table>..HEAD | grep -v "Merge branch"
 ```
 with output put to the top of the table.
 
-|LuaJIT Hash|Commit Description|Relevant Issue|Has Test|aarch64 Relevant|Tarantool Hash|
-|-|-|-|-|-|-|
-|8dc3cd6c|DynASM: Bump version to 1.5.0.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|0f8a340c|DynASM/ARM64: Add .long expr. Add .quad/.addr expr + refs.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|1449663e|DynASM/x86: Fix x64 .aword refs. Add .qword, .quad, .addr and .long.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|521b3675|FFI/ARM64/OSX: Fix vararg call handling.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|431e81cd|Add FAQ about table iteration order.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|75ee3a61|Prevent compile of __concat with tailcall to fast function.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|de772054|Fix IR_RENAME snapshot number. Follow-up fix for a32aeadc.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|5374a0a3|Fix compiler warning.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|20f556e5|DynASM: Fix global label references||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|d1132afb|DynASM/ARM64: Add VREG support.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|66563bda|Fix build with busybox grep.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|3217240b|NetBSD: Use PROT_MPROTECT() and disable getentropy().||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|94422268|Allow disabling the serializer.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|b9d52396|BSD: Fix build with BSD grep.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|668b1896|Fix .bat file builds.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|d4a554d6|OSX: Fix build by hardcoding external frame unwinding.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|4c6b669c|String buffers, part 1: object serialization.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|836fb5bb|Reorganize lightuserdata interning code.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|da20ea45|Upgrade docs to HTML5. It's about time.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|ad65934f|FFI: Handle zero-fill of struct-of-NYI.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|ebc4919a|ARM64: Improve generation of immediates.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|33e3f4ba|Detect inconsistent renames even in the presence of sunk values.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|a32aeadc|Handle on-trace OOM errors from helper functions.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|ddd0fd8f|Use weak guards for on-trace allocations.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|de89c602|PPC: Fix GG_State loads.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|dbb78630|MIPS: Fix handling of long-range spare jumps.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|e1319361|Cleanup and enable external unwinding for more platforms.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|5ccfe94f|Remove specific version numbers from the docs.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|78773699|iOS: Don't use getentropy() since it's disallowed in the App Store.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|67dbec82|Linux/ARM64: Make mremap() non-moving due to VA space woes.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|9b000309|Clarify macOS build instructions.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|f47c864b|Bump copyright date.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|31343597|Fix trace exit register dump for some archs.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|ee855749|Documentation cleanup.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|56c04acc|FFI: Fix recording of union initialization.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|d67ff15a|x64: Fix __call metamethod return dispatch.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|377a8488|Fix binary number literal parsing.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|a50262c4|Fix warning.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|7aa3e313|Fix warning.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|05046655|Minor changes and https-ify links.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|5c46f477|Fix snapshot PC when linking to BC_JLOOP that was a BC_RET*.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|de6b1a11|Ensure full init of IR_NOP instructions.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|e9af1abe|Add support for full-range 64 bit lightuserdata.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|e67e2040|ARM64: Followup fix for exit branch patching.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|e8ec6fe9|Prevent patching of the GC exit check branch.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|03a7ebca|x64: Fix 64 bit shift code generation.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|dd0f09f9|Another fix for lua_yield() from C hook.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|881d02d3|Mark CONV as non-weak, to prevent elimination of its side-effect.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|dd5032ed|Fix lua_yield() from C hook.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|412d5a40|DynASM/x86: Fix VREG support.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|90e65514|Limit path length passed to C library loader.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|ff1e72ac|LJ_GC64: Always snapshot functions for non-base frames.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|e296f56b|Call error function on rethrow after trace exit.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|12ab5969|Fix handling of errors during snapshot restore.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|2211f6f9|ARM: Ensure relative GG_State element alignment differently.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|c4b1e0fe|Fix Makefile dependencies.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|570e758c|Handle old OSX/iOS without getentropy().||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|7eb96843|Add FAQ about sandboxing. Minor fixes.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|53f82e6e|Fix frame traversal for __gc handler frames.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|384d6d56|Fix Clang build.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|18eef08f|Android/ARM: Fix build with recent NDK.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|e1e3034c|Fix compiler warning.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|5ef9e452|Fix OSX build.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|67654be5|Follow-up fix for iOS build.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|2e2fb8f6|OSX/iOS: Handle iOS simulator and ARM64 Macs.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|471f8936|Fix pointer check for non-GC64 mode.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|17fb96d9|Windows: Fix NtAllocateVirtualMemory prototype.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|2e68e1fc|Add jit.security().||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|ff34b48d|Redesign and harden string interning.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|a44f53ac|Use a securely seeded global PRNG for the VM.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|34e53736|Cleanup some arch defines and fix builds.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|d333b1a6|ARM: Implement FLOAD from GG_State.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|8ae5170c|Improve assertions.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|f5b0fff5|Fix debug.debug() for non-string errors.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|1a4ff131|Optimize table length computation with hinting.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|b2307c8a|Remove pow() splitting and cleanup backends.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|5655be45|Cleanup math function compilation and fix inconsistencies.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|2f3f0788|Fix bytecode register allocation for comparisons.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|d75e2627|Don't compile math.modf() anymore.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|03208c81|Fix math.min()/math.max() inconsistencies.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|1e6e8aaa|Fix narrowing of unary minus.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|0eddcbea|Cleanup CPU detection and tuning for old CPUs.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|5bf0da3d|ARM64: Fix {AHUV}LOAD specialized to nil/false/true.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|ae20998f|ARM, ARM64, PPC: Fix TSETR fallback.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|322db020|Remove unused file.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|cc4bbec4|FFI: Always fall back to metamethods for cdata length/concat.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|92c011b5|Windows: Make actual use of internal allocator optimization.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|179cf2eb|Fix overflow check in unpack().||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|db0b7ec1|Fix Windows make clean.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|9143e864|FFI/ARM64: Fix pass-by-value struct calling conventions.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|e613105c|Fix write barrier for lua_setupvalue() and debug.setupvalue().||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|0ad60ccb|Make string to number conversions fail on NUL char.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|522d2073|x86/x64: Fix loop realignment.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|bd907032|Documentation cleanup.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|18c9cf7d|Fix POSIX install with missing or incompatible ldconfig.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|62903bac|Fix C file generation in jit.bcsave.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|38a5ed4b|Bump copyright date.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|981ec8d2|Remove support for de-facto dead archs.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|9749952b|DynASM/x86: Fix BMI instructions.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|54484e25|Minor fixes.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|94d0b530|MIPS: Add MIPS64 R6 port.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|dfa692b7|Fix string.char() recording with no arguments.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|e49863ed|Followup fix for embedded bytecode loader.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|82033996|Fix embedded bytecode loader.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|0bee44c9|Properly fix pointer diff in string.find().||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|bd00094c|x64: Enable LJ_GC64 mode by default.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|70f4b15e|FFI: Eliminate hardcoded string hashes.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|92fa45f9|Fix interaction between profiler hooks and finalizers.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|9600e431|Don't use STRREF for pointer diff in string.find().||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|45a7e507|Fix tonumber("-0").||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|de48d000|Fix hash table chaining (again).||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|324aef08|Typo.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|41a25efc|Fix declarations of _BitScanForward/_BitScanReverse.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|46a1b268|Add stricter check for print() vs. tostring() shortcut.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|16e5605e|Prevent integer overflow while parsing long strings.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|e0388e6c|Fix stack check when recording BC_VARG.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|1d1bac5a|FFI: Add missing write barrier on C library index update.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|478bcfe5|FFI: Workaround for platform dlerror() returning NULL.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|44382e83|OSX: Use __thread attribute.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|8961a92d|OSX: Don't set a default MACOSX_DEPLOYMENT_TARGET.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|eba58685|Build MinGW import library, too.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|c43b6a91|Fix MinGW make clean.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|08272de5|Update Android and iOS build docs.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|a75d13c6|Add note about the unsuitabilty of math.random() for crypto.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|c6c6e3b4|Update MSVC build script and docs.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|3ece3a3e|More recent MSVC is partially C99 compliant.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|c4e15b45|Fix narrowing of conversions to U32.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|8755e0b7|Fix unsinking of 64 bit constants.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|20ac817a|Fix bytecode dump unpatching.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|0cd643d7|Fix debug.getinfo() argument check.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|51e01393|MIPS: Fix delay slot hint.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|d4c0c6e1|Fix TNEW load forwarding with instable types.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|9bd5a722|ARM: Fix GCC 7 -Wimplicit-fallthrough warnings.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|5802ab56|ARM: Fix condition code check fusion.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|b33e3f2d|ARM64: Avoid side-effects of constant rematerialization.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|f0e865dd|Improve luaL_addlstring().||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|fc63c938|Fix os.date() for wider libc strftime() compatibility.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|61464b0a|Fix MinGW build.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|5c911998|DynASM/MIPS: Fix shadowed variable.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|20e4c529|DynASM/PPC: Fix shadowed variable.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|380e4409|Fix overflow of snapshot map offset.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|3404183e|Better detection of MinGW build.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|0a9ff94c|Actually implement maxirconst trace limit.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|9c1b6378|MIPS/MIPS64: Fix TSETR barrier (again).||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|646148e7|Fix memory probing allocator to check for valid end address, too.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|26f10238|DynASM/x86: Fix vroundps/vroundpd encoding.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|9b410621|DynASM: Fix warning.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|9da06535|ARM64: Fix exit stub patching.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|c785131c|ARM64: Fix write barrier in BC_USETS.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|c3c54ce1|Windows: Add UWP support, part 1.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|a5a89ab5|From Lua 5.3: assert() accepts any type of error object.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|55f70823|x86: Disassemble FMA3 instructions.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|cc299958|DynASM/x86: Add FMA3 instructions.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|b025b01c|PPC/NetBSD: Fix endianess check.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|fb5e522f|x86/x64: Check for jcc when using xor r,r in emit_loadi().||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|f5d424af|FFI: Make FP to U64 conversions match JIT backend behavior.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|cf7a0540|Bump copyright date to 2018.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|02b52198|FFI: Add tonumber() specialization for failed conversions.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|f3cf0d6e|Give expected results for negative non-base-10 numbers in tonumber().||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|fe651bf6|DynASM/x86: Add BMI1 and BMI2 instructions.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|046129db|Fix rechaining of pseudo-resurrected string keys.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|03cd5aa7|Clear stack after print_jit_status() in CLI.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|d4ee8034|Fix GCC 7 -Wimplicit-fallthrough warnings.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|b03a56f2|FFI: Don't assert on #1LL (5.2 compatibility mode only).||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|8071aa4a|MIPS64: Fix soft-float +-0.0 vs. +-0.0 comparison.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|c88602f0|Fix LuaJIT API docs for LUAJIT_MODE_*.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|9eaad857|Fix ARMv8 (32 bit subset) detection.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|430d9f8f|Fix string.format("%c", 0).||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|58d0dde0|Fix IR_BUFPUT assembly.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|ea7071d3|MIPS64: Fix xpcall() error case.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|d417ded1|ARM64: Fix xpcall() error case (really).||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|7dbf0b05|Fix saved bytecode encapsulated in ELF objects.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|33082a6f|ARM64: Fix xpcall() error case.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|99cdfbf6|MIPS64: Fix register allocation in assembly of HREF.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|06cd9fce|ARM64: Fix assembly of HREFK.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|9f0caad0|Fix FOLD rule for strength reduction of widening.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|850f8c59|LJ_GC64: Make ASMREF_L references 64 bit.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|b4ed3219|LJ_GC64: Fix ir_khash for non-string GCobj.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|0c0e7b16|DynASM/x86: Fix potential REL_A overflow.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|bf12f1da|MIPS64: Hide internal function.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|05fbdf56|x64/LJ_GC64: Fix type-check-only variant of SLOAD.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|71b7bc88|PPC: Add soft-float support to JIT compiler backend.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|6b082485|x64/LJ_GC64: Fix fallback case of asm_fuseloadk64().||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|f3d75075|Use https for freelists.org links.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|fd37da0d|PPC: Add soft-float support to interpreter.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|7e662e4f|x64/LJ_GC64: Fix emit_rma().||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|82151a45|Modify fix for warning from 'ar'.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|6a71e71c|Remove unused define.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|b0ecc6dd|FreeBSD/x64: Avoid changing resource limits, if not needed.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|a057a07a|MIPS64: Add soft-float support to JIT compiler backend.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|c7c3c4da|MIPS: Fix handling of spare long-range jump slots.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|7381b620|MIPS: Use precise search for exit jump patching.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|630ff319|Add missing LJ_MAX_JSLOTS check.||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
-|1c89933f|Fix LJ_MAX_JSLOTS assertion in rec_check_slots().||<li align=center>- [ ] </li>|<li align=center>- [ ] </li>||
+|LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
+|-|-|-|-|-|-|-|
+|[4216bdfb](https://github.com/LuaJIT/LuaJIT/commit/4216bdfb)|DynASM/ARM64: Fix LSL/BFI* encoding with variable shifts.|[lj-715](https://github.com/LuaJIT/LuaJIT/pull/715)|arm64|any|[from the original PR](https://github.com/LuaJIT/LuaJIT/pull/715#issue-661555507)||
+|[52449e2a](https://github.com/LuaJIT/LuaJIT/commit/52449e2a)|Fix MinGW static build.|[lj-713](https://github.com/LuaJIT/LuaJIT/issues/713)|any|Windows|||
+|[7d267973](https://github.com/LuaJIT/LuaJIT/commit/7d267973)|Fix dependencies.||any|any|||
+|[65ff33a4](https://github.com/LuaJIT/LuaJIT/commit/65ff33a4)|Fix IR_BUFHDR assembly.||any|any|||
+|[1b7171c3](https://github.com/LuaJIT/LuaJIT/commit/1b7171c3)|FFI: Support FFI numbers in string.format() and buf:putf().||any|any|||
+|[69138082](https://github.com/LuaJIT/LuaJIT/commit/69138082)|ARM64: More improvements to the generation of immediates.||arm64|any|||
+|[a119497b](https://github.com/LuaJIT/LuaJIT/commit/a119497b)|String buffers, part 2d: basic string buffer methods.||any|any|||
+|[edd5cbad](https://github.com/LuaJIT/LuaJIT/commit/edd5cbad)|String buffers, part 2c: abstract out string.format.||any|any|||
+|[50d6883e](https://github.com/LuaJIT/LuaJIT/commit/50d6883e)|Abstract out on-demand loading of FFI library.||any|any|||
+|[61990cef](https://github.com/LuaJIT/LuaJIT/commit/61990cef)|String buffers, part 2b: Add extended string buffers. Use in serializer.||any|any|||
+|[394fb626](https://github.com/LuaJIT/LuaJIT/commit/394fb626)|String buffers, part 2a: internal SBuf reorg. Use full pointers.||any|any|||
+|[ae533e3a](https://github.com/LuaJIT/LuaJIT/commit/ae533e3a)|FFI: Fix dangling reference to CType.||any|any|||
+|[c2cfa042](https://github.com/LuaJIT/LuaJIT/commit/c2cfa042)|PPC/PS3: Fix BC_ADD*/BC_SUB*.||ppc|PS3|||
+|[0e53a314](https://github.com/LuaJIT/LuaJIT/commit/0e53a314)|Fix use-def analysis for vararg functions.||any|any|||
+|[2801500a](https://github.com/LuaJIT/LuaJIT/commit/2801500a)|Fix use-def analysis for BC_VARG.|[lj-704](https://github.com/LuaJIT/LuaJIT/issues/704)|any|any|[from the original issue](https://sharex.thevacuumof.space/2021/05/luajit-bug.tar.gz)||
+|[5783ba1b](https://github.com/LuaJIT/LuaJIT/commit/5783ba1b)|DynASM/ARM64: Fix ADRP encoding with absolute address.||arm64|any|||
+|[44684fa7](https://github.com/LuaJIT/LuaJIT/commit/44684fa7)|Fix compiler warnings.||any|any|||
+|[8dc3cd6c](https://github.com/LuaJIT/LuaJIT/commit/8dc3cd6c)|DynASM: Bump version to 1.5.0.||any|any|||
+|[0f8a340c](https://github.com/LuaJIT/LuaJIT/commit/0f8a340c)|DynASM/ARM64: Add .long expr. Add .quad/.addr expr + refs.|[lj-683](https://github.com/LuaJIT/LuaJIT/pull/683)|arm64|any|||
+|[1449663e](https://github.com/LuaJIT/LuaJIT/commit/1449663e)|DynASM/x86: Fix x64 .aword refs. Add .qword, .quad, .addr and .long.|[lj-683](https://github.com/LuaJIT/LuaJIT/pull/683)|x86|any|[from the original PR](https://github.com/LuaJIT/LuaJIT/pull/683#issue-606428531)||
+|[521b3675](https://github.com/LuaJIT/LuaJIT/commit/521b3675)|FFI/ARM64/OSX: Fix vararg call handling.|<ul><li>[lj-695](https://github.com/LuaJIT/LuaJIT/pull/695)</li><li>[gh-6066](https://github.com/tarantool/tarantool/issues/6066)</li></ul>|arm64|OSX|[from the original PR](https://github.com/LuaJIT/LuaJIT/pull/695#issue-628153227)|[fa581e9f](https://github.com/tarantool/luajit/commit/fa581e9f)|
+|[431e81cd](https://github.com/LuaJIT/LuaJIT/commit/431e81cd)|Add FAQ about table iteration order.|[lj-693](https://github.com/LuaJIT/LuaJIT/issues/693)|any|any|||
+|[75ee3a61](https://github.com/LuaJIT/LuaJIT/commit/75ee3a61)|Prevent compile of __concat with tailcall to fast function.|[lj-690](https://github.com/LuaJIT/LuaJIT/issues/690)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/690#issue-863684503)||
+|[de772054](https://github.com/LuaJIT/LuaJIT/commit/de772054)|Fix IR_RENAME snapshot number. Follow-up fix for a32aeadc.|[lj-688](https://github.com/LuaJIT/LuaJIT/issues/688)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/688#issuecomment-822450441)||
+|[5374a0a3](https://github.com/LuaJIT/LuaJIT/commit/5374a0a3)|Fix compiler warning.|[lj-689](https://github.com/LuaJIT/LuaJIT/issues/689)|any/LJ_GC64|any|||
+|[20f556e5](https://github.com/LuaJIT/LuaJIT/commit/20f556e5)|DynASM: Fix global label references||arm/arm64/mips/ppc|any|||
+|[d1132afb](https://github.com/LuaJIT/LuaJIT/commit/d1132afb)|DynASM/ARM64: Add VREG support.||arm64|any|||
+|[66563bda](https://github.com/LuaJIT/LuaJIT/commit/66563bda)|Fix build with busybox grep.|[lj-682](https://github.com/LuaJIT/LuaJIT/issues/682)|||||
+|[3217240b](https://github.com/LuaJIT/LuaJIT/commit/3217240b)|NetBSD: Use PROT_MPROTECT() and disable getentropy().|[lj-681](https://github.com/LuaJIT/LuaJIT/pull/681)|any|NetBSD|||
+|[94422268](https://github.com/LuaJIT/LuaJIT/commit/94422268)|Allow disabling the serializer.||any|any|||
+|[b9d52396](https://github.com/LuaJIT/LuaJIT/commit/b9d52396)|BSD: Fix build with BSD grep.|[lj-678](https://github.com/LuaJIT/LuaJIT/issues/678)|any|BSD|||
+|[668b1896](https://github.com/LuaJIT/LuaJIT/commit/668b1896)|Fix .bat file builds.||any|Windows/XBOX/PS|||
+|[d4a554d6](https://github.com/LuaJIT/LuaJIT/commit/d4a554d6)|OSX: Fix build by hardcoding external frame unwinding.|[lj-677](https://github.com/LuaJIT/LuaJIT/issues/677)|any|OSX|||
+|[4c6b669c](https://github.com/LuaJIT/LuaJIT/commit/4c6b669c)|String buffers, part 1: object serialization.||any|any|||
+|[836fb5bb](https://github.com/LuaJIT/LuaJIT/commit/836fb5bb)|Reorganize lightuserdata interning code.||any|any|||
+|[da20ea45](https://github.com/LuaJIT/LuaJIT/commit/da20ea45)|Upgrade docs to HTML5. It's about time.||any|any|||
+|[ad65934f](https://github.com/LuaJIT/LuaJIT/commit/ad65934f)|FFI: Handle zero-fill of struct-of-NYI.|<ul><li>[lj-672](https://github.com/LuaJIT/LuaJIT/issues/672)</li><li>[gh-4630](https://github.com/tarantool/tarantool/issues/4630)</li><li>[gh-5885](https://github.com/tarantool/tarantool/issues/5885)</li></ul>|any|any|[from the LuaJIT issue](https://github.com/LuaJIT/LuaJIT/files/6161651/ffinew.lua.txt)||
+|[ebc4919a](https://github.com/LuaJIT/LuaJIT/commit/ebc4919a)|ARM64: Improve generation of immediates.||arm64|any|||
+|[33e3f4ba](https://github.com/LuaJIT/LuaJIT/commit/33e3f4ba)|Detect inconsistent renames even in the presence of sunk values.|<ul><li>[lj-584](https://github.com/LuaJIT/LuaJIT/issues/584)</li><li>[gh-4252](https://github.com/tarantool/tarantool/issues/4252)</li><li>[gh-5118](https://github.com/tarantool/tarantool/issues/5118)</li></ul>|any|any|[from the LuaJIT issue](https://gist.github.com/igormunkin/18cb6afe5a495bce31f772d453f3117e#file-4252-lua) (need to be adjusted for Tarantool after memprof introducing)||
+|[a32aeadc](https://github.com/LuaJIT/LuaJIT/commit/a32aeadc)|Handle on-trace OOM errors from helper functions.|<ul><li>[lj-501](https://github.com/LuaJIT/LuaJIT/issues/501)</li><li>[gh-562](https://github.com/tarantool/tarantool/issues/562)</li><li>[gh-843](https://github.com/tarantool/tarantool/issues/843)</li><li>[gh-4506](https://github.com/tarantool/tarantool/issues/4506)</li><li>[gh-4671](https://github.com/tarantool/tarantool/issues/4671)</li><li>[gh-5630](https://github.com/tarantool/tarantool/issues/5630)</li></ul>|any|any|[from the LuaJIT issue](https://github.com/LuaJIT/LuaJIT/issues/501#issue-456907907)||
+|[ddd0fd8f](https://github.com/LuaJIT/LuaJIT/commit/ddd0fd8f)|Use weak guards for on-trace allocations.||any|any|||
+|[de89c602](https://github.com/LuaJIT/LuaJIT/commit/de89c602)|PPC: Fix GG_State loads.||ppc|any|||
+|[dbb78630](https://github.com/LuaJIT/LuaJIT/commit/dbb78630)|MIPS: Fix handling of long-range spare jumps.||mips/mips64|any|||
+|[e1319361](https://github.com/LuaJIT/LuaJIT/commit/e1319361)|Cleanup and enable external unwinding for more platforms.||any|OSX/Windows/Cygwin|||
+|[5ccfe94f](https://github.com/LuaJIT/LuaJIT/commit/5ccfe94f)|Remove specific version numbers from the docs.||any|any||[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/501#issue-456907907)|
+|[78773699](https://github.com/LuaJIT/LuaJIT/commit/78773699)|iOS: Don't use getentropy() since it's disallowed in the App Store.|[lj-668](https://github.com/LuaJIT/LuaJIT/issues/668)|any|iOS|||
+|[67dbec82](https://github.com/LuaJIT/LuaJIT/commit/67dbec82)|Linux/ARM64: Make mremap() non-moving due to VA space woes.|[lj-671](https://github.com/LuaJIT/LuaJIT/issues/671)|arm64|Linux|[from the original issue](https://github.com/raymond-w-ko/luajit-aarch64-crash-test-case)||
+|[9b000309](https://github.com/LuaJIT/LuaJIT/commit/9b000309)|Clarify macOS build instructions.|<ul><li>[lj-653](https://github.com/LuaJIT/LuaJIT/issues/653)</li><li>[lj-654](https://github.com/LuaJIT/LuaJIT/issues/654)</li></ul>|any|OSX|||
+|[f47c864b](https://github.com/LuaJIT/LuaJIT/commit/f47c864b)|Bump copyright date.||any|any|||
+|[31343597](https://github.com/LuaJIT/LuaJIT/commit/31343597)|Fix trace exit register dump for some archs.||arm64/mips/mips64/x64|any|||
+|[ee855749](https://github.com/LuaJIT/LuaJIT/commit/ee855749)|Documentation cleanup.|<ul><li>[lj-600](https://github.com/LuaJIT/LuaJIT/issues/600)</li><li>[lj-618](https://github.com/LuaJIT/LuaJIT/issues/618)</li></ul>|any|any|||
+|[56c04acc](https://github.com/LuaJIT/LuaJIT/commit/56c04acc)|FFI: Fix recording of union initialization.|[lj-650](https://github.com/LuaJIT/LuaJIT/pull/650)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/pull/650#issue-546000465)||
+|[d67ff15a](https://github.com/LuaJIT/LuaJIT/commit/d67ff15a)|x64: Fix __call metamethod return dispatch.|<ul><li>[lj-636](https://github.com/LuaJIT/LuaJIT/pull/636)</li><li>[gh-4518](https://github.com/tarantool/tarantool/issues/4518)</li><li>[gh-4649](https://github.com/tarantool/tarantool/issues/4649)</li></ul>|x86 (on x64)|any||[1672bdc0](https://github.com/tarantool/luajit/commit/1672bdc0)|
+|[377a8488](https://github.com/LuaJIT/LuaJIT/commit/377a8488)|Fix binary number literal parsing.||any|any|||
+|[a50262c4](https://github.com/LuaJIT/LuaJIT/commit/a50262c4)|Fix warning.||any|OSX/BSD/Solaris/Cygwin|||
+|[7aa3e313](https://github.com/LuaJIT/LuaJIT/commit/7aa3e313)|Fix warning.||any|any|||
+|[05046655](https://github.com/LuaJIT/LuaJIT/commit/05046655)|Minor changes and https-ify links.||any|any|||
+|[5c46f477](https://github.com/LuaJIT/LuaJIT/commit/5c46f477)|Fix snapshot PC when linking to BC_JLOOP that was a BC_RET*.|<ul><li>[lj-615](https://github.com/LuaJIT/LuaJIT/issues/615)</li><li>[lj-624](https://github.com/LuaJIT/LuaJIT/issues/624)</li></ul>|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/files/5310519/test.zip)||
+|[de6b1a11](https://github.com/LuaJIT/LuaJIT/commit/de6b1a11)|Ensure full init of IR_NOP instructions.|[lj-624](https://github.com/LuaJIT/LuaJIT/issues/624)|any|any|||
+|[e9af1abe](https://github.com/LuaJIT/LuaJIT/commit/e9af1abe)|Add support for full-range 64 bit lightuserdata.|<ul><li>[lj-49](https://github.com/LuaJIT/LuaJIT/issues/49)</li><li>[lj-450](https://github.com/LuaJIT/LuaJIT/issues/450)</li><li>[lj-230](https://github.com/LuaJIT/LuaJIT/pull/230)</li><li>[lj-328](https://github.com/LuaJIT/LuaJIT/pull/328)</li><li>[lj-329](https://github.com/LuaJIT/LuaJIT/pull/329)</li><li>[lj-341](https://github.com/LuaJIT/LuaJIT/pull/341)</li><li>[lj-381](https://github.com/LuaJIT/LuaJIT/pull/381)</li><li>[gh-2712](https://github.com/tarantool/tarantool/issues/2712)</li></ul>|any|any|||
+|[e67e2040](https://github.com/LuaJIT/LuaJIT/commit/e67e2040)|ARM64: Followup fix for exit branch patching.|[lj-623](https://github.com/LuaJIT/LuaJIT/issues/623)|arm64|any|||
+|[e8ec6fe9](https://github.com/LuaJIT/LuaJIT/commit/e8ec6fe9)|Prevent patching of the GC exit check branch.|[lj-622](https://github.com/LuaJIT/LuaJIT/issues/622)|||<ul><li>[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/622#issue-708528345)</li><li>[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/622#issuecomment-698635066)</li></ul>||
+|[03a7ebca](https://github.com/LuaJIT/LuaJIT/commit/03a7ebca)|x64: Fix 64 bit shift code generation.||x64|any|||
+|[dd0f09f9](https://github.com/LuaJIT/LuaJIT/commit/dd0f09f9)|Another fix for lua_yield() from C hook.||any/LJ_GC64||||
+|[881d02d3](https://github.com/LuaJIT/LuaJIT/commit/881d02d3)|Mark CONV as non-weak, to prevent elimination of its side-effect.||any|any|||
+|[dd5032ed](https://github.com/LuaJIT/LuaJIT/commit/dd5032ed)|Fix lua_yield() from C hook.||any/LJ_GC64|any|||
+|[412d5a40](https://github.com/LuaJIT/LuaJIT/commit/412d5a40)|DynASM/x86: Fix VREG support.|[lj-617](https://github.com/LuaJIT/LuaJIT/issues/617)|x86|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/617#issue-699668491)||
+|[90e65514](https://github.com/LuaJIT/LuaJIT/commit/90e65514)|Limit path length passed to C library loader.||any|any|||
+|[ff1e72ac](https://github.com/LuaJIT/LuaJIT/commit/ff1e72ac)|LJ_GC64: Always snapshot functions for non-base frames.|[lj-611](https://github.com/LuaJIT/LuaJIT/issues/611)|any/LJ_GC64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/611#issuecomment-679228156)||
+|[e296f56b](https://github.com/LuaJIT/LuaJIT/commit/e296f56b)|Call error function on rethrow after trace exit.|[lj-603](https://github.com/LuaJIT/LuaJIT/issues/603)|arm/mips/ppc/x86|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/603#issue-656251924)||
+|[12ab5969](https://github.com/LuaJIT/LuaJIT/commit/12ab5969)|Fix handling of errors during snapshot restore.||any|any|||
+|[2211f6f9](https://github.com/LuaJIT/LuaJIT/commit/2211f6f9)|ARM: Ensure relative GG_State element alignment differently.|[lj-608](https://github.com/LuaJIT/LuaJIT/issues/608)|arm|any|||
+|[c4b1e0fe](https://github.com/LuaJIT/LuaJIT/commit/c4b1e0fe)|Fix Makefile dependencies.|[lj-546](https://github.com/LuaJIT/LuaJIT/pull/546)|any|any|||
+|[570e758c](https://github.com/LuaJIT/LuaJIT/commit/570e758c)|Handle old OSX/iOS without getentropy().|[lj-602](https://github.com/LuaJIT/LuaJIT/issues/602)|any|OSX/iOS|||
+|[7eb96843](https://github.com/LuaJIT/LuaJIT/commit/7eb96843)|Add FAQ about sandboxing. Minor fixes.|[lj-600](https://github.com/LuaJIT/LuaJIT/issues/600)|any|any|||
+|[53f82e6e](https://github.com/LuaJIT/LuaJIT/commit/53f82e6e)|Fix frame traversal for __gc handler frames.|[lj-601](https://github.com/LuaJIT/LuaJIT/issues/601)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/601#issue-655086702)||
+|[384d6d56](https://github.com/LuaJIT/LuaJIT/commit/384d6d56)|Fix Clang build.||any|any|||
+|[18eef08f](https://github.com/LuaJIT/LuaJIT/commit/18eef08f)|Android/ARM: Fix build with recent NDK.|[lj-594](https://github.com/LuaJIT/LuaJIT/issues/594)|arm|Android|||
+|[e1e3034c](https://github.com/LuaJIT/LuaJIT/commit/e1e3034c)|Fix compiler warning.||any|any|||
+|[5ef9e452](https://github.com/LuaJIT/LuaJIT/commit/5ef9e452)|Fix OSX build.|[lj-592](https://github.com/LuaJIT/LuaJIT/issues/592)|any|OSX/BSD/Solaris/Cygwin|||
+|[67654be5](https://github.com/LuaJIT/LuaJIT/commit/67654be5)|Follow-up fix for iOS build.||any|iOS|||
+|[2e2fb8f6](https://github.com/LuaJIT/LuaJIT/commit/2e2fb8f6)|OSX/iOS: Handle iOS simulator and ARM64 Macs.|[gh-6065](https://github.com/tarantool/tarantool/issues/6065)|arm64|OSX/iOS||[931e94d2](https://github.com/tarantool/luajit/commit/931e94d2)|
+|[471f8936](https://github.com/LuaJIT/LuaJIT/commit/471f8936)|Fix pointer check for non-GC64 mode.||any|any|||
+|[17fb96d9](https://github.com/LuaJIT/LuaJIT/commit/17fb96d9)|Windows: Fix NtAllocateVirtualMemory prototype.||any|Windows|||
+|[2e68e1fc](https://github.com/LuaJIT/LuaJIT/commit/2e68e1fc)|Add jit.security().||any|any|||
+|[ff34b48d](https://github.com/LuaJIT/LuaJIT/commit/ff34b48d)|Redesign and harden string interning.|<ul><li>[lj-168](https://github.com/LuaJIT/LuaJIT/issues/168)</li><li>[lj-171](https://github.com/LuaJIT/LuaJIT/issues/171)</li><li>[lj-169](https://github.com/LuaJIT/LuaJIT/pull/169)</li><li>[lj-174](https://github.com/LuaJIT/LuaJIT/pull/174)</li><li>[lj-243](https://github.com/LuaJIT/LuaJIT/pull/243)</li><li>[lj-247](https://github.com/LuaJIT/LuaJIT/pull/247)</li><li>[lj-294](https://github.com/LuaJIT/LuaJIT/pull/294)</li></ul>|any|any|[from the lj-174 PR](https://gist.github.com/funny-falcon/685dbfaea16b5919e6c84ab1b156d2f6)|partially applied by [61404040](https://github.com/tarantool/luajit/commit/61404040)|
+|[a44f53ac](https://github.com/LuaJIT/LuaJIT/commit/a44f53ac)|Use a securely seeded global PRNG for the VM.|<ul><li>[lj-284](https://github.com/LuaJIT/LuaJIT/issues/284)</li><li>[lj-285](https://github.com/LuaJIT/LuaJIT/issues/285)</li></ul>|||||
+|[34e53736](https://github.com/LuaJIT/LuaJIT/commit/34e53736)|Cleanup some arch defines and fix builds.||any|POSIX/Solaris|||
+|[d333b1a6](https://github.com/LuaJIT/LuaJIT/commit/d333b1a6)|ARM: Implement FLOAD from GG_State.|[lj-226](https://github.com/LuaJIT/LuaJIT/issues/226)|arm/LJ_GC64|any|||
+|[8ae5170c](https://github.com/LuaJIT/LuaJIT/commit/8ae5170c)|Improve assertions.||any|any|||
+|[f5b0fff5](https://github.com/LuaJIT/LuaJIT/commit/f5b0fff5)|Fix debug.debug() for non-string errors.|[lj-586](https://github.com/LuaJIT/LuaJIT/issues/586)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/586#issue-633253677)||
+|[1a4ff131](https://github.com/LuaJIT/LuaJIT/commit/1a4ff131)|Optimize table length computation with hinting.||any|any|||
+|[b2307c8a](https://github.com/LuaJIT/LuaJIT/commit/b2307c8a)|Remove pow() splitting and cleanup backends.|[lj-9](https://github.com/LuaJIT/LuaJIT/issues/9)|any|any|||
+|[5655be45](https://github.com/LuaJIT/LuaJIT/commit/5655be45)|Cleanup math function compilation and fix inconsistencies.||any|any|||
+|[2f3f0788](https://github.com/LuaJIT/LuaJIT/commit/2f3f0788)|Fix bytecode register allocation for comparisons.||any|any|||
+|[d75e2627](https://github.com/LuaJIT/LuaJIT/commit/d75e2627)|Don't compile math.modf() anymore.||any|any|||
+|[03208c81](https://github.com/LuaJIT/LuaJIT/commit/03208c81)|Fix math.min()/math.max() inconsistencies.||any|any|||
+|[1e6e8aaa](https://github.com/LuaJIT/LuaJIT/commit/1e6e8aaa)|Fix narrowing of unary minus.||any|any|||
+|[0eddcbea](https://github.com/LuaJIT/LuaJIT/commit/0eddcbea)|Cleanup CPU detection and tuning for old CPUs.|[lj-24](https://github.com/LuaJIT/LuaJIT/issues/24)|arm/mips/ppc/x64/x86|any|||
+|[5bf0da3d](https://github.com/LuaJIT/LuaJIT/commit/5bf0da3d)|ARM64: Fix {AHUV}LOAD specialized to nil/false/true.||arm64|any|||
+|[ae20998f](https://github.com/LuaJIT/LuaJIT/commit/ae20998f)|ARM, ARM64, PPC: Fix TSETR fallback.|[lj-583](https://github.com/LuaJIT/LuaJIT/pull/583)|arm/arm64/ppc|any|[from the original PR](https://github.com/LuaJIT/LuaJIT/pull/583#issue-417727765)||
+|[322db020](https://github.com/LuaJIT/LuaJIT/commit/322db020)|Remove unused file.||ppcspe|any|||
+|[cc4bbec4](https://github.com/LuaJIT/LuaJIT/commit/cc4bbec4)|FFI: Always fall back to metamethods for cdata length/concat.||any|any|||
+|[92c011b5](https://github.com/LuaJIT/LuaJIT/commit/92c011b5)|Windows: Make actual use of internal allocator optimization.|[lj-580](https://github.com/LuaJIT/LuaJIT/issues/580)|any|Windows|||
+|[179cf2eb](https://github.com/LuaJIT/LuaJIT/commit/179cf2eb)|Fix overflow check in unpack().|[lj-574](https://github.com/LuaJIT/LuaJIT/pull/574)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/pull/574#issue-403133131)||
+|[db0b7ec1](https://github.com/LuaJIT/LuaJIT/commit/db0b7ec1)|Fix Windows make clean.|[lj-561](https://github.com/LuaJIT/LuaJIT/issues/561)|any|Windows|||
+|[9143e864](https://github.com/LuaJIT/LuaJIT/commit/9143e864)|FFI/ARM64: Fix pass-by-value struct calling conventions.|[lj-565](https://github.com/LuaJIT/LuaJIT/issues/565)|arm64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/565#issue-581974876)||
+|[e613105c](https://github.com/LuaJIT/LuaJIT/commit/e613105c)|Fix write barrier for lua_setupvalue() and debug.setupvalue().||any|any|||
+|[0ad60ccb](https://github.com/LuaJIT/LuaJIT/commit/0ad60ccb)|Make string to number conversions fail on NUL char.|<ul><li>[lj-558](https://github.com/LuaJIT/LuaJIT/pull/558)</li><li>[gh-4773](https://github.com/tarantool/tarantool/issues/4773)</li></ul>|any|any|[from the PR to LuaJIT](https://github.com/LuaJIT/LuaJIT/pull/558#issue-374459582)|[c6330044](https://github.com/tarantool/luajit/commit/c6330044)|
+|[522d2073](https://github.com/LuaJIT/LuaJIT/commit/522d2073)|x86/x64: Fix loop realignment.|[lj-556](https://github.com/LuaJIT/LuaJIT/issues/556)|x86/x64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/556#issue-558543081)||
+|[bd907032](https://github.com/LuaJIT/LuaJIT/commit/bd907032)|Documentation cleanup.||any|any|||
+|[18c9cf7d](https://github.com/LuaJIT/LuaJIT/commit/18c9cf7d)|Fix POSIX install with missing or incompatible ldconfig.|<ul><li>[lj-515](https://github.com/LuaJIT/LuaJIT/issues/515)</li><li>[lj-552](https://github.com/LuaJIT/LuaJIT/issues/552)</li></ul>|any|POSIX|||
+|[62903bac](https://github.com/LuaJIT/LuaJIT/commit/62903bac)|Fix C file generation in jit.bcsave.|[lj-551](https://github.com/LuaJIT/LuaJIT/pull/551)|any|any|||
+|[38a5ed4b](https://github.com/LuaJIT/LuaJIT/commit/38a5ed4b)|Bump copyright date.||any|any|||
+|[981ec8d2](https://github.com/LuaJIT/LuaJIT/commit/981ec8d2)|Remove support for de-facto dead archs.||ppc64|any|||
+|[9749952b](https://github.com/LuaJIT/LuaJIT/commit/9749952b)|DynASM/x86: Fix BMI instructions.||x86|any|||
+|[54484e25](https://github.com/LuaJIT/LuaJIT/commit/54484e25)|Minor fixes.||any|any|||
+|[94d0b530](https://github.com/LuaJIT/LuaJIT/commit/94d0b530)|MIPS: Add MIPS64 R6 port.||mips/mips64|any|||
+|[dfa692b7](https://github.com/LuaJIT/LuaJIT/commit/dfa692b7)|Fix string.char() recording with no arguments.||any|any|||
+|[e49863ed](https://github.com/LuaJIT/LuaJIT/commit/e49863ed)|Followup fix for embedded bytecode loader.||any|any|||
+|[82033996](https://github.com/LuaJIT/LuaJIT/commit/82033996)|Fix embedded bytecode loader.||any|any|||
+|[0bee44c9](https://github.com/LuaJIT/LuaJIT/commit/0bee44c9)|Properly fix pointer diff in string.find().|<ul><li>[gh-4476](https://github.com/tarantool/tarantool/issues/4476)</li><li>[lj-540](https://github.com/LuaJIT/LuaJIT/issues/540)</li></ul>|any|any|<ul><li>[from the Tarantool issue](https://github.com/tarantool/tarantool/issues/4476#issue-489232344)</li><li>[from the LuaJIT issue](https://github.com/LuaJIT/LuaJIT/issues/540#issuecomment-567939376)</li></ul>|[98b1cfcc](https://github.com/tarantool/luajit/commit/98b1cfcc) (via slightly different fix)|
+|[bd00094c](https://github.com/LuaJIT/LuaJIT/commit/bd00094c)|x64: Enable LJ_GC64 mode by default.||x64/LJ_GC64|any|||
+|[70f4b15e](https://github.com/LuaJIT/LuaJIT/commit/70f4b15e)|FFI: Eliminate hardcoded string hashes.|[lj-242](https://github.com/LuaJIT/LuaJIT/pull/242)|any|any|||
+|[92fa45f9](https://github.com/LuaJIT/LuaJIT/commit/92fa45f9)|Fix interaction between profiler hooks and finalizers.|[lj-512](https://github.com/LuaJIT/LuaJIT/issues/512)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/512#issue-478598778)||
+|[9600e431](https://github.com/LuaJIT/LuaJIT/commit/9600e431)|Don't use STRREF for pointer diff in string.find().|<ul><li>[gh-4376](https://github.com/tarantool/tarantool/issues/4376)</li><li>[lj-505](https://github.com/LuaJIT/LuaJIT/issues/505)</li></ul>|any|any|[from the LuaJIT issue](https://github.com/LuaJIT/LuaJIT/issues/505#issue-472277174)|[587532e6](https://github.com/tarantool/luajit/commit/587532e6)|
+|[45a7e507](https://github.com/LuaJIT/LuaJIT/commit/45a7e507)|Fix tonumber("-0").|[lj-528](https://github.com/LuaJIT/LuaJIT/issues/528)|any|any|[from the original issue](https://gist.github.com/corsix/1fc9b13a2dd5f3659417b62dd54d4500)||
+|[de48d000](https://github.com/LuaJIT/LuaJIT/commit/de48d000)|Fix hash table chaining (again).|[lj-494](https://github.com/LuaJIT/LuaJIT/issues/494)|any|any|[from the original issue](https://gist.github.com/corsix/1fc9b13a2dd5f3659417b62dd54d4500)|[a7dc9e8d](https://github.com/tarantool/luajit/commit/a7dc9e8d) (not the original patch, but from luaresty repo)|
+|[324aef08](https://github.com/LuaJIT/LuaJIT/commit/324aef08)|Typo.||any|any|||
+|[41a25efc](https://github.com/LuaJIT/LuaJIT/commit/41a25efc)|Fix declarations of _BitScanForward/_BitScanReverse.|[lj-431](https://github.com/LuaJIT/LuaJIT/issues/431)|any|Windows|||
+|[46a1b268](https://github.com/LuaJIT/LuaJIT/commit/46a1b268)|Add stricter check for print() vs. tostring() shortcut.||any|any|||
+|[16e5605e](https://github.com/LuaJIT/LuaJIT/commit/16e5605e)|Prevent integer overflow while parsing long strings.||any|any|||
+|[e0388e6c](https://github.com/LuaJIT/LuaJIT/commit/e0388e6c)|Fix stack check when recording BC_VARG.|[gh-4053](https://github.com/tarantool/tarantool/issues/4053)|any|any||[5f0a43ac](https://github.com/tarantool/luajit/commit/5f0a43ac)|
+|[1d1bac5a](https://github.com/LuaJIT/LuaJIT/commit/1d1bac5a)|FFI: Add missing write barrier on C library index update.|<ul><li>[gh-3725](https://github.com/tarantool/tarantool/issues/3725)</li><li>[gh-3751](https://github.com/tarantool/tarantool/issues/3751)</li><li>[gh-3840](https://github.com/tarantool/tarantool/issues/3840)</li><li>[gh-3916](https://github.com/tarantool/tarantool/issues/3916)</li></ul>|any|any||[d92380ff](https://github.com/tarantool/luajit/commit/d92380ff)|
+|[478bcfe5](https://github.com/LuaJIT/LuaJIT/commit/478bcfe5)|FFI: Workaround for platform dlerror() returning NULL.|[lj-522](https://github.com/LuaJIT/LuaJIT/pull/522)|any|Adroid|||
+|[44382e83](https://github.com/LuaJIT/LuaJIT/commit/44382e83)|OSX: Use __thread attribute.|||OSX/OpenBSD|||
+|[8961a92d](https://github.com/LuaJIT/LuaJIT/commit/8961a92d)|OSX: Don't set a default MACOSX_DEPLOYMENT_TARGET.|<ul><li>[lj-484](https://github.com/LuaJIT/LuaJIT/issues/484)</li><li>[lj-485](https://github.com/LuaJIT/LuaJIT/pull/485)</li></ul>|any|OSX|||
+|[eba58685](https://github.com/LuaJIT/LuaJIT/commit/eba58685)|Build MinGW import library, too.|[lj-514](https://github.com/LuaJIT/LuaJIT/pull/514)|any|Windows|||
+|[c43b6a91](https://github.com/LuaJIT/LuaJIT/commit/c43b6a91)|Fix MinGW make clean.||any|Windows|||
+|[08272de5](https://github.com/LuaJIT/LuaJIT/commit/08272de5)|Update Android and iOS build docs.|[lj-477](https://github.com/LuaJIT/LuaJIT/issues/477)|any|Android/iOS|||
+|[a75d13c6](https://github.com/LuaJIT/LuaJIT/commit/a75d13c6)|Add note about the unsuitabilty of math.random() for crypto.||any|any|||
+|[c6c6e3b4](https://github.com/LuaJIT/LuaJIT/commit/c6c6e3b4)|Update MSVC build script and docs.||any|Windows|||
+|[3ece3a3e](https://github.com/LuaJIT/LuaJIT/commit/3ece3a3e)|More recent MSVC is partially C99 compliant.||any|Windows|||
+|[c4e15b45](https://github.com/LuaJIT/LuaJIT/commit/c4e15b45)|Fix narrowing of conversions to U32.|[lj-524](https://github.com/LuaJIT/LuaJIT/issues/524)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/524#issue-519185975)||
+|[8755e0b7](https://github.com/LuaJIT/LuaJIT/commit/8755e0b7)|Fix unsinking of 64 bit constants.|[gh-4072](https://github.com/tarantool/tarantool/issues/4072)|any|any|[from the raptorjit PR](https://github.com/raptorjit/raptorjit/pull/246/files#diff-8c286e841a76054e47e6806536146b526d64a42026ac206777bbad9a7245e411)|[a3ba622f](https://github.com/tarantool/luajit/commit/a3ba622f)|
+|[20ac817a](https://github.com/LuaJIT/LuaJIT/commit/20ac817a)|Fix bytecode dump unpatching.||any|any|||
+|[0cd643d7](https://github.com/LuaJIT/LuaJIT/commit/0cd643d7)|Fix debug.getinfo() argument check.|<ul><li>[gh-3833](https://github.com/tarantool/tarantool/issues/3833)</li><li>[lj-509](https://github.com/LuaJIT/LuaJIT/issues/509)</li><li>[lj-510](https://github.com/LuaJIT/LuaJIT/pull/510)</li></ul>|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/509#issue-478406435)|[48f463e6](https://github.com/tarantool/luajit/commit/48f463e6)|
+|[51e01393](https://github.com/LuaJIT/LuaJIT/commit/51e01393)|MIPS: Fix delay slot hint.|[lj-503](https://github.com/LuaJIT/LuaJIT/pull/503)|mips|any|||
+|[d4c0c6e1](https://github.com/LuaJIT/LuaJIT/commit/d4c0c6e1)|Fix TNEW load forwarding with instable types.||any|any|||
+|[9bd5a722](https://github.com/LuaJIT/LuaJIT/commit/9bd5a722)|ARM: Fix GCC 7 -Wimplicit-fallthrough warnings.||arm|any|||
+|[5802ab56](https://github.com/LuaJIT/LuaJIT/commit/5802ab56)|ARM: Fix condition code check fusion.||arm|any|||
+|[b33e3f2d](https://github.com/LuaJIT/LuaJIT/commit/b33e3f2d)|ARM64: Avoid side-effects of constant rematerialization.|<ul><li>[lj-438](https://github.com/LuaJIT/LuaJIT/pull/438)</li><li>[lj-479](https://github.com/LuaJIT/LuaJIT/pull/479)</li></ul>|arm64|any|[from the 438 PR](https://github.com/LuaJIT/LuaJIT/pull/438#issuecomment-416966661)||
+|[f0e865dd](https://github.com/LuaJIT/LuaJIT/commit/f0e865dd)|Improve luaL_addlstring().|[lj-464](https://github.com/LuaJIT/LuaJIT/pull/464)|any|any|||
+|[fc63c938](https://github.com/LuaJIT/LuaJIT/commit/fc63c938)|Fix os.date() for wider libc strftime() compatibility.|[lj-463](https://github.com/LuaJIT/LuaJIT/issues/463)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/463#issuecomment-452148232)||
+|[61464b0a](https://github.com/LuaJIT/LuaJIT/commit/61464b0a)|Fix MinGW build.|[lj-452](https://github.com/LuaJIT/LuaJIT/pull/452)|any|Windows|||
+|[5c911998](https://github.com/LuaJIT/LuaJIT/commit/5c911998)|DynASM/MIPS: Fix shadowed variable.|[lj-461](https://github.com/LuaJIT/LuaJIT/issues/461)|mips|any|||
+|[20e4c529](https://github.com/LuaJIT/LuaJIT/commit/20e4c529)|DynASM/PPC: Fix shadowed variable.|[lj-461](https://github.com/LuaJIT/LuaJIT/issues/461)|ppc|any|||
+|[380e4409](https://github.com/LuaJIT/LuaJIT/commit/380e4409)|Fix overflow of snapshot map offset.||any|any||[059ad9e9](https://github.com/tarantool/luajit/commit/059ad9e9)|
+|[3404183e](https://github.com/LuaJIT/LuaJIT/commit/3404183e)|Better detection of MinGW build.||any|Windows|||
+|[0a9ff94c](https://github.com/LuaJIT/LuaJIT/commit/0a9ff94c)|Actually implement maxirconst trace limit.|[lj-430](https://github.com/LuaJIT/LuaJIT/issues/430)|any|any|||
+|[9c1b6378](https://github.com/LuaJIT/LuaJIT/commit/9c1b6378)|MIPS/MIPS64: Fix TSETR barrier (again).|[lj-441](https://github.com/LuaJIT/LuaJIT/issues/441)|mips/mips64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/files/2345867/sources.zip)||
+|[646148e7](https://github.com/LuaJIT/LuaJIT/commit/646148e7)|Fix memory probing allocator to check for valid end address, too.|[lj-445](https://github.com/LuaJIT/LuaJIT/issues/445)|any|any|||
+|[26f10238](https://github.com/LuaJIT/LuaJIT/commit/26f10238)|DynASM/x86: Fix vroundps/vroundpd encoding.|[lj-437](https://github.com/LuaJIT/LuaJIT/pull/437)|x64/x86|any|||
+|[9b410621](https://github.com/LuaJIT/LuaJIT/commit/9b410621)|DynASM: Fix warning.||any|any|||
+|[9da06535](https://github.com/LuaJIT/LuaJIT/commit/9da06535)|ARM64: Fix exit stub patching.|[lj-429](https://github.com/LuaJIT/LuaJIT/pull/429)|arm64|any|||
+|[c785131c](https://github.com/LuaJIT/LuaJIT/commit/c785131c)|ARM64: Fix write barrier in BC_USETS.|<ul><li>[lj-426](https://github.com/LuaJIT/LuaJIT/issues/426)</li><li>[lj-428](https://github.com/LuaJIT/LuaJIT/pull/428)</li></ul>|arm64|any|||
+|[c3c54ce1](https://github.com/LuaJIT/LuaJIT/commit/c3c54ce1)|Windows: Add UWP support, part 1.|[lj-411](https://github.com/LuaJIT/LuaJIT/pull/411)|any|Windows|||
+|[a5a89ab5](https://github.com/LuaJIT/LuaJIT/commit/a5a89ab5)|From Lua 5.3: assert() accepts any type of error object.|<ul><li>[lj-418](https://github.com/LuaJIT/LuaJIT/issues/418)</li><li>[lj-423](https://github.com/LuaJIT/LuaJIT/pull/423)</li></ul>|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/418#issue-327154209)||
+|[55f70823](https://github.com/LuaJIT/LuaJIT/commit/55f70823)|x86: Disassemble FMA3 instructions.|[lj-422](https://github.com/LuaJIT/LuaJIT/pull/422)|x86|any|||
+|[cc299958](https://github.com/LuaJIT/LuaJIT/commit/cc299958)|DynASM/x86: Add FMA3 instructions.|[lj-420](https://github.com/LuaJIT/LuaJIT/pull/420)|x86|any|||
+|[b025b01c](https://github.com/LuaJIT/LuaJIT/commit/b025b01c)|PPC/NetBSD: Fix endianess check.|[lj-421](https://github.com/LuaJIT/LuaJIT/pull/421)|ppc|NetBSD|||
+|[fb5e522f](https://github.com/LuaJIT/LuaJIT/commit/fb5e522f)|x86/x64: Check for jcc when using xor r,r in emit_loadi().|[lj-416](https://github.com/LuaJIT/LuaJIT/issues/416)|x64/x86|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/416#issuecomment-389310896)||
+|[f5d424af](https://github.com/LuaJIT/LuaJIT/commit/f5d424af)|FFI: Make FP to U64 conversions match JIT backend behavior.||mips/x64/x86|any|||
+|[cf7a0540](https://github.com/LuaJIT/LuaJIT/commit/cf7a0540)|Bump copyright date to 2018.||any|any|||
+|[02b52198](https://github.com/LuaJIT/LuaJIT/commit/02b52198)|FFI: Add tonumber() specialization for failed conversions.|<ul><li>[lj-408](https://github.com/LuaJIT/LuaJIT/issues/408)</li><li>[lj-412](https://github.com/LuaJIT/LuaJIT/pull/412)</li></ul>|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/408#issue-304788112)||
+|[f3cf0d6e](https://github.com/LuaJIT/LuaJIT/commit/f3cf0d6e)|Give expected results for negative non-base-10 numbers in tonumber().|[lj-413](https://github.com/LuaJIT/LuaJIT/issues/413)|||[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/413#issue-314290447)||
+|[fe651bf6](https://github.com/LuaJIT/LuaJIT/commit/fe651bf6)|DynASM/x86: Add BMI1 and BMI2 instructions.||x86|any|||
+|[046129db](https://github.com/LuaJIT/LuaJIT/commit/046129db)|Fix rechaining of pseudo-resurrected string keys.||any|any|||
+|[03cd5aa7](https://github.com/LuaJIT/LuaJIT/commit/03cd5aa7)|Clear stack after print_jit_status() in CLI.|[lj-382](https://github.com/LuaJIT/LuaJIT/issues/382)|any|any|||
+|[d4ee8034](https://github.com/LuaJIT/LuaJIT/commit/d4ee8034)|Fix GCC 7 -Wimplicit-fallthrough warnings.||any|any|||
+|[b03a56f2](https://github.com/LuaJIT/LuaJIT/commit/b03a56f2)|FFI: Don't assert on #1LL (5.2 compatibility mode only).|[lj-386](https://github.com/LuaJIT/LuaJIT/issues/386)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/386#issue-292268577)||
+|[8071aa4a](https://github.com/LuaJIT/LuaJIT/commit/8071aa4a)|MIPS64: Fix soft-float +-0.0 vs. +-0.0 comparison.||mips64|any|||
+|[c88602f0](https://github.com/LuaJIT/LuaJIT/commit/c88602f0)|Fix LuaJIT API docs for LUAJIT_MODE_*.|[lj-381](https://github.com/LuaJIT/LuaJIT/pull/381)|any|any|||
+|[9eaad857](https://github.com/LuaJIT/LuaJIT/commit/9eaad857)|Fix ARMv8 (32 bit subset) detection.|[lj-380](https://github.com/LuaJIT/LuaJIT/pull/380)|arm|any|||
+|[430d9f8f](https://github.com/LuaJIT/LuaJIT/commit/430d9f8f)|Fix string.format("%c", 0).|[lj-378](https://github.com/LuaJIT/LuaJIT/issues/378)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/378#issue-288202123) (Mike's note: ["affects 2.0 only."](https://github.com/LuaJIT/LuaJIT/issues/378#issuecomment-357512437))||
+|[58d0dde0](https://github.com/LuaJIT/LuaJIT/commit/58d0dde0)|Fix IR_BUFPUT assembly.|[lj-375](https://github.com/LuaJIT/LuaJIT/issues/375)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/375#issue-284520181)||
+|[ea7071d3](https://github.com/LuaJIT/LuaJIT/commit/ea7071d3)|MIPS64: Fix xpcall() error case.|[lj-365](https://github.com/LuaJIT/LuaJIT/issues/365)|mips64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/365#issuecomment-345015648)||
+|[d417ded1](https://github.com/LuaJIT/LuaJIT/commit/d417ded1)|ARM64: Fix xpcall() error case (really).|[lj-365](https://github.com/LuaJIT/LuaJIT/issues/365)|arm64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/365#issuecomment-345015648)||
+|[7dbf0b05](https://github.com/LuaJIT/LuaJIT/commit/7dbf0b05)|Fix saved bytecode encapsulated in ELF objects.|[lj-366](https://github.com/LuaJIT/LuaJIT/pull/366)|any|POSIX|||
+|[33082a6f](https://github.com/LuaJIT/LuaJIT/commit/33082a6f)|ARM64: Fix xpcall() error case.|[lj-365](https://github.com/LuaJIT/LuaJIT/issues/365)|arm64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/365#issue-274235310)||
+|[99cdfbf6](https://github.com/LuaJIT/LuaJIT/commit/99cdfbf6)|MIPS64: Fix register allocation in assembly of HREF.|[lj-362](https://github.com/LuaJIT/LuaJIT/pull/362)|mips64|any|[from the original PR](https://gist.github.com/jcowgill/850e445081ace7c04c2fa9fa3b234130)||
+|[06cd9fce](https://github.com/LuaJIT/LuaJIT/commit/06cd9fce)|ARM64: Fix assembly of HREFK.|<ul><li>[lj-357](https://github.com/LuaJIT/LuaJIT/issues/357)</li><li>[lj-359](https://github.com/LuaJIT/LuaJIT/pull/359)</li></ul>|ARM64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/357#issue-263524805)||
+|[9f0caad0](https://github.com/LuaJIT/LuaJIT/commit/9f0caad0)|Fix FOLD rule for strength reduction of widening.||any|any|||
+|[850f8c59](https://github.com/LuaJIT/LuaJIT/commit/850f8c59)|LJ_GC64: Make ASMREF_L references 64 bit.||any/LJ_GC64|any|||
+|[b4ed3219](https://github.com/LuaJIT/LuaJIT/commit/b4ed3219)|LJ_GC64: Fix ir_khash for non-string GCobj.|[lj-356](https://github.com/LuaJIT/LuaJIT/pull/356)|any/LJ_GC64|any|||
+|[0c0e7b16](https://github.com/LuaJIT/LuaJIT/commit/0c0e7b16)|DynASM/x86: Fix potential REL_A overflow.||x86|any|||
+|[bf12f1da](https://github.com/LuaJIT/LuaJIT/commit/bf12f1da)|MIPS64: Hide internal function.||mips64|any|||
+|[05fbdf56](https://github.com/LuaJIT/LuaJIT/commit/05fbdf56)|x64/LJ_GC64: Fix type-check-only variant of SLOAD.|[lj-350](https://github.com/LuaJIT/LuaJIT/pull/350)|x64/LJ_GC64||||
+|[71b7bc88](https://github.com/LuaJIT/LuaJIT/commit/71b7bc88)|PPC: Add soft-float support to JIT compiler backend.|[lj-330](https://github.com/LuaJIT/LuaJIT/issues/330)|ppc|any|||
+|[6b082485](https://github.com/LuaJIT/LuaJIT/commit/6b082485)|x64/LJ_GC64: Fix fallback case of asm_fuseloadk64().||x64/LJ_GC64|any|||
+|[f3d75075](https://github.com/LuaJIT/LuaJIT/commit/f3d75075)|Use https for freelists.org links.||any|any|||
+|[fd37da0d](https://github.com/LuaJIT/LuaJIT/commit/fd37da0d)|PPC: Add soft-float support to interpreter.|[lj-330](https://github.com/LuaJIT/LuaJIT/issues/330)|ppc|any|||
+|[7e662e4f](https://github.com/LuaJIT/LuaJIT/commit/7e662e4f)|x64/LJ_GC64: Fix emit_rma().||x64/LJ_GC64|any|||
+|[82151a45](https://github.com/LuaJIT/LuaJIT/commit/82151a45)|Modify fix for warning from 'ar'.|[lj-336](https://github.com/LuaJIT/LuaJIT/issues/336)|any|Windows|||
+|[6a71e71c](https://github.com/LuaJIT/LuaJIT/commit/6a71e71c)|Remove unused define.|[lj-335](https://github.com/LuaJIT/LuaJIT/pull/335)|any|any|||
+|[b0ecc6dd](https://github.com/LuaJIT/LuaJIT/commit/b0ecc6dd)|FreeBSD/x64: Avoid changing resource limits, if not needed.|[lj-333](https://github.com/LuaJIT/LuaJIT/pull/333)|x64|FreeBSD|||
+|[a057a07a](https://github.com/LuaJIT/LuaJIT/commit/a057a07a)|MIPS64: Add soft-float support to JIT compiler backend.||mips64|any|||
+|[c7c3c4da](https://github.com/LuaJIT/LuaJIT/commit/c7c3c4da)|MIPS: Fix handling of spare long-range jump slots.||mips|any|||
+|[7381b620](https://github.com/LuaJIT/LuaJIT/commit/7381b620)|MIPS: Use precise search for exit jump patching.||mips|any|||
+|[630ff319](https://github.com/LuaJIT/LuaJIT/commit/630ff319)|Add missing LJ_MAX_JSLOTS check.||any|any|||
