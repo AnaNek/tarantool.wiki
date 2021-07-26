@@ -93,12 +93,7 @@ The review procedure is supposed to be followed by reviewers. But most important
 
 * For the perfect formatting see [create_commits](https://gist.github.com/Gerold103/5471a7ddbeec346c0c845930d5bb9df4) tool.
 
-* If the change is visible to users, there should be a @ChangeLog record in the cover letter, or below '---' in the single-commit patchset. Note, this is not only about documented behaviour and features. This is about **any** observable behaviour, including bug fixes. Try to grep for `@ChangeLog` in the patches email folder, and look at the [release notes](https://github.com/tarantool/tarantool/releases) - all of them were obtained from @ChangeLog records. Format of the record is:
-```
-@ChangeLog
-* Description, from capital letter, with dots, without line wraps, because this will be copy-pasted to the release notes (gh-####).
-```
-`####` is the GitHub issue number. If there was no an issue, then replace `gh-####` to `n/a`.
+* If the change is visible to users, there should be a changelog file in `changelogs/unreleased` folder. Note, this is not only about documented behaviour and features. This is about **any** observable behaviour, including bug fixes. For examples how to make them read the existing files in this folder and `doc/changelogs.md`.
 
 ### During the review
 
