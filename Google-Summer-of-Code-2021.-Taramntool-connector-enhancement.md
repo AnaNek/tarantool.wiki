@@ -26,3 +26,7 @@ If the name and password are specified, the user is authorized.
 * Added tests to check and as an example of how to use the function.
 
 Pull-request: https://github.com/tarantool/tntcxx/pull/21
+
+## Future Connector Improvements
+- Port connector to Windows/MacOS (rewrite network engine)
+- Add wrappers for DDL
