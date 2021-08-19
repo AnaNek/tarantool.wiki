@@ -6,6 +6,32 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[8ff09d9f](https://github.com/LuaJIT/LuaJIT/commit/8ff09d9f)|String buffers, part 4b: Improve de-serialization checks.||any|any|||
+|[15ed84bd](https://github.com/LuaJIT/LuaJIT/commit/15ed84bd)|String buffers, part 4a: Add metatable serialization dictionary.||any|any|||
+|[3a654999](https://github.com/LuaJIT/LuaJIT/commit/3a654999)|Consider slots used by upvalues in use-def analysis.|[lj-737](https://github.com/LuaJIT/LuaJIT/issues/737)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/737#issue-951908951)||
+|[0e66fc96](https://github.com/LuaJIT/LuaJIT/commit/0e66fc96)|Prevent loop in snap_usedef().|[lj-736](https://github.com/LuaJIT/LuaJIT/issues/736)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/736#issue-951579264)||
+|[d87da3d5](https://github.com/LuaJIT/LuaJIT/commit/d87da3d5)|Fix io.close() error message.|[lj-735](https://github.com/LuaJIT/LuaJIT/issues/735)|any|any|||
+|[8430f774](https://github.com/LuaJIT/LuaJIT/commit/8430f774)|Fix io.close().|[lj-735](https://github.com/LuaJIT/LuaJIT/issues/735)|||[from the original issue](https://github.com/farmboy0/luaj/blob/cleanup/luaj-test/src/test/resources/compatibility/iolib.lua)||
+|[81a79737](https://github.com/LuaJIT/LuaJIT/commit/81a79737)|Fix minilua vararg stack handling.|[lj-734](https://github.com/LuaJIT/LuaJIT/issues/734)|any|any|||
+|[bc98a3ad](https://github.com/LuaJIT/LuaJIT/commit/bc98a3ad)|PS4: Fix compile.|[lj-733](https://github.com/LuaJIT/LuaJIT/pulls/733)|any|PS4|||
+|[6ca58015](https://github.com/LuaJIT/LuaJIT/commit/6ca58015)|Avoid out-of-range number of results when compiling select(k, ...).||any|any|||
+|[29bc1f04](https://github.com/LuaJIT/LuaJIT/commit/29bc1f04)|String buffers, part 3d: Compile string buffer methods and functions.||any|any|||
+|[21826309](https://github.com/LuaJIT/LuaJIT/commit/21826309)|Minor improvements of optimizations.||LJ_64|any|||
+|[09547f9f](https://github.com/LuaJIT/LuaJIT/commit/09547f9f)|Fix error message in lj_lib_checkintrange().||any|any|||
+|[a689e9dc](https://github.com/LuaJIT/LuaJIT/commit/a689e9dc)|String buffers, part 2f: Prevent self-put of buffer.||any|any|||
+|[02bcbea8](https://github.com/LuaJIT/LuaJIT/commit/02bcbea8)|String buffers, part 3c: Add IRBUFHDR_WRITE mode.||any|any|||
+|[1d5ef35f](https://github.com/LuaJIT/LuaJIT/commit/1d5ef35f)|Fix IRXLOAD_* mode bits description.||any|any|||
+|[3a0cf697](https://github.com/LuaJIT/LuaJIT/commit/3a0cf697)|String buffers, part 3b: Change IR_BUFHDR op2 mode bits to mode.||any|any|||
+|[6df650fe](https://github.com/LuaJIT/LuaJIT/commit/6df650fe)|String buffers, part 3a: Add IR_TMPREF for passing TValues to helpers.||any|any|||
+|[71db0cf0](https://github.com/LuaJIT/LuaJIT/commit/71db0cf0)|Add IRCONV_NONE for pass-through INT to I64/U64 type change.||any|any|||
+|[44bd7437](https://github.com/LuaJIT/LuaJIT/commit/44bd7437)|Fix jit.dump() output for IR_CONV.||any|any|||
+|[e9577376](https://github.com/LuaJIT/LuaJIT/commit/e9577376)|Disable unreliable assertion for external frame unwinding.|[lj-722](https://github.com/LuaJIT/LuaJIT/issues/722)|arm64|Linux|||
+|[95140c50](https://github.com/LuaJIT/LuaJIT/commit/95140c50)|Flush and close output file after profiling run.|[lj-726](https://github.com/LuaJIT/LuaJIT/pulls/726)|any|any|||
+|[16d38a4b](https://github.com/LuaJIT/LuaJIT/commit/16d38a4b)|Avoid conflict between 64 bit lightuserdata and ITERN key.|[lj-727](https://github.com/LuaJIT/LuaJIT/issues/727)|arm64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/727#issue-930004112)||
+|[3f9389ed](https://github.com/LuaJIT/LuaJIT/commit/3f9389ed)|Throw any errors before stack changes in trace stitching.|[lj-720](https://github.com/LuaJIT/LuaJIT/issues/720)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/pull/720#issue-919782385)||
+|[98f95f69](https://github.com/LuaJIT/LuaJIT/commit/98f95f69)|DynASM/x86: Add missing escape in pattern.||x86/x64|any|||
+|[ec5f6a56](https://github.com/LuaJIT/LuaJIT/commit/ec5f6a56)|Fix HTML.||any|any|||
+|[ac02a120](https://github.com/LuaJIT/LuaJIT/commit/ac02a120)|String buffers, part 2e: add serialization string dictionary.||||||
 |[4216bdfb](https://github.com/LuaJIT/LuaJIT/commit/4216bdfb)|DynASM/ARM64: Fix LSL/BFI* encoding with variable shifts.|[lj-715](https://github.com/LuaJIT/LuaJIT/pull/715)|arm64|any|[from the original PR](https://github.com/LuaJIT/LuaJIT/pull/715#issue-661555507)||
 |[52449e2a](https://github.com/LuaJIT/LuaJIT/commit/52449e2a)|Fix MinGW static build.|[lj-713](https://github.com/LuaJIT/LuaJIT/issues/713)|any|Windows|||
 |[7d267973](https://github.com/LuaJIT/LuaJIT/commit/7d267973)|Fix dependencies.||any|any|||
