@@ -209,7 +209,7 @@ with output put to the top of the table.
 |[02b52198](https://github.com/LuaJIT/LuaJIT/commit/02b52198)|FFI: Add tonumber() specialization for failed conversions.|<ul><li>[lj-408](https://github.com/LuaJIT/LuaJIT/issues/408)</li><li>[lj-412](https://github.com/LuaJIT/LuaJIT/pull/412)</li></ul>|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/408#issue-304788112)||
 |[f3cf0d6e](https://github.com/LuaJIT/LuaJIT/commit/f3cf0d6e)|Give expected results for negative non-base-10 numbers in tonumber().|[lj-413](https://github.com/LuaJIT/LuaJIT/issues/413)|||[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/413#issue-314290447)||
 |[fe651bf6](https://github.com/LuaJIT/LuaJIT/commit/fe651bf6)|DynASM/x86: Add BMI1 and BMI2 instructions.||x86|any|||
-|[046129db](https://github.com/LuaJIT/LuaJIT/commit/046129db)|Fix rechaining of pseudo-resurrected string keys.||any|any|||
+|[046129db](https://github.com/LuaJIT/LuaJIT/commit/046129db)|Fix rechaining of pseudo-resurrected string keys.||any|any||[1e3ff0c6](https://github.com/tarantool/luajit/commit/1e3ff0c6)|
 |[03cd5aa7](https://github.com/LuaJIT/LuaJIT/commit/03cd5aa7)|Clear stack after print_jit_status() in CLI.|[lj-382](https://github.com/LuaJIT/LuaJIT/issues/382)|any|any|||
 |[d4ee8034](https://github.com/LuaJIT/LuaJIT/commit/d4ee8034)|Fix GCC 7 -Wimplicit-fallthrough warnings.||any|any|||
 |[b03a56f2](https://github.com/LuaJIT/LuaJIT/commit/b03a56f2)|FFI: Don't assert on #1LL (5.2 compatibility mode only).|[lj-386](https://github.com/LuaJIT/LuaJIT/issues/386)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/386#issue-292268577)||
