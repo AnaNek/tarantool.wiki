@@ -134,7 +134,7 @@ with output put to the top of the table.
 |[5bf0da3d](https://github.com/LuaJIT/LuaJIT/commit/5bf0da3d)|ARM64: Fix {AHUV}LOAD specialized to nil/false/true.||arm64|any|||
 |[ae20998f](https://github.com/LuaJIT/LuaJIT/commit/ae20998f)|ARM, ARM64, PPC: Fix TSETR fallback.|<ul><li>[lj-583](https://github.com/LuaJIT/LuaJIT/pull/583)</li><li>[gh-6084](https://github.com/tarantool/tarantool/issues/6084)</li></ul>|arm/arm64/ppc|any|[from the original PR](https://github.com/LuaJIT/LuaJIT/pull/583#issue-417727765)|[dd75470e](https://github.com/tarantool/luajit/commit/dd75470e)|
 |[322db020](https://github.com/LuaJIT/LuaJIT/commit/322db020)|Remove unused file.||ppcspe|any|||
-|[cc4bbec4](https://github.com/LuaJIT/LuaJIT/commit/cc4bbec4)|FFI: Always fall back to metamethods for cdata length/concat.||any|any|||
+|[cc4bbec4](https://github.com/LuaJIT/LuaJIT/commit/cc4bbec4)|FFI: Always fall back to metamethods for cdata length/concat.||any|any|[from the mailing list](https://www.freelists.org/post/luajit/cdata-concatenation)||
 |[92c011b5](https://github.com/LuaJIT/LuaJIT/commit/92c011b5)|Windows: Make actual use of internal allocator optimization.|[lj-580](https://github.com/LuaJIT/LuaJIT/issues/580)|any|Windows|||
 |[179cf2eb](https://github.com/LuaJIT/LuaJIT/commit/179cf2eb)|Fix overflow check in unpack().|[lj-574](https://github.com/LuaJIT/LuaJIT/pull/574)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/pull/574#issue-403133131)||
 |[db0b7ec1](https://github.com/LuaJIT/LuaJIT/commit/db0b7ec1)|Fix Windows make clean.|[lj-561](https://github.com/LuaJIT/LuaJIT/issues/561)|any|Windows|||
