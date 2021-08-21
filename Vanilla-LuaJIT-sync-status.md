@@ -95,9 +95,9 @@ with output put to the top of the table.
 |[e67e2040](https://github.com/LuaJIT/LuaJIT/commit/e67e2040)|ARM64: Followup fix for exit branch patching.|[lj-623](https://github.com/LuaJIT/LuaJIT/issues/623)|arm64|any|||
 |[e8ec6fe9](https://github.com/LuaJIT/LuaJIT/commit/e8ec6fe9)|Prevent patching of the GC exit check branch.|[lj-622](https://github.com/LuaJIT/LuaJIT/issues/622)|||<ul><li>[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/622#issue-708528345)</li><li>[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/622#issuecomment-698635066)</li></ul>||
 |[03a7ebca](https://github.com/LuaJIT/LuaJIT/commit/03a7ebca)|x64: Fix 64 bit shift code generation.||x64|any|[from the mailing list](https://www.freelists.org/post/luajit/With-luajit-O3-repeated-invocations-of-a-function-unexpectedly-return-different-values)||
-|[dd0f09f9](https://github.com/LuaJIT/LuaJIT/commit/dd0f09f9)|Another fix for lua_yield() from C hook.||any/LJ_GC64||||
+|[dd0f09f9](https://github.com/LuaJIT/LuaJIT/commit/dd0f09f9)|Another fix for lua_yield() from C hook.||any/LJ_GC64|any|[from the mailing list](https://www.freelists.org/archives/luajit/09-2020/bineNUs3CfygB.bin) (it is just a file with C code)||
 |[881d02d3](https://github.com/LuaJIT/LuaJIT/commit/881d02d3)|Mark CONV as non-weak, to prevent elimination of its side-effect.||any|any|||
-|[dd5032ed](https://github.com/LuaJIT/LuaJIT/commit/dd5032ed)|Fix lua_yield() from C hook.||any/LJ_GC64|any|||
+|[dd5032ed](https://github.com/LuaJIT/LuaJIT/commit/dd5032ed)|Fix lua_yield() from C hook.||any/LJ_GC64|any|[from the mailing list](https://www.freelists.org/post/luajit/BUG-Unable-to-yield-in-a-debug-hook-in-latest-21-beta)||
 |[412d5a40](https://github.com/LuaJIT/LuaJIT/commit/412d5a40)|DynASM/x86: Fix VREG support.|[lj-617](https://github.com/LuaJIT/LuaJIT/issues/617)|x86|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/617#issue-699668491)||
 |[90e65514](https://github.com/LuaJIT/LuaJIT/commit/90e65514)|Limit path length passed to C library loader.||any|any|||
 |[ff1e72ac](https://github.com/LuaJIT/LuaJIT/commit/ff1e72ac)|LJ_GC64: Always snapshot functions for non-base frames.|[lj-611](https://github.com/LuaJIT/LuaJIT/issues/611)|any/LJ_GC64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/611#issuecomment-679228156)||
