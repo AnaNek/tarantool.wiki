@@ -131,7 +131,7 @@ with output put to the top of the table.
 |[03208c81](https://github.com/LuaJIT/LuaJIT/commit/03208c81)|Fix math.min()/math.max() inconsistencies.||any|any|||
 |[1e6e8aaa](https://github.com/LuaJIT/LuaJIT/commit/1e6e8aaa)|Fix narrowing of unary minus.||any|any|||
 |[0eddcbea](https://github.com/LuaJIT/LuaJIT/commit/0eddcbea)|Cleanup CPU detection and tuning for old CPUs.|[lj-24](https://github.com/LuaJIT/LuaJIT/issues/24)|arm/mips/ppc/x64/x86|any|||
-|[5bf0da3d](https://github.com/LuaJIT/LuaJIT/commit/5bf0da3d)|ARM64: Fix {AHUV}LOAD specialized to nil/false/true.||arm64|any|||
+|[5bf0da3d](https://github.com/LuaJIT/LuaJIT/commit/5bf0da3d)|ARM64: Fix {AHUV}LOAD specialized to nil/false/true.||arm64|any|Note: see also [this PR](https://github.com/openresty/luajit2/pull/94)||
 |[ae20998f](https://github.com/LuaJIT/LuaJIT/commit/ae20998f)|ARM, ARM64, PPC: Fix TSETR fallback.|<ul><li>[lj-583](https://github.com/LuaJIT/LuaJIT/pull/583)</li><li>[gh-6084](https://github.com/tarantool/tarantool/issues/6084)</li></ul>|arm/arm64/ppc|any|[from the original PR](https://github.com/LuaJIT/LuaJIT/pull/583#issue-417727765)|[dd75470e](https://github.com/tarantool/luajit/commit/dd75470e)|
 |[322db020](https://github.com/LuaJIT/LuaJIT/commit/322db020)|Remove unused file.||ppcspe|any|||
 |[cc4bbec4](https://github.com/LuaJIT/LuaJIT/commit/cc4bbec4)|FFI: Always fall back to metamethods for cdata length/concat.||any|any|[from the mailing list](https://www.freelists.org/post/luajit/cdata-concatenation)||
