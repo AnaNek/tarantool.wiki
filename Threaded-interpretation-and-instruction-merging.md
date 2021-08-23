@@ -13,12 +13,14 @@ I have read several articles about virtual machines and their differences and an
 
 ### Coding period
 
-First define `DISPATCH()` macro and replace case `OP_value` with `Exec_OP_value` label. This action required
-some changes for *vdbe.c* file parser to generate opcodes numeric values.
-There are some compilers not providing that computed goto feature. That's why swith-technique should be supported as well.
+First steps were defining `DISPATCH()` macro and replacing `case OP_value` with `Exec_OP_value` label. This action required
+some changes for *vdbe.c* file parser to generate opcodes numeric values. Some compilers provide computed goto feature
+(e.g. [gcc](https://gcc.gnu.org/onlinedocs/gcc/Labels-as-Values.html) ).
+But there are some compilers not providing computed goto feature. That's why swith-technique should be supported
+by Tarantool as well as threaded code.
 For this purpose switch-based interpreter was rewritten with `START_EVAL()`, `EXECUTE()` macros. After that
 tarantool supports both techniques: switch-based interpreter and threaded code.
-Also some macros for debug were defined. Script for generation of array of goto addresses was created.
+Also, some macros for debug were defined. Script for generation of array of goto addresses was created.
 Performance have been measured.
 
 ### Tasks completed during GSoC period:
