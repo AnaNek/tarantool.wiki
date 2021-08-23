@@ -32,6 +32,7 @@ Implementation of column reference expressions evaluation was actually the first
 
 ## Implementing aggregate function evaluation loops
 This was the last piece of work I had enough time left to do. The idea was to patch Tarantool SQL's `sqlSelect` to add a point where, instead of generating VDBE bytecode for a loop with `updateAccumulator` and `sqlWhereEnd`, directly compile aggregate function evaluation loops consisting of pushing aggregate function arguments, executing aggregate functions step and updating accumulator columns stored in `AggInfo->aCol`. By replacing this repeatedly executed bytecode loop with an LLVM JIT compiled callback, I expected to gain a serious performance increase. The things I had to do was: study `sqlSelect` code and determine the place needed to be patched; determining constraints in order to simplify the loops, considered to be compiled, enough for me to implement with the amount of time I had left; implementing LLVM IR generation for the loops.
+
 Example query:
 ```sql
 SELECT COUNT(*)+1 FROM test1;
@@ -89,4 +90,18 @@ What do these queries have in common? A bunch of `WHERE` clauses with column ref
 Apparently, most of the queries (notably, except for Q17 and Q19) in the [TCP-H benchmarks](https://github.com/tarantool/tpch) pass complex expressions as arguments to aggregate functions: I did not have enough time to implement binary operation expressions compilation, hence almost none of the aggregate function evaluation loops get LLVM JIT compiled here.
 
 ### Summary
-LLVM JIT compilation proves to be 
+According to [TCP-H benchmarks](https://github.com/tarantool/tpch), LLVM JIT compilation of expressions evaluation proves to be extremely efficient for increasing performance of analytical queries: almost two-fold performance increase was gained for [Q19](https://github.com/tarantool/tpch/blob/master/queries/19.sql).
+
+## Work in progress
+* debugging last left behind [failing test](https://github.com/tarantool/tarantool/blob/master/test/sql-tap/selectG.test.lua)
+* providing more useful diagnostic information from the LLVM JIT infrastructure
+* shutdown of LLVM
+* dealing with error handling inside LLVM (memory allocation errors are treated as fatal, rather than OOM)
+* code pends to be reviewed
+
+## Future work
+* implementation of all types of expressions evaluation compilation
+* implementation of inlining for auxiliary functions (wrapping VDBE opcodes)
+* research and implementation of a wider set of aggregate function evaluation loops
+* research and implementation of `WHERE` conditions evaluation
+* research and implementation of more efficient tuple deforming
