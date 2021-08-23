@@ -66,6 +66,8 @@
 **Useful links**
 * [Resources](Resources)
 * [GSoC 2021](GSoC-2021)
+  * [[GSoC 2021 ideas]]
+  * [Final reports](GSoC-2021#final-reports)
 
 **[Old discussions](Old-discussions)**
 
