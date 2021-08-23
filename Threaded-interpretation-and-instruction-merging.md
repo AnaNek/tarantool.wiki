@@ -13,22 +13,24 @@ I have read several articles about virtual machines and their differences and an
 
 ### Coding period
 
-First define DISPATCH() macro and replace case OP_value with Exec_OP_value label. This action required
-some changes for vdbe.c file parser to generate opcodes numeric values.
+First define `DISPATCH()` macro and replace case `OP_value` with `Exec_OP_value` label. This action required
+some changes for *vdbe.c* file parser to generate opcodes numeric values.
 There are some compilers not providing that computed goto feature. That's why swith-technique should be supported as well.
-For this purpose switch-based interpreter was rewritten with START_EVAL(), EXECUTE() macros. After that
+For this purpose switch-based interpreter was rewritten with `START_EVAL()`, `EXECUTE()` macros. After that
 tarantool supports both techniques: switch-based interpreter and threaded code.
 Also some macros for debug were defined. Script for generation of array of goto addresses was created.
 Performance have been measured.
 
 ### Tasks completed during GSoC period:
 
-* Define macro DISPATCH() that hides internal implementation of dispatching: if flag -DWITHOUT_COMPUTED_GOTO was specified then DISPATCH() implements jump to switch otherwise jump directly to the code handling the next instruction
-* Define macro START_EVAL() to hide switch switch-based interpreter and jump to the label of first instruction
-* Define macro EXECUTE() to hide case OP_value for switch-based interpreter and label Exec_OP_value for threaded code
+* Define macro `DISPATCH()` that hides internal implementation of dispatching:
+  if flag `-DWITHOUT_COMPUTED_GOTO` was specified then `DISPATCH()`
+  implements jump to switch otherwise jump directly to the code handling the next instruction
+* Define macro `START_EVAL()` to hide switch switch-based interpreter and jump to the label of first instruction
+* Define macro `EXECUTE()` to hide case OP_value for switch-based interpreter and label `Exec_OP_value` for threaded code
 * Replace break and case keywords with mentioned macro
 * Define some macros for debug
-* Generate an array of goto addresses in the same order as corresponding OP_ values are defined
+* Generate an array of goto addresses in the same order as corresponding `OP_values` are defined
 * Benchmark results using recursive query that calculates sum from 1 to 1000000
 
 Query:
@@ -58,14 +60,15 @@ CPU: Intel(R) Core(TM) i7-7820HQ CPU @ 2.90GHz
 
 Tarantool Version: 2.9.0, Linux-x86_64-RelWithDebInfo
 
-Perf command to measure performance: sudo perf record -g -- ./src/tarantool ./src/test.lua
+Perf command to measure performance: *sudo perf record -g -- ./src/tarantool ./src/test.lua*
 
-./src/test.lua contains recursive query
+*./src/test.lua* contains recursive query
 
 The computed goto version is faster because of two reasons:
 
-The switch does a bit more per iteration because of bounds checking.
-The effects of hardware branch prediction.
+* the switch does a bit more per iteration because of bounds checking;
+
+* the effects of hardware branch prediction.
 
 [PR with code](https://github.com/tarantool/tarantool/pull/6218)
 
